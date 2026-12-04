@@ -1,0 +1,20 @@
+[Unit]
+Description=SAIRA - Wi-Fi reserva (liga o Wi-Fi quando a internet do roteador some)
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# Perfil do NM e tempos: /etc/saira/wifi-fallback.env (ver wifi-fallback.env.example).
+# Sem o arquivo, o serviço fica parado em espera (campo sem Wi-Fi reserva).
+EnvironmentFile=-/etc/saira/wifi-fallback.env
+ExecStartPre=/bin/mkdir -p /var/lib/saira /var/log/saira
+ExecStart=/opt/saira/venv/bin/python /opt/saira/agent/wifi_fallback.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
