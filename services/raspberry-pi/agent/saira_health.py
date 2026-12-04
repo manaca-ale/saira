@@ -160,6 +160,11 @@ def _rotate(path: Path) -> None:
 def collect(now: float, state: dict) -> dict:
     wan_iface = os.environ.get("WAN_IFACE", "eth0") or "eth0"
     ping_hosts = tuple(h.strip() for h in os.environ.get("WAN_IFACE_PING_HOSTS", "1.1.1.1,8.8.8.8").split(",") if h.strip())
+    # HTTP também: o 4G do Tenda bloqueia ICMP (04/12/2026), então só ping dava "sem internet" falso.
+    http_urls = tuple(u.strip() for u in os.environ.get(
+        "WAN_HTTP_PROBES",
+        "http://connectivitycheck.gstatic.com/generate_204,http://www.msftconnecttest.com/connecttest.txt",
+    ).split(",") if u.strip())
     router = host_of(os.environ.get("ROUTER_URL", "http://192.168.0.1"), "192.168.0.1")
     camera = host_of(os.environ.get("IP_CAM_URL", "http://192.168.0.130/"), "192.168.0.130")
     vpn = os.environ.get("VPN_PEER", "10.8.0.1")
@@ -188,7 +193,7 @@ def collect(now: float, state: dict) -> dict:
     rec["default_iface"] = parse_default_iface(_run(["ip", "route", "show", "default"]))
     rec["eth_carrier"] = _read(f"/sys/class/net/{wan_iface}/carrier") == "1"
     rec["eth_ip"] = _ipv4(wan_iface)
-    rec["eth_internet"] = iface_has_internet(wan_iface, ping_hosts)
+    rec["eth_internet"] = iface_has_internet(wan_iface, ping_hosts, http_urls)
     rec["wlan_ip"] = _ipv4("wlan0")
     fb = _json(Path("/var/lib/saira/wifi-fallback.json"))
     rec["wifi_fallback"] = {k: fb.get(k) for k in ("wifi_active", "activations", "wifi_seconds_total")} if fb else None

@@ -59,3 +59,29 @@ def test_read_new_log_incremental_and_rotation(tmp_path):
 def test_host_of():
     assert sh.host_of("http://192.168.0.130/cgi-bin/snapshot.cgi?channel=1", "x") == "192.168.0.130"
     assert sh.host_of("", "192.168.0.1") == "192.168.0.1"
+
+
+def test_eth_internet_uses_http_probes_too(monkeypatch, tmp_path):
+    """Bug de 04/12/2026: no 4G do Tenda o ICMP é bloqueado (ping 100% perdido) e o
+    HTTP pela eth0 responde 204. O registro só pingava e marcou eth_internet=False
+    em todas as 207 amostras da primeira noite. Tem de usar as sondas HTTP também."""
+    seen = {}
+
+    def fake_iface_has_internet(iface, ping_hosts, http_urls=()):
+        seen["urls"] = tuple(http_urls)
+        return bool(http_urls)  # só o HTTP responde, como no 4G
+
+    monkeypatch.setattr(sh, "iface_has_internet", fake_iface_has_internet)
+    monkeypatch.setattr(sh, "ping", lambda *a, **k: False)
+    monkeypatch.setattr(sh, "_run", lambda *a, **k: "")
+    monkeypatch.setattr(sh, "AGENT_LOG", tmp_path / "agent.log")
+    monkeypatch.setattr(sh.os, "getloadavg", lambda: (0.0, 0.0, 0.0), raising=False)
+
+    class _Stat:
+        f_bavail, f_frsize = 0, 4096
+
+    monkeypatch.setattr(sh.os, "statvfs", lambda p: _Stat(), raising=False)
+    monkeypatch.delenv("WAN_HTTP_PROBES", raising=False)
+    rec = sh.collect(1000.0, {})
+    assert seen["urls"], "sondas HTTP não foram passadas"
+    assert rec["eth_internet"] is True
