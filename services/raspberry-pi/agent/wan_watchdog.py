@@ -69,6 +69,17 @@ class Config:
     state_file: Path
     ec2_base: str
     device_id: str
+    # Interface da WAN do roteador (ex.: eth0). Vazio = sondas pela rota padrão
+    # (comportamento antigo). Preenchido, TODAS as sondas saem presas a ela e a
+    # VPN deixa de contar: com outra saída ativa (Wi-Fi reserva do teste em casa,
+    # 03/12/2026), a VPN e o HTTP passariam pelo Wi-Fi e o watchdog acharia que a
+    # internet do roteador voltou, parando de reiniciá-lo.
+    wan_iface: str = ""
+    iface_ping_hosts: tuple = ("1.1.1.1", "8.8.8.8")
+    # Token do dispositivo (X-Device-Token), o mesmo DEVICE_TOKEN do agente. Sem
+    # ele, com EDGE_AUTH_REQUIRED ligado no servidor, o POST /status volta 401 e o
+    # aviso "WAN voltou após N reboots" se perde calado (achado em 03/12/2026).
+    device_token: str = ""
 
     @staticmethod
     def from_env() -> "Config":
@@ -92,6 +103,12 @@ class Config:
             state_file=Path(os.environ.get("STATE_FILE", "/var/lib/saira/wan-watchdog.json")),
             ec2_base=os.environ.get("EC2_BASE", "").rstrip("/"),
             device_id=os.environ.get("DEVICE_ID", "pi-cam-001"),
+            wan_iface=os.environ.get("WAN_IFACE", "").strip(),
+            iface_ping_hosts=tuple(
+                h.strip() for h in os.environ.get("WAN_IFACE_PING_HOSTS", "1.1.1.1,8.8.8.8").split(",")
+                if h.strip()
+            ),
+            device_token=os.environ.get("DEVICE_TOKEN", "").strip(),
         )
 
 
@@ -190,10 +207,12 @@ def record_reboot(st: State, now: float, ok: bool, detail: str = "") -> None:
 
 
 # ----------------------------------------------------------------- probes
-def ping(host: str, timeout_s: int = 3) -> bool:
+def ping(host: str, timeout_s: int = 3, iface: str = "") -> bool:
+    cmd = ["ping", "-c", "1", "-W", str(timeout_s)]
+    if iface:
+        cmd += ["-I", iface]
     try:
-        r = subprocess.run(["ping", "-c", "1", "-W", str(timeout_s), host],
-                           capture_output=True, timeout=timeout_s + 2)
+        r = subprocess.run(cmd + [host], capture_output=True, timeout=timeout_s + 2)
         return r.returncode == 0
     except (OSError, subprocess.SubprocessError):
         return False
@@ -208,9 +227,34 @@ def http_ok(url: str, timeout_s: int = 8) -> bool:
         return False
 
 
+def http_ok_iface(url: str, iface: str, timeout_s: int = 8) -> bool:
+    """HTTP preso a uma interface (curl --interface); urllib não sabe fazer isso."""
+    try:
+        r = subprocess.run(
+            ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-m", str(timeout_s),
+             "--interface", iface, url],
+            capture_output=True, text=True, timeout=timeout_s + 3)
+        code = int((r.stdout or "0").strip() or 0)
+        return 200 <= code < 400
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+
+
+def iface_has_internet(iface: str, ping_hosts, http_urls=()) -> bool:
+    """Internet saindo SÓ por `iface` (ping -I / curl --interface)."""
+    if any(ping(h, iface=iface) for h in ping_hosts):
+        return True
+    return any(http_ok_iface(u, iface) for u in http_urls)
+
+
 def wan_is_up(cfg: Config) -> bool:
     """UP se QUALQUER sonda responder: VPN (EC2) ou HTTP público. Só reinicia o
-    roteador quando não há internet nenhuma — EC2 fora do ar não é culpa dele."""
+    roteador quando não há internet nenhuma — EC2 fora do ar não é culpa dele.
+
+    Com WAN_IFACE, as sondas saem presas à porta do roteador e a VPN não conta
+    (ela pode estar de pé por outra saída, como o Wi-Fi reserva)."""
+    if cfg.wan_iface:
+        return iface_has_internet(cfg.wan_iface, cfg.iface_ping_hosts, cfg.http_probe_urls)
     if cfg.vpn_peer and ping(cfg.vpn_peer):
         return True
     return any(http_ok(u) for u in cfg.http_probe_urls)
@@ -292,7 +336,8 @@ def post_status(cfg: Config, message: str) -> None:
         return
     try:
         data = urllib.parse.urlencode({"message": f"{cfg.device_id}: {message}"}).encode()
-        req = urllib.request.Request(f"{cfg.ec2_base}/status", data=data, method="POST")
+        headers = {"X-Device-Token": cfg.device_token} if getattr(cfg, "device_token", "") else {}
+        req = urllib.request.Request(f"{cfg.ec2_base}/status", data=data, method="POST", headers=headers)
         urllib.request.urlopen(req, timeout=10).read()
     except (urllib.error.URLError, OSError, ValueError):
         pass
