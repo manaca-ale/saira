@@ -14,6 +14,12 @@ import { getCameras } from "../services/cameraService";
 import type { Camera as CameraOption } from "../services/cameraService";
 import { Sidebar } from "../components/Sidebar";
 import { formatDateTimeBrazil } from "../utils/datetime";
+import {
+  ALERT_QUEUE_SORT_KEY,
+  alertQueueLabel,
+  alertQueueStyle,
+  alertQueueTooltip,
+} from "../utils/alertQueue";
 
 type WasteType = "Entulho" | "Lixo domiciliar" | "Poda" | "Plástico";
 import {
@@ -99,6 +105,7 @@ const TABLE_COLUMNS = [
   { label: "Tipo de resíduo", width: "w-48", sortKey: "waste_type" },
   { label: "Volumetria", width: "w-32", sortKey: "volume_m3" },
   { label: "Tipo de descarte", width: "w-56", sortKey: null },
+  { label: "Fila", width: "w-32", sortKey: "alert_queue" },
   { label: "Status", width: "w-32", sortKey: "status" },
   { label: "Ação", width: "w-36", sortKey: null },
 ] as const;
@@ -137,6 +144,9 @@ export const Detections: React.FC = () => {
   const [activePopover, setActivePopover] = useState<"period" | "volumetry" | null>(null);
   const [sortBy, setSortBy] = useState<string>("timestamp");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  // Coluna "Fila": só aparece depois que chega um alerta etiquetado (com a etiqueta
+  // desligada no worker a tela fica como sempre foi) e não some ao trocar de página.
+  const [showQueueColumn, setShowQueueColumn] = useState(false);
   const [totalRecords, setTotalRecords] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [isDownloadingCsv, setIsDownloadingCsv] = useState(false);
@@ -224,7 +234,8 @@ export const Detections: React.FC = () => {
       setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
       setSortBy(key);
-      setSortOrder("asc");
+      // Fila: o primeiro clique já põe a fila principal em cima.
+      setSortOrder(key === ALERT_QUEUE_SORT_KEY ? "desc" : "asc");
     }
   };
 
@@ -243,6 +254,7 @@ export const Detections: React.FC = () => {
         rpa: getRpaForPoi(poi),
       }));
       setDetections(formattedDetections);
+      if (formattedDetections.some((d) => d.alertQueue)) setShowQueueColumn(true);
       setTotalRecords(response.total);
     } catch (e) {
       console.error("Failed to load detections:", e);
@@ -436,6 +448,11 @@ export const Detections: React.FC = () => {
       setIsDownloadingCsv(false);
     }
   };
+
+  const visibleColumns = useMemo(
+    () => TABLE_COLUMNS.filter((c) => showQueueColumn || c.sortKey !== ALERT_QUEUE_SORT_KEY),
+    [showQueueColumn],
+  );
 
   const getStatusStyle = (status: string) => {
     switch (status) {
@@ -737,7 +754,7 @@ export const Detections: React.FC = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-gray-100">
-                  {TABLE_COLUMNS.map((c, i) => (
+                  {visibleColumns.map((c, i) => (
                     <th
                       key={i}
                       onClick={() => handleSort(c.sortKey)}
@@ -763,7 +780,7 @@ export const Detections: React.FC = () => {
                 {isLoading ? (
                   <tr>
                     <td
-                      colSpan={10}
+                      colSpan={visibleColumns.length}
                       className="px-6 py-12 text-center text-gray-500 italic"
                     >
                       Carregando ocorrências...
@@ -826,6 +843,23 @@ export const Detections: React.FC = () => {
                           <span className="text-gray-400">—</span>
                         )}
                       </td>
+                      {showQueueColumn && (
+                        <td className="px-6 py-4">
+                          {alertQueueLabel(row.alertQueue) ? (
+                            <Tooltip text={alertQueueTooltip(row.alertQueue, row.transport)}>
+                              <span
+                                className={`px-3 py-1.5 rounded-lg text-xs font-bold ${alertQueueStyle(
+                                  row.alertQueue,
+                                )}`}
+                              >
+                                {alertQueueLabel(row.alertQueue)}
+                              </span>
+                            </Tooltip>
+                          ) : (
+                            <span className="text-gray-400">—</span>
+                          )}
+                        </td>
+                      )}
                       <td className="px-6 py-4">
                         <Tooltip text={row.status}>
                           <span
@@ -884,7 +918,7 @@ export const Detections: React.FC = () => {
                 ) : (
                   <tr>
                     <td
-                      colSpan={10}
+                      colSpan={visibleColumns.length}
                       className="px-6 py-12 text-center text-gray-500 italic"
                     >
                       Nenhuma ocorrência encontrada.

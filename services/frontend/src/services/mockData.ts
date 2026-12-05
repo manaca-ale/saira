@@ -24,6 +24,9 @@ export type PoiData = {
   cameraId?: number;
   cameraName?: string;
   cameraDeviceId?: string;
+  /** Etiqueta do meio de transporte e fila do alerta (principal | secundaria). */
+  transport?: string | null;
+  alertQueue?: string | null;
 };
 
 type SeedLocation = {
