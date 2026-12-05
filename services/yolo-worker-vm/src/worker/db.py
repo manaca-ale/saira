@@ -198,6 +198,45 @@ def update_detection_gate_stats(
     finally:
         _put_conn(conn)
 
+
+def update_detection_transport(detection_id: str, transport: Optional[str],
+                               alert_queue: Optional[str]) -> None:
+    """Grava a etiqueta do meio de transporte e a fila do alerta (transport_label.py).
+
+    UPDATE à parte, depois do INSERT, de propósito: se a coluna ainda não existir (worker
+    implantado antes da migração) ou o UPDATE falhar, o alerta já está gravado e segue
+    para o operador sem etiqueta. A etiqueta nunca pode custar um alerta.
+
+    Detecção coalescida (várias janelas do mesmo evento): a primeira etiqueta vale, e uma
+    janela seguinte só troca a fila para promover a 'principal' (basta uma janela com
+    veículo ou carrinho); nunca rebaixa.
+    No-op sem etiqueta."""
+    if not detection_id or not transport or not alert_queue:
+        return
+    conn = _get_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            UPDATE detections
+               SET transport = %s, alert_queue = %s, updated_at = NOW()
+             WHERE id = %s
+               AND (alert_queue IS NULL
+                    OR (alert_queue <> 'principal' AND %s = 'principal'))
+            """,
+            (transport, alert_queue, detection_id, alert_queue),
+        )
+        conn.commit()
+        cur.close()
+    except Exception:
+        conn.rollback()
+        logger.exception(
+            "Error updating transport label for detection_id=%s", detection_id
+        )
+    finally:
+        _put_conn(conn)
+
+
 def insert_detection(det: DetectionRecord) -> bool:
     """Insert a detection record. Returns True on success."""
     conn = _get_conn()

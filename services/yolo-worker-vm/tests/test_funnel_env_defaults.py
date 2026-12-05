@@ -41,6 +41,7 @@ FUNNEL_VARS = [
     "GATE_BEDROCK_ENABLED", "GATE_BEDROCK_DEVICES", "GATE_BEDROCK_ALIAS",
     "GATE_BEDROCK_FALLBACK_GEMINI",
     "GEMINI_REQUIRE_BBOX", "GEMINI_BBOX_MIN_AREA_RATIO",
+    "GEMINI_DETAIL_TRANSPORT_LABEL",
 ]
 # Atributos de worker.config que o funil lê (os acima e os derivados).
 ATTRS = [
@@ -52,6 +53,7 @@ ATTRS = [
     "GATE_BEDROCK_ENABLED", "GATE_BEDROCK_DEVICES", "GATE_BEDROCK_ALIAS",
     "GATE_BEDROCK_FALLBACK_GEMINI",
     "GEMINI_REQUIRE_BBOX", "GEMINI_BBOX_MIN_AREA_RATIO", "GEMINI_AGENT1_THINKING_BUDGET",
+    "GEMINI_DETAIL_TRANSPORT_LABEL",
 ]
 
 _DEFAULT = re.compile(r"^\$\{(?:TEST_)?([A-Z0-9_]+):-(.*)\}$")
@@ -119,4 +121,6 @@ def test_empty_funnel_vars_mean_the_worker_of_today(baseline):
         "GEMINI_DETAIL_THINKING_LEVEL": "", "GEMINI_DETAIL_MEDIA_RESOLUTION": "",
         # grounding de antes
         "GEMINI_REQUIRE_BBOX": True, "GEMINI_BBOX_MIN_AREA_RATIO": 0.01,
+        # etiqueta do meio de transporte desligada
+        "GEMINI_DETAIL_TRANSPORT_LABEL": False,
     }

@@ -24,7 +24,7 @@ except Exception:  # pragma: no cover - optional dependency while running YOLO-o
 from pydantic import ValidationError
 
 from . import config
-from . import _prompts_audit, _prompts_g3, _prompts_v2, _prompts_v3
+from . import _prompts_audit, _prompts_g3, _prompts_v2, _prompts_v3, transport_label as _transport
 from .models import GeminiUsage
 from .mosaic import build_mosaic_2x1, build_mosaic_3x2_pair, build_mosaic_4x3
 from .schemas_gemini import GeminiInfractionReport, GeminiNewLitterReport
@@ -341,6 +341,8 @@ class GeminiInferenceResult:
     latency_ms: int
     model: str
     raw_json: str
+    # Etiqueta do meio de transporte (transport_label.py). None = não pedida ou inválida.
+    transport: Optional[str] = None
 
 
 @dataclass
@@ -953,10 +955,14 @@ def analyze_with_gemini(
     prompt_version: str = "current",
     pile_crops: Optional[list[Path]] = None,
     override: "Optional[ModelOverride]" = None,
+    transport_label: bool = False,
 ) -> GeminiInferenceResult:
     """Run Gemini inference with retry/timeout and strict schema validation.
 
     Args:
+        transport_label: com prompt_version="g3", pede também o campo `transport` na
+            mesma chamada (transport_label.py) e devolve em `result.transport`. Não muda
+            o veredito; com outro prompt é ignorado.
         mosaic_mode: "off" sends frames individually; "4x3" composes a single 4×3
             grid image; "3x2split" composes two 3×2 grid images.
         prompt_version: "current" (default), "v2", "v3", "audit", "audit_v2", or
@@ -1013,6 +1019,11 @@ def analyze_with_gemini(
 
     if not image_paths:
         raise ValueError("image_paths must contain at least one frame")
+
+    response_schema = schema_cls.model_json_schema()
+    ask_transport = bool(transport_label) and use_g3
+    if ask_transport:
+        system_prompt, response_schema = _transport.with_transport(system_prompt, response_schema)
 
     frame_names = [p.name for p in image_paths]
 
@@ -1087,7 +1098,7 @@ def analyze_with_gemini(
                         system_prompt,
                         user_prompt_text,
                         _detail_model,
-                        schema_cls.model_json_schema(),
+                        response_schema,
                         (override.max_output_tokens if override and override.max_output_tokens
                          else None),
                         # Sem override (prod): nível de raciocínio e resolução vêm do
@@ -1136,6 +1147,7 @@ def analyze_with_gemini(
                     latency_ms=latency_ms,
                     model=_detail_model,
                     raw_json=raw_text,
+                    transport=_transport.parse_transport(raw_text) if ask_transport else None,
                 )
 
             except FutureTimeoutError as exc:
