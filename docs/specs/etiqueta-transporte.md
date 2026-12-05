@@ -14,8 +14,8 @@ chegou quem interage com a pilha. Com isso cada alerta ganha uma fila:
 | `bicycle`, `on_foot`, `none` | `secundaria` |
 | sem etiqueta (legado, etiqueta desligada, resposta inválida) | `NULL` |
 
-A fila **só ordena**. Nenhum alerta é escondido, barrado ou deixa de notificar. O veredito
-do detail não muda.
+A fila **só ordena**. Nenhum alerta é escondido, barrado ou deixa de notificar. A etiqueta
+não entra na regra do veredito.
 
 ## Por quê
 
@@ -31,6 +31,16 @@ O campo é estável entre leituras (37 de 39 iguais; grupo principal contra o re
 instrução é o da rodada medida (variante "só transporte"). As perguntas de rastreio do
 material ("chegou carregando", "levou", "ficou") ficaram de fora: junto com elas o
 veredito fica mais rigoroso e somem confirmadas.
+
+## Risco conhecido: a instrução a mais pode mexer um pouco no veredito
+
+A etiqueta não decide nada, mas o pedido ao modelo ganha uma frase e um campo. Na rodada
+medida, 15% dos alertas do conjunto de desenho (18 de 117; IC95% 10% a 23%) e 13% do de
+conferência (10 de 77; 7% a 22%) viraram "não" com o campo, contra cerca de 10% quando o
+mesmo pedido é só repetido. A diferença cabe na margem, mas pode existir: até uns 5% de
+alertas a menos. Os eventos que o detail negou não foram relidos com este texto (com o
+texto de quatro perguntas, 2% viraram "sim"). Ao ligar, comparar os alertas por 1.000
+eventos com os do funil A sem a etiqueta.
 
 ## Como ligar
 
