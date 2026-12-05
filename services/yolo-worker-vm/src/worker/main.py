@@ -25,6 +25,7 @@ from . import detector_structural
 from . import event_windows
 from . import gate_bedrock
 from . import gate_prefilter
+from . import transport_label
 from . import _shadow_gate51
 from ._prompts_v4picam import V4_DETAIL_PROMPT
 from .schemas_gemini import GeminiInfractionReport
@@ -41,6 +42,7 @@ from .db import (
     update_detection_event_ref,
     update_detection_gate_stats,
     update_detection_on_merge,
+    update_detection_transport,
 )
 from .detector_gemini import (
     ModelOverride,
@@ -963,6 +965,12 @@ def _process_with_gemini(
         if pilecrop_tmp_dir is not None:
             shutil.rmtree(pilecrop_tmp_dir, ignore_errors=True)
 
+    # Etiqueta do meio de transporte: só com o detail g3 e a variável ligada. Desligada,
+    # a chamada é idêntica à de antes (nem o argumento novo é passado).
+    transport_kwargs: dict[str, Any] = (
+        {"transport_label": True} if _transport_label_enabled(selected_prompt_version) else {}
+    )
+
     try:
         result = analyze_with_gemini(
             image_paths=inference_paths or sequence_paths,
@@ -972,9 +980,12 @@ def _process_with_gemini(
             prior_window_context=prior_window_context,
             prompt_version=selected_prompt_version,
             pile_crops=pile_crops_paths if use_pilecrops_prompt else None,
+            **transport_kwargs,
         )
 
         report = result.report
+        transport = getattr(result, "transport", None) if transport_kwargs else None
+        alert_queue = transport_label.queue_for(transport)
         usage: GeminiUsage = result.usage
 
         _register_gemini_success(result.latency_ms, usage, camera=camera)
@@ -1148,6 +1159,8 @@ def _process_with_gemini(
             "dino_would_reject": (bool(dino_result.should_reject)
                                   if dino_result is not None else None),
             "dino_mode": config.DINOV2_FILTER_MODE,
+            "transport": transport,
+            "alert_queue": alert_queue,
             "usage": {
                 "input_tokens": usage.input_tokens,
                 "output_tokens": usage.output_tokens,
@@ -1168,6 +1181,8 @@ def _process_with_gemini(
                     "sequence_size": len(sequence_paths),
                     "window_size": len(sequence_paths),
                     "evidence_summary": report.evidence_summary,
+                    **({"transport": transport, "alert_queue": alert_queue}
+                       if transport_kwargs else {}),
                 },
                 ensure_ascii=False,
             )
@@ -1210,6 +1225,9 @@ def _process_with_gemini(
             )
             if detection_id:
                 payload["detection_id"] = detection_id
+                if transport:
+                    # Só etiqueta e fila: o alerta já foi gravado e notificado acima.
+                    update_detection_transport(detection_id, transport, alert_queue)
                 _persist_detection_summary(
                     detection_id=detection_id,
                     device_id=device_id,
@@ -2251,6 +2269,14 @@ def _detail_prompt_version() -> str:
     if getattr(config, "GEMINI_DETAIL_PROMPT_VERSION", "") == "g3":
         return "g3"
     return config.GEMINI_PROMPT_VERSION
+
+
+def _transport_label_enabled(prompt_version: str) -> bool:
+    """Etiqueta do meio de transporte no detail (worker/transport_label.py).
+
+    Só com o detail g3: a instrução foi medida junto com esse prompt (campanha 54). Com
+    pile-crops, V1, v2 ou v3 a variável não tem efeito."""
+    return bool(getattr(config, "GEMINI_DETAIL_TRANSPORT_LABEL", False)) and prompt_version == "g3"
 
 
 def _shadow_prior_ctx(prior_had: bool, prior_waste: Optional[str]) -> Optional[str]:

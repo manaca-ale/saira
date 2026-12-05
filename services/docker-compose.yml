@@ -308,6 +308,7 @@
       - DINOV2_RETRAIN_MIN_AUC=${DINOV2_RETRAIN_MIN_AUC:-0.85}
       # Detail Agent prompt override (audit research, blank = use GEMINI_PROMPT_VERSION)
       - GEMINI_DETAIL_PROMPT_VERSION=${GEMINI_DETAIL_PROMPT_VERSION:-}
+      - GEMINI_DETAIL_TRANSPORT_LABEL=${GEMINI_DETAIL_TRANSPORT_LABEL:-false}
       # Car-stopped shadow detector (parallel to Gemini, audit only)
       - CAR_SHADOW_ENABLED=${CAR_SHADOW_ENABLED:-false}
       - CAR_MODEL_PATH=${CAR_MODEL_PATH:-/app/models/yolov8_Car_tesi_100_n.pt}

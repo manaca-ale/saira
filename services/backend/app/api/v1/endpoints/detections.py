@@ -8,7 +8,7 @@ from uuid import UUID
 from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_, func, or_, exists
+from sqlalchemy import select, and_, func, or_, exists, case
 from app.api.deps import get_db, get_current_user, require_admin
 from app.core.roles import is_admin
 from app.core.database import AsyncSessionLocal
@@ -59,6 +59,49 @@ DETECTION_SORTABLE_FIELDS: dict[str, Any] = {
     "waste_type":  Detection.waste_type,
 }
 DEFAULT_SORT_FIELD = "timestamp"
+
+# Fila do alerta pela etiqueta do meio de transporte (worker/transport_label.py).
+# A fila só ORDENA e FILTRA a pedido do operador: nenhum alerta some da lista padrão.
+ALERT_QUEUE_SORT_FIELD = "alert_queue"
+ALERT_QUEUE_VALUES = ("principal", "secundaria")
+ALERT_QUEUE_UNLABELED = "sem_fila"
+
+
+def _detection_order(sort_by: Optional[str], sort_order: Optional[str]) -> list:
+    """Cláusulas de ORDER BY da listagem.
+
+    sort_by=alert_queue ordena por prioridade da fila (principal > secundaria > sem
+    etiqueta; "desc", o padrão, põe a principal em cima) e, dentro de cada fila, do mais
+    recente para o mais antigo."""
+    if sort_by == ALERT_QUEUE_SORT_FIELD:
+        priority = case(
+            (Detection.alert_queue == "principal", 2),
+            (Detection.alert_queue == "secundaria", 1),
+            else_=0,
+        )
+        return [priority.asc() if sort_order == "asc" else priority.desc(),
+                Detection.timestamp.desc()]
+    col = DETECTION_SORTABLE_FIELDS.get(sort_by or DEFAULT_SORT_FIELD, Detection.timestamp)
+    return [col.asc() if sort_order == "asc" else col.desc()]
+
+
+def _alert_queue_filter(value: Optional[str]):
+    """Filtro opcional por fila (CSV de principal, secundaria, sem_fila).
+
+    Devolve (cláusula, vazio): cláusula None = sem filtro; vazio=True quando o pedido só
+    tem valores desconhecidos (lista vazia, como no filtro de status)."""
+    wanted = [v.lower() for v in _parse_csv(value)]
+    if not wanted:
+        return None, False
+    clauses = []
+    queues = [v for v in wanted if v in ALERT_QUEUE_VALUES]
+    if queues:
+        clauses.append(Detection.alert_queue.in_(queues))
+    if ALERT_QUEUE_UNLABELED in wanted:
+        clauses.append(Detection.alert_queue.is_(None))
+    if not clauses:
+        return None, True
+    return or_(*clauses), False
 
 
 def _parse_csv(value: Optional[str]) -> List[str]:
@@ -166,9 +209,7 @@ async def get_detections(
     if filters:
         query = query.where(and_(*filters))
 
-    col = DETECTION_SORTABLE_FIELDS.get(sort_by or DEFAULT_SORT_FIELD, Detection.timestamp)
-    order = col.asc() if sort_order == "asc" else col.desc()
-    query = query.offset(skip).limit(limit).order_by(order)
+    query = query.offset(skip).limit(limit).order_by(*_detection_order(sort_by, sort_order))
     result = await db.execute(query)
     return result.scalars().all()
 
@@ -189,6 +230,8 @@ async def search_detections(
     camera_id: Optional[int] = Query(None, ge=1),
     volume_min: Optional[float] = Query(None, ge=0),
     volume_max: Optional[float] = Query(None, ge=0),
+    alert_queue: Optional[str] = Query(
+        None, description="Fila do alerta: principal, secundaria e/ou sem_fila (CSV)"),
     sort_by: Optional[str] = Query(None, description="Campo para ordenação"),
     sort_order: Optional[str] = Query("desc", pattern="^(asc|desc)$"),
     db: AsyncSession = Depends(get_db),
@@ -263,6 +306,12 @@ async def search_detections(
     if volume_max is not None:
         filters.append(Detection.volume_m3 <= volume_max)
 
+    queue_clause, queue_empty = _alert_queue_filter(alert_queue)
+    if queue_empty:
+        return DetectionListResponse(items=[], total=0, skip=skip, limit=limit)
+    if queue_clause is not None:
+        filters.append(queue_clause)
+
     filter_expression = and_(*filters) if filters else None
 
     count_query = select(func.count(Detection.id))
@@ -275,9 +324,7 @@ async def search_detections(
     )
     if filter_expression is not None:
         query = query.where(filter_expression)
-    col = DETECTION_SORTABLE_FIELDS.get(sort_by or DEFAULT_SORT_FIELD, Detection.timestamp)
-    order = col.asc() if sort_order == "asc" else col.desc()
-    query = query.order_by(order).offset(skip).limit(limit)
+    query = query.order_by(*_detection_order(sort_by, sort_order)).offset(skip).limit(limit)
     result = await db.execute(query)
     rows = result.all()
 

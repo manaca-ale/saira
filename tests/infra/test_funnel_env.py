@@ -43,6 +43,7 @@ FUNNEL_VARS = {
     "GATE_BEDROCK_FALLBACK_GEMINI": "true",
     "GEMINI_REQUIRE_BBOX": "true",
     "GEMINI_BBOX_MIN_AREA_RATIO": "0.01",
+    "GEMINI_DETAIL_TRANSPORT_LABEL": "false",
 }
 
 # Variáveis que já existiam no compose de teste e que o teste do funil A precisa trocar
