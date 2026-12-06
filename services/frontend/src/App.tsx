@@ -26,6 +26,9 @@ const IndicadoresPage = lazy(() => import("./pages/IndicadoresPage").then((m) =>
 const LabelingPage = lazy(() => import("./pages/LabelingPage").then((m) => ({ default: m.LabelingPage })));
 const FieldDetections = lazy(() => import("./pages/field/FieldDetections"));
 const FieldCameras = lazy(() => import("./pages/field/FieldCameras"));
+const FieldSummary = lazy(() => import("./pages/field/FieldSummary"));
+const FieldMenu = lazy(() => import("./pages/field/FieldMenu"));
+const FieldDesktopOnly = lazy(() => import("./pages/field/FieldDesktopOnly"));
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -69,6 +72,8 @@ function ForcePasswordChange() {
 
 function App() {
   const fieldView = useFieldViewport();
+  // No celular, tela do computador não abre espremida: vira o aviso com saída (DESIGN.md, seção 8).
+  const desktopOnly = (page: ReactNode) => (fieldView ? <FieldDesktopOnly /> : page);
   return (
     <div className="fixed inset-0 h-dvh overflow-hidden bg-[#f8f9fa] md:w-[125%] md:h-[125vh] md:origin-top-left md:scale-[0.8]">
       <Router>
@@ -81,16 +86,18 @@ function App() {
               <Route path="/login/callback" element={<ConectaCallback />} />
               <Route path="/definir-senha" element={<SetPasswordPage />} />
               <Route path="/trocar-senha" element={<ChangePasswordPage />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/indicadores" element={<IndicadoresPage />} />
+              <Route path="/dashboard" element={fieldView ? <FieldSummary /> : <Dashboard />} />
+              <Route path="/resumo" element={fieldView ? <FieldSummary /> : <Navigate to="/dashboard" replace />} />
+              <Route path="/menu" element={fieldView ? <FieldMenu /> : <Navigate to="/dashboard" replace />} />
+              <Route path="/indicadores" element={desktopOnly(<IndicadoresPage />)} />
               <Route path="/detections" element={fieldView ? <FieldDetections /> : <Detections />} />
               {labelingEnabled && (
-                <Route path="/rotulagem" element={<LabelingPage />} />
+                <Route path="/rotulagem" element={desktopOnly(<LabelingPage />)} />
               )}
-              <Route path="/users" element={<AdminOnly><UsersPage /></AdminOnly>} />
-              <Route path="/history" element={<HistoryPage />} />
+              <Route path="/users" element={desktopOnly(<AdminOnly><UsersPage /></AdminOnly>)} />
+              <Route path="/history" element={desktopOnly(<HistoryPage />)} />
               <Route path="/cameras" element={fieldView ? <FieldCameras /> : <CameraSnapshotsPage />} />
-              <Route path="/settings/cameras" element={<AdminOnly><CamerasSettingsPage /></AdminOnly>} />
+              <Route path="/settings/cameras" element={desktopOnly(<AdminOnly><CamerasSettingsPage /></AdminOnly>)} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
