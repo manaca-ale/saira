@@ -2,6 +2,8 @@
 
 ## Decisão de escopo
 
+Alexandre aprovou o pacote A em 06/12/2026. A implementação mantém as URLs existentes, com navegação inferior no celular e consulta de mídia sob demanda. A paginação mantém a URL do filtro e oferece acesso à página anterior e à próxima.
+
 | Pacote | Entrega | Estimativa após a base |
 |---|---|---|
 | A — Consulta de campo **(recomendado)** | Ocorrências recentes e filtros, detalhe com evidência e mapa externo, link autenticado e lista de câmeras com status e última imagem sob demanda | 2–3 turnos de implementação e 1 de verificação e PR |
@@ -107,3 +109,9 @@ Exiba o período e a hora da última atualização junto dos números. Exemplo f
 ## Risco e recomendação
 
 Com a frota pausada, o teste local verifica geometria e comportamento, e a aceitação em campo depende de uma janela com câmera ativa. Usar dados fictícios nas capturas antes/depois e cenários de teste que separem câmera pausada, câmera sem comunicação e status desconhecido. Sem fotos e vídeos automáticos, a pessoa consegue confirmar o local, a hora e o estado antes de pagar o custo da mídia no 4G. O fiscal ganha mais com dois destinos e filtros curtos. Minha recomendação é A e medir uso antes de incluir a apresentação.
+
+## Validação do pacote A
+
+- Chromium verificou ocorrências e câmeras em 360, 390, 430 e 1.440 px. A 390 px, WebKit também passou nas duas telas. Conteúdo e evidências dos testes são fictícios.
+- No build final, o JavaScript inicial passou de 546 kB para 139 kB gzip, com carregamento separado das páginas. Com dados fictícios, cache frio, 1 Mb/s de download e 250 ms de latência simulados, a primeira informação apareceu em mediana de 2,73 s em ocorrências e 2,70 s em câmeras, com três execuções por tela. A medida começa com sessão ativa e não inclui tempo de uso humano, servidor real ou download da evidência.
+- O resumo de câmera é autenticado, busca em lote a última checagem e usa duas janelas do monitor para distinguir um resultado recente de uma leitura desatualizada. O horário da imagem aparece quando ela é aberta. A interface de campo não solicita novas capturas ao equipamento.

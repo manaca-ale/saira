@@ -10,6 +10,7 @@ export type PoiData = {
   id: string;
   bairro: string;
   logradouro: string;
+  rpa?: string;
   latitude: number;
   longitude: number;
   timestamp: string;
