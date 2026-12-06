@@ -1,0 +1,9 @@
+[Unit]
+Description=SAIRA - registro de saúde da Pi (uma linha em /var/log/saira/health.jsonl)
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/mkdir -p /var/lib/saira /var/log/saira
+ExecStart=/opt/saira/venv/bin/python /opt/saira/agent/saira_health.py
+TimeoutStartSec=120
+Nice=10
