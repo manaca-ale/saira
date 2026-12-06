@@ -158,6 +158,7 @@ function toFrontendFormat(d: Detection): PoiData {
     id: d.id,
     bairro: d.bairro || '',
     logradouro: d.logradouro || '',
+    rpa: d.rpa,
     latitude: toNumber(d.latitude),
     longitude: toNumber(d.longitude),
     timestamp: d.timestamp,
@@ -198,7 +199,7 @@ export async function getDetections(params?: {
   return response.data.map(toFrontendFormat);
 }
 
-export async function searchDetections(params?: DetectionSearchParams): Promise<PaginatedDetections> {
+export async function searchDetections(params?: DetectionSearchParams, signal?: AbortSignal): Promise<PaginatedDetections> {
   const safeLimit = Math.min(Math.max(params?.limit ?? 10, 1), 100);
   const statusValues = ensureStringArray(params?.status)?.map((value) =>
     normalizeStatusFilter(value) ?? value,
@@ -225,7 +226,7 @@ export async function searchDetections(params?: DetectionSearchParams): Promise<
     sort_order: params?.sort_order,
   };
 
-  const response = await api.get<DetectionSearchApiResponse>('/detections/search', { params: queryParams });
+  const response = await api.get<DetectionSearchApiResponse>('/detections/search', { params: queryParams, signal });
   return {
     items: response.data.items.map(toFrontendFormat),
     total: response.data.total,
@@ -278,8 +279,8 @@ export async function getFilterOptions(): Promise<DetectionFilterOptions> {
   };
 }
 
-export async function getDetectionById(id: string): Promise<PoiData> {
-  const response = await api.get<Detection>(`/detections/${id}`);
+export async function getDetectionById(id: string, signal?: AbortSignal): Promise<PoiData> {
+  const response = await api.get<Detection>(`/detections/${id}`, { signal });
   return toFrontendFormat(response.data);
 }
 
@@ -326,8 +327,8 @@ export async function getDetectionContextFrames(
   };
 }
 
-export async function getDetectionVideo(id: string): Promise<DetectionVideoResponse> {
-  const response = await api.get<DetectionVideoResponse>(`/detections/${id}/video`);
+export async function getDetectionVideo(id: string, signal?: AbortSignal): Promise<DetectionVideoResponse> {
+  const response = await api.get<DetectionVideoResponse>(`/detections/${id}/video`, { signal });
   return {
     ...response.data,
     video_url: response.data.video_url ? normalizeImageUrl(response.data.video_url) : response.data.video_url,

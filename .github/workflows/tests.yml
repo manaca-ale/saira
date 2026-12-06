@@ -1,6 +1,6 @@
 name: Testes
 
-# Roda as suítes pytest de cada serviço.
+# Roda as suítes pytest de cada serviço e a verificação mobile do painel.
 # - Em PRs (para qualquer branch) e sob demanda (workflow_dispatch).
 # - Em pushes de main/develop: chamado pelo deploy.yml (workflow_call) e o
 #   deploy só começa se TODAS as suítes passarem.
@@ -15,6 +15,43 @@ on:
   workflow_call:
 
 jobs:
+  frontend-mobile:
+    name: Frontend (larguras de tela)
+    # Playwright 1.58 não instala as dependências do Chromium no Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: services/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compilar o frontend
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run build
+      - name: Instalar navegador de teste
+        run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Verificar a navegação em celular e desktop
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          for tentativa in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then
+              python tests/mobile_viewports.py
+              exit $?
+            fi
+            sleep 1
+          done
+          echo "O frontend de teste não respondeu na porta 4173."
+          exit 1
+
   pytest:
     name: pytest (${{ matrix.name }})
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}

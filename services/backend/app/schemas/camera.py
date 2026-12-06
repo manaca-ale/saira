@@ -87,6 +87,15 @@ class CameraResponse(CameraBase):
         from_attributes = True
 
 
+class CameraFieldStatus(BaseModel):
+    id: int
+    name: str
+    bairro: Optional[str]
+    rpa: Optional[str]
+    state: Literal["paused", "online", "offline", "unknown"]
+    checked_at: Optional[datetime]
+
+
 class CameraLatestImageResponse(BaseModel):
     camera_id: int
     device_id: Optional[str] = None

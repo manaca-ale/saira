@@ -15,6 +15,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Tooltip } from "../components/Tooltip";
 import { useAuth } from "../contexts/AuthContext";
 import { requestPasswordReset } from "../services/passwordService";
+import { fieldViewport, panelDestination, passwordPath } from "../config/fieldView";
 import conectaLogo from "../assets/conecta.webp";
 import versaoIcone1 from "../assets/Versão icone 1.png";
 
@@ -24,11 +25,7 @@ export const Login: React.FC = () => {
   const { signIn, signInWithConecta } = useAuth();
 
   // Destino pós-login: ?next=/rota (apenas caminhos internos; nunca volta ao /login).
-  const nextParam = searchParams.get("next");
-  const redirectTarget =
-    nextParam && nextParam.startsWith("/") && !nextParam.startsWith("/login")
-      ? nextParam
-      : "/dashboard";
+  const redirectTarget = panelDestination(searchParams.get("next"));
 
   // --- Login Form State ---
   // ?email= vem da tela "Senha criada" (link do convite ou da recuperação).
@@ -77,7 +74,8 @@ export const Login: React.FC = () => {
 
     try {
       const signedUser = await signIn({ email, password });
-      navigate(signedUser?.must_change_password ? "/trocar-senha" : redirectTarget);
+      const changePath = fieldViewport() ? passwordPath(redirectTarget) : "/trocar-senha";
+      navigate(signedUser?.must_change_password ? changePath : redirectTarget);
     } catch (err: any) {
       // 429 (muitas tentativas) traz a mensagem do backend; o resto é senha errada.
       setError(err?.message?.startsWith("Muitas") ? err.message : "Email ou senha incorretos.");

@@ -1,14 +1,16 @@
 import React, { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { AuthAlert, AuthCard, PasswordField } from "../components/AuthCard";
 import { localPasswordProblem, primaryButton } from "../components/authForm";
 import { useAuth } from "../contexts/AuthContext";
 import { changePassword, errorMessage } from "../services/passwordService";
+import { defaultPanelPath, panelDestination } from "../config/fieldView";
 
 // Trocar a senha logado. Obrigatória quando a senha foi definida por um
 // administrador (must_change_password): o backend bloqueia o resto até a troca.
 export const ChangePasswordPage: React.FC = () => {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { user, loading, replaceSessionToken, signOut } = useAuth();
   const [current, setCurrent] = useState("");
   const [password, setPassword] = useState("");
@@ -38,7 +40,8 @@ export const ChangePasswordPage: React.FC = () => {
     try {
       const { access_token } = await changePassword(current, password);
       await replaceSessionToken(access_token);
-      navigate("/dashboard", { replace: true });
+      const next = panelDestination(params.get("next"));
+      navigate(next.startsWith("/trocar-senha") ? defaultPanelPath() : next, { replace: true });
     } catch (err) {
       setError(errorMessage(err, "Não foi possível trocar a senha. Tente de novo."));
     } finally {

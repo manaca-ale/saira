@@ -68,6 +68,20 @@ export interface CameraLatestImage {
   file_path?: string | null;
 }
 
+export interface CameraFieldStatus {
+  id: number;
+  name: string;
+  bairro?: string | null;
+  rpa?: string | null;
+  state: "paused" | "online" | "offline" | "unknown";
+  checked_at?: string | null;
+}
+
+export async function getCameraStatuses(signal?: AbortSignal): Promise<CameraFieldStatus[]> {
+  const response = await api.get<CameraFieldStatus[]>("/cameras/status", { signal });
+  return response.data;
+}
+
 export async function getCameras(params?: {
   skip?: number;
   limit?: number;
@@ -107,8 +121,9 @@ export async function getLatestDetectionForCamera(
 
 export async function getLatestCameraImageFromFolder(
   cameraId: number,
+  signal?: AbortSignal,
 ): Promise<CameraLatestImage | null> {
-  const response = await api.get<CameraLatestImage>(`/cameras/${cameraId}/latest-image`);
+  const response = await api.get<CameraLatestImage>(`/cameras/${cameraId}/latest-image`, { signal });
   return response.data ?? null;
 }
 

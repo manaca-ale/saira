@@ -1,5 +1,6 @@
 ﻿import axios from 'axios';
 import type { InternalAxiosRequestConfig, AxiosError } from 'axios';
+import { fieldViewport, loginPath, passwordPath } from '../config/fieldView';
 
 // Criar instância do axios com configuração base
 const api = axios.create({
@@ -32,7 +33,9 @@ api.interceptors.response.use(
       // Limpar token e redirecionar para login
       localStorage.removeItem('@Saira:token');
       localStorage.removeItem('@Saira:user');
-      window.location.href = '/login';
+      const { pathname, search } = window.location;
+      const resumeInField = fieldViewport() && (pathname === '/detections' || pathname === '/cameras');
+      window.location.href = resumeInField ? loginPath(pathname + search) : '/login';
     }
     // Senha provisória: o backend só libera /auth/me e a troca de senha.
     const detail = (error.response?.data as any)?.detail;
@@ -41,7 +44,8 @@ api.interceptors.response.use(
       detail === 'password_change_required' &&
       window.location.pathname !== '/trocar-senha'
     ) {
-      window.location.href = '/trocar-senha';
+      const { pathname, search } = window.location;
+      window.location.href = fieldViewport() ? passwordPath(pathname + search) : '/trocar-senha';
     }
     return Promise.reject(error);
   }

@@ -2,18 +2,20 @@ import json
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, List, Optional
 from fastapi import APIRouter, Body, Depends, HTTPException, status, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, true
 from sqlalchemy.exc import IntegrityError
 from geoalchemy2.functions import ST_SetSRID, ST_MakePoint
 from app.api.deps import get_db, get_current_user, require_admin
+from app.core.config import settings
 from app.core.redis import get_redis, init_redis
 from app.models.user import User
 from app.models.camera import Camera
+from app.models.camera_heartbeat import CameraHeartbeat
 from app.utils.uploads import (
     UPLOADS_ROOT,
     IMAGE_EXTENSIONS,
@@ -23,6 +25,7 @@ from app.utils.uploads import (
 from app.schemas.camera import (
     CameraBgsubConfigUpdate,
     CameraCreate,
+    CameraFieldStatus,
     CameraLatestImageResponse,
     CameraLiveSessionResponse,
     CameraPolygonResponse,
@@ -131,6 +134,44 @@ async def get_cameras(
     query = query.offset(skip).limit(limit).order_by(order)
     result = await db.execute(query)
     return result.scalars().all()
+
+
+@router.get("/status", response_model=List[CameraFieldStatus])
+async def get_camera_statuses(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Resumo de conectividade em lote, baseado na última verificação do monitor."""
+    last_check = (
+        select(CameraHeartbeat.checked_at, CameraHeartbeat.is_online)
+        .where(CameraHeartbeat.camera_id == Camera.id)
+        .order_by(CameraHeartbeat.checked_at.desc(), CameraHeartbeat.id.desc())
+        .limit(1)
+        .lateral()
+    )
+    rows = await db.execute(
+        select(Camera.id, Camera.name, Camera.bairro, Camera.rpa, Camera.is_active,
+               last_check.c.checked_at, last_check.c.is_online)
+        .select_from(Camera)
+        .outerjoin(last_check, true())
+        .order_by(Camera.name, Camera.id)
+    )
+    cutoff = datetime.now(timezone.utc) - timedelta(
+        minutes=2 * settings.CAMERA_OFFLINE_CHECK_INTERVAL_MINUTES
+    )
+    output = []
+    for camera_id, name, bairro, rpa, active, checked_at, online in rows:
+        if not active:
+            state = "paused"
+        elif checked_at is None or checked_at < cutoff:
+            state = "unknown"
+        else:
+            state = "online" if online else "offline"
+        output.append(CameraFieldStatus(
+            id=camera_id, name=name, bairro=bairro, rpa=rpa,
+            state=state, checked_at=checked_at,
+        ))
+    return output
 
 
 @router.get("/{camera_id}", response_model=CameraResponse)
