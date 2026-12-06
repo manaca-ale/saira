@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ImageOff, Link2, MapPinned, Navigation, Video } from "lucide-react";
+import { ChevronLeft, ImageOff, Link2, MapPinned, Navigation, Search, Video } from "lucide-react";
 import {
   getDetectionById, getDetectionVideo, searchDetections, type PoiData,
 } from "../../services/detectionService";
@@ -154,6 +154,7 @@ function OccurrenceList({ hidden }: { hidden: boolean }) {
         <>
           {list.data.items.length === 0 && (
             <div className={`${fieldCard} text-center`}>
+              <Search size={24} className="mx-auto mb-2 text-gray-500" aria-hidden="true" />
               <p className="font-semibold">Nenhuma ocorrência encontrada.</p>
               <p className="mt-1 text-sm text-[#6b7280]">{filtered ? "Tente outro filtro ou volte para as recentes." : "Quando as câmeras registrarem algo, aparece aqui."}</p>
               {filtered && <button type="button" onClick={clear} className={`${action} mt-3`}>Limpar filtros</button>}
@@ -175,7 +176,7 @@ function OccurrenceList({ hidden }: { hidden: boolean }) {
                         <span className="text-[13px] tabular-nums text-[#6b7280]">{fieldWhen(item.timestamp)}</span>
                       </div>
                       <p className="truncate text-base font-semibold">{item.logradouro || "Endereço sem registro"}</p>
-                      <p className="truncate text-[13px] text-[#6b7280]">{place(item) || item.cameraName || "Local sem registro"}</p>
+                      <p className="truncate text-sm text-[#6b7280]">{place(item) || item.cameraName || "Local sem registro"}</p>
                     </div>
                   </Link>
                 </li>
@@ -209,7 +210,7 @@ function OccurrenceDetail({ id, back }: { id: string; back: () => void }) {
   const item = detail.data;
   const coordinates = item && Math.abs(item.latitude) <= 90 && Math.abs(item.longitude) <= 180
     && (item.latitude !== 0 || item.longitude !== 0);
-  const tile = "flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl text-[13px] font-semibold active:scale-[0.98]";
+  const tile = "flex min-h-16 flex-col items-center justify-center gap-1 rounded-2xl text-sm font-semibold active:scale-[0.98]";
   const facts = item ? [
     ["Tipo de resíduo", item.wasteType],
     ["Volume estimado", item.volume ? `${String(item.volume).replace(".", ",")} m³` : ""],

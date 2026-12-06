@@ -80,13 +80,9 @@ const RPA_OPTIONS = [
 ];
 
 const getRpaForPoi = (poi: PoiData) => {
-  const key = `${poi.bairro}-${poi.logradouro}`;
-  let hash = 0;
-  for (let i = 0; i < key.length; i += 1) {
-    hash = (hash * 31 + key.charCodeAt(i)) | 0;
-  }
-  const index = Math.abs(hash) % 6;
-  return `RPA ${index + 1}`;
+  const rpa = poi.rpa?.trim();
+  if (!rpa) return "—";
+  return /^[1-6]$/.test(rpa) ? `RPA ${rpa}` : rpa;
 };
 
 // --- COLUMN CONFIGURATION ---

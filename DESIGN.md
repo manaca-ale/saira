@@ -81,14 +81,14 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 - **Chip de filtro:** `rounded-full`, `muted` quando inativo, `ink` com texto `lime-soft` quando ativo, rolagem lateral se não couber.
 - **Cabeçalho do celular (direção B):** faixa `ink` com cantos de baixo `rounded-3xl` (24 px); título ou número do dia em destaque, `lime-soft` para o que precisa saltar; resumo do status em pílulas escuras.
 - **Cartão de ocorrência no celular (direção B):** fundo `surface`, `rounded-2xl`, `shadow-sm`, sem borda; miniatura da evidência à esquerda (76 px, `rounded-xl`); pílula de status e horário na primeira linha; endereço em 16 px semibold; bairro e RPA em `text-2`; o cartão inteiro é um link para o detalhe.
-- **Câmeras no celular:** barra de saúde (no ar, sem sinal, pausada) no cabeçalho e grade de 2 colunas com a última imagem e a pílula de estado.
+- **Câmeras no celular:** barra de saúde no cabeçalho e grade de 2 colunas com pílula de estado. O cartão abre a última imagem sob demanda, com a data do registro.
 - **Detalhe da ocorrência:** foto grande no topo (toque amplia), cartão com endereço, bairro e hora, grade de 3 ações (Como chegar em `lime`, Ver vídeo, Ver no mapa) e lista de dados.
 - **Navegação do celular (direção B):** barra inferior branca com 4 abas (Ocorrências, Câmeras, Resumo, Menu); a aba ativa ganha uma pílula `lime` atrás do ícone e rótulo `ink` semibold; área segura do iPhone respeitada (`index.css`).
 - **Estados:** todo bloco que carrega tem esqueleto cinza (não só o texto "Carregando…"); vazio tem ícone, uma frase e a ação que resolve; erro diz o que houve e tem "Tentar de novo".
 
 ## 7. Padrões para o celular
 
-- **Imagem primeiro:** na lista e no detalhe, a evidência aparece sem precisar tocar em "Abrir foto".
+- **Imagem primeiro:** na lista e no detalhe da ocorrência, a evidência aparece sem precisar tocar em "Abrir foto". A grade de câmeras prioriza status e só busca a foto ao abrir um cartão.
 - Cabeçalho da tela fixo e enxuto: título, contagem ("12 hoje") e no máximo uma ação.
 - Ações do detalhe (mapa, foto, vídeo, link) agrupadas numa barra ou grade de ícones com rótulo, não em botões soltos empilhados.
 - Abrir no mapa do celular ("Como chegar") é ação de destaque no detalhe para o fiscal.

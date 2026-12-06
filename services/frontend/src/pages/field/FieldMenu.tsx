@@ -22,7 +22,8 @@ export default function FieldMenu() {
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#262626] text-[17px] font-bold text-[#d9f99d]" aria-hidden="true">{initials}</span>
           <div className="min-w-0">
             <h1 className="truncate text-lg font-bold">{user?.name ?? "Minha conta"}</h1>
-            <p className="truncate text-[13px] text-[#a3a3a3]">{[user?.email, isAdmin ? "Administrador" : "Operador"].filter(Boolean).join(" · ")}</p>
+            {user?.email && <p className="break-all text-sm text-[#a3a3a3]">{user.email}</p>}
+            <p className="text-sm text-[#a3a3a3]">{isAdmin ? "Administrador" : "Operador"}</p>
           </div>
         </div>
       </FieldHeader>
@@ -37,6 +38,7 @@ export default function FieldMenu() {
                 <span className="sr-only">não lidas: </span>{unreadCount}
               </span>
             )}
+            <ChevronRight size={18} className="text-gray-500" aria-hidden="true" />
           </button>
           <Link to="/trocar-senha" className={row}>
             <KeyRound size={20} aria-hidden="true" />
@@ -59,7 +61,7 @@ export default function FieldMenu() {
             </div>
           )}
         </section>
-        <p className="pt-1 text-center text-xs text-[#9ca3af]">SAÍRA · Prefeitura do Recife</p>
+        <p className="pt-1 text-center text-sm text-gray-500">SAÍRA · Prefeitura do Recife</p>
       </div>
     </FieldLayout>
   );

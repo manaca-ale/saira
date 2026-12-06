@@ -39,10 +39,10 @@ export function fieldWhen(value?: string | null) {
 }
 
 const TONES = {
-  green: { pill: "bg-[#dcfce7] text-[#15803d]", dot: "bg-[#22c55e]" },
-  orange: { pill: "bg-[#ffedd5] text-[#c2410c]", dot: "bg-[#f97316]" },
-  red: { pill: "bg-[#fee2e2] text-[#b91c1c]", dot: "bg-[#ef4444]" },
-  gray: { pill: "bg-[#f3f4f6] text-[#4b5563]", dot: "bg-[#9ca3af]" },
+  green: { pill: "bg-[#dcfce7] text-green-800", dot: "bg-[#22c55e]" },
+  orange: { pill: "bg-[#ffedd5] text-orange-900", dot: "bg-[#f97316]" },
+  red: { pill: "bg-[#fee2e2] text-red-900", dot: "bg-[#ef4444]" },
+  gray: { pill: "bg-gray-100 text-gray-700", dot: "bg-[#9ca3af]" },
 };
 export type Tone = keyof typeof TONES;
 export const STATUS_TONE: Record<string, Tone> = {

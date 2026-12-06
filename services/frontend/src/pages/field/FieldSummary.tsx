@@ -84,7 +84,7 @@ export default function FieldSummary() {
               {months.data.map((m, i) => (
                 <li key={m.key} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <span className="text-[11px] font-semibold tabular-nums text-[#374151]">{m.count}</span>
-                  <span className={`w-full rounded-t-md rounded-b-sm ${i === 5 ? "bg-[#ccff33]" : "bg-[#d1d5db]"}`}
+                  <span className={`w-full rounded-t-md rounded-b-sm ${i === 5 ? "bg-[#1a1a1a]" : "bg-[#6b7280]"}`}
                     style={{ height: `${Math.max(4, (m.count / max) * 72)}px` }} aria-hidden="true" />
                   <span className="text-[11px] text-[#6b7280]">{m.label}</span>
                 </li>
@@ -126,7 +126,8 @@ export default function FieldSummary() {
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-semibold text-[#15803d]">Último caso confirmado</span>
               <span className="block truncate text-[15px] font-semibold">{last.data.logradouro || "Endereço sem registro"}</span>
-              <span className="block truncate text-[13px] text-[#6b7280]">{[last.data.bairro, fieldWhen(last.data.timestamp)].filter(Boolean).join(" · ")}</span>
+              {last.data.bairro && <span className="block truncate text-sm text-[#6b7280]">{last.data.bairro}</span>}
+              <span className="block text-sm tabular-nums text-[#6b7280]">{fieldWhen(last.data.timestamp)}</span>
             </span>
             <ChevronRight size={18} className="shrink-0 text-[#9ca3af]" aria-hidden="true" />
           </Link>

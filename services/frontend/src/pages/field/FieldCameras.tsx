@@ -25,17 +25,17 @@ function CameraTile({ camera }: { camera: CameraFieldStatus }) {
   const image = useFieldRequest(open ? loadImage : null);
   const state = STATE[camera.state];
   return (
-    <li>
+    <li className="min-w-0">
       <button type="button" aria-label={`Abrir última imagem de ${camera.name}`}
-        onClick={() => { setOpen(true); dialog.current?.showModal(); }}
-        className="flex w-full flex-col overflow-hidden rounded-2xl bg-white text-left shadow-sm active:scale-[0.98]">
+        onClick={() => { setImageFailed(false); setOpen(true); dialog.current?.showModal(); }}
+        className="flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white text-left shadow-sm active:scale-[0.98]">
         <span className="relative flex h-24 w-full items-center justify-center bg-[#e5e7eb] text-[#6b7280]">
-          <span className="flex flex-col items-center gap-1 text-xs font-medium"><Camera size={22} aria-hidden="true" />Ver imagem</span>
-          <StatusPill label={state.label} tone={state.tone} className="absolute left-2 top-2 text-[11px]" />
+          <span className="mt-6 flex flex-col items-center gap-1 text-sm font-medium"><Camera size={22} aria-hidden="true" />Ver imagem</span>
+          <StatusPill label={state.label} tone={state.tone} className="absolute left-2 top-2 max-w-[calc(100%-1rem)]" />
         </span>
-        <span className="block px-2.5 pb-3 pt-2">
+        <span className="block w-full px-2.5 pb-3 pt-2">
           <span className="block truncate text-sm font-semibold">{camera.name}</span>
-          <span className="block truncate text-xs text-[#6b7280]">
+          <span className="block text-sm text-[#6b7280]">
             {camera.checked_at ? `Checada ${fieldWhen(camera.checked_at).toLowerCase()}` : [camera.bairro, camera.rpa].filter(Boolean).join(" · ") || "Sem checagem"}
           </span>
         </span>
@@ -51,7 +51,7 @@ function CameraTile({ camera }: { camera: CameraFieldStatus }) {
             <button type="button" className="min-h-11 shrink-0 rounded-full bg-[#262626] px-4 text-sm font-semibold"
               onClick={() => dialog.current?.close()}>Fechar</button>
           </div>
-          {image.loading && <p role="status" className="text-sm text-[#a3a3a3]">Consultando última imagem…</p>}
+          {image.loading && <FieldSkeleton label="Consultando última imagem…" rows={1} className="aspect-video" />}
           {(image.error || imageFailed) && (
             <div className="space-y-2">
               <p role="alert">Não foi possível carregar a imagem.</p>
@@ -94,7 +94,7 @@ export default function FieldCameras() {
             <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
               {counts.map(({ key, n }) => <span key={key} className={STATE[key].bar} style={{ flex: n }} />)}
             </div>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#a3a3a3]">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[#a3a3a3]">
               {counts.map(({ key, n }) => (
                 <li key={key} className="flex items-center gap-1.5">
                   <span className={`size-2 rounded-full ${STATE[key].bar}`} aria-hidden="true" />{STATE[key].label}: {n}
