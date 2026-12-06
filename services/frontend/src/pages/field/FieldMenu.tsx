@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Bell, ChevronRight, KeyRound, LogOut, Monitor } from "lucide-react";
+import { Bell, ChevronRight, KeyRound, LogOut } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { useNotifications } from "../../contexts/NotificationContext";
 import { FieldHeader, FieldLayout } from "./FieldLayout";
@@ -14,7 +14,6 @@ export default function FieldMenu() {
   const [confirmExit, setConfirmExit] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const initials = (user?.name ?? "").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase() || "?";
-  const desktopOnly = ["Painel completo", "Histórico", "Indicadores", ...(isAdmin ? ["Usuários", "Configurações de câmera"] : [])];
 
   return (
     <FieldLayout header={(
@@ -59,15 +58,6 @@ export default function FieldMenu() {
               </div>
             </div>
           )}
-        </section>
-        <section className="flex gap-3 rounded-2xl bg-[#eceef0] p-4">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#374151]" aria-hidden="true"><Monitor size={20} /></span>
-          <div>
-            <h2 className="text-[15px] font-semibold">No computador</h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#4b5563]">
-              {desktopOnly.join(", ").replace(/, ([^,]*)$/, " e $1")} ficam no SAÍRA do computador.
-            </p>
-          </div>
         </section>
         <p className="pt-1 text-center text-xs text-[#9ca3af]">SAÍRA · Prefeitura do Recife</p>
       </div>

@@ -41,10 +41,18 @@ RESPONSES = {
 }
 PAGES = {"/detections": "Rua Exemplo", "/cameras": "Câmera de exemplo"}
 MOBILE_PAGES = {"/resumo": "Confirmadas por mês", "/menu": "Trocar senha"}
-# Jornada no celular (DESIGN.md, seção 8): tela do computador vira aviso com saída, nunca tela quebrada.
-DESKTOP_ONLY = {"/history": "O Histórico é do computador", "/indicadores": "Os Indicadores é do computador",
-                "/users": "A gestão de usuários é do computador",
-                "/settings/cameras": "A configuração de câmeras é do computador"}
+MOBILE_REDIRECTS = {
+    "/history": "/detections",
+    "/history?start_date=2026-09-01&end_date=2026-09-30&sort=asc":
+        "/detections?start_date=2026-09-01&end_date=2026-09-30",
+    "/history?end_date=2026-09-30": "/detections?end_date=2026-09-30",
+    "/indicadores": "/resumo",
+    "/users": "/menu",
+    "/settings/cameras": "/menu",
+    "/settings": "/menu",
+    "/settings/outra-rota": "/menu",
+    "/rotulagem": "/menu",
+}
 MOBILE_TABS = ("Ocorrências", "Câmeras", "Resumo", "Menu")
 
 
@@ -183,6 +191,7 @@ def check_field_tasks(page, url, width, captures):
     nav.get_by_role("link", name="Menu").click()
     menu = page.locator("main")
     expect(menu.get_by_role("link", name="Trocar senha")).to_be_visible()
+    expect(menu.get_by_text("No computador", exact=True)).to_have_count(0)
     for gone in ("Painel", "Histórico", "Indicadores", "Usuários"):
         expect(menu.get_by_role("link", name=gone)).to_have_count(0)
     menu.get_by_role("button", name="Sair").click()
@@ -192,18 +201,17 @@ def check_field_tasks(page, url, width, captures):
 
 
 def check_mobile_journey(page, url, width):
-    """Toda rota do computador aberta no celular tem barra de baixo, aviso e saída."""
+    """Regressão de 06/12/2026: links do desktop abrem a tela de campo equivalente."""
     page.goto(url + "/dashboard")
     expect(page.get_by_role("heading", name="Resumo", exact=True)).to_be_visible()
     check_layout(page, width)
-    for path, heading in DESKTOP_ONLY.items():
+    for path, destination in MOBILE_REDIRECTS.items():
         page.goto(url + path)
-        expect(page.get_by_role("heading", name=heading)).to_be_visible()
+        expect(page).to_have_url(url + destination)
+        marker = {**PAGES, **MOBILE_PAGES}[urlsplit(destination).path]
+        expect(page.get_by_text(marker, exact=True).first).to_be_visible()
         check_layout(page, width)
-        expect(page.get_by_role("link", name="Ir para Ocorrências")).to_be_visible()
-        print(f"{width}x{page.viewport_size['height']} {path} aviso OK")
-    page.get_by_role("link", name="Ir para Ocorrências").click()
-    expect(page.get_by_text("Rua Exemplo", exact=True).first).to_be_visible()
+        print(f"{width}x{page.viewport_size['height']} {path} → {destination} OK")
 
 
 def check_deep_link(browser, url):
@@ -246,8 +254,8 @@ def main():
                     check_layout(page, width)
                 print(f"{width}x{height} {path} OK")
             if width < 768 and not args.somente_capturas:
-                check_field_tasks(page, url, width, args.capturas)
                 check_mobile_journey(page, url, width)
+                check_field_tasks(page, url, width, args.capturas)
             page.close()
         if not args.somente_capturas:
             check_deep_link(browser, url)

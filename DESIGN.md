@@ -97,7 +97,7 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 
 ## 8. Jornadas no celular (o que cada caminho mostra)
 
-Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída** (barra de baixo ou voltar). Telas do computador nunca abrem espremidas no celular.
+Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída** (barra de baixo ou voltar). Links de telas do computador redirecionam direto para o destino equivalente no celular.
 
 | Entrada ou toque | Onde chega no celular | Estado em 06/12/2026 |
 |---|---|---|
@@ -109,9 +109,11 @@ Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída
 | Detalhe → Como chegar / Ver vídeo / Ver no mapa / Copiar link | App de mapas, vídeo em tela cheia, área de transferência | existe, falta o visual B |
 | Aba Câmeras → cartão | Última imagem em tela cheia | existe, falta o visual B |
 | Aba Resumo | Números de hoje e do mês, saúde das câmeras, último caso confirmado | a fazer |
-| Menu → Notificações, Trocar senha, Sair | Gaveta de notificações, troca de senha, confirmação de saída | a fazer no visual B |
-| Menu → Painel, Histórico, Indicadores, Usuários, Configurações | **não aparecem**: só o aviso "No computador" | a fazer (hoje abrem telas quebradas; Indicadores some com a barra de baixo) |
-| Link direto de tela do computador (`/dashboard`, `/history`, `/indicadores`, `/users`, `/settings/*`) | Tela "é do computador", com Copiar link e Ir para Ocorrências | a fazer |
+| Menu → Notificações, Trocar senha, Sair | Gaveta de notificações, troca de senha, confirmação de saída | ações disponíveis no celular |
+| Link direto para `/history` | Ocorrências, mantendo o período de `start_date` e `end_date` | redireciona |
+| Link direto para `/indicadores` | Resumo (`/resumo`) | redireciona |
+| Link direto para `/dashboard` | Resumo | mantém o endereço do Painel |
+| Link direto para `/users`, `/settings/*` ou `/rotulagem` | Menu (`/menu`) | redireciona |
 | Sem conexão ou sessão expirada | Erro com "Tentar de novo"; login que volta para onde estava | existe (PR #121) |
 
 O teste `services/frontend/tests/mobile_viewports.py` passa por todas as linhas desta tabela em 390 px: cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado.

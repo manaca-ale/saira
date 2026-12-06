@@ -28,7 +28,6 @@ const FieldDetections = lazy(() => import("./pages/field/FieldDetections"));
 const FieldCameras = lazy(() => import("./pages/field/FieldCameras"));
 const FieldSummary = lazy(() => import("./pages/field/FieldSummary"));
 const FieldMenu = lazy(() => import("./pages/field/FieldMenu"));
-const FieldDesktopOnly = lazy(() => import("./pages/field/FieldDesktopOnly"));
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -70,10 +69,19 @@ function ForcePasswordChange() {
   return null;
 }
 
+function FieldHistoryRedirect() {
+  const { search } = useLocation();
+  const historyFilters = new URLSearchParams(search);
+  const filters = new URLSearchParams();
+  for (const name of ["start_date", "end_date"]) {
+    const date = historyFilters.get(name);
+    if (date) filters.set(name, date);
+  }
+  return <Navigate to={{ pathname: "/detections", search: filters.toString() }} replace />;
+}
+
 function App() {
   const fieldView = useFieldViewport();
-  // No celular, tela do computador não abre espremida: vira o aviso com saída (DESIGN.md, seção 8).
-  const desktopOnly = (page: ReactNode) => (fieldView ? <FieldDesktopOnly /> : page);
   return (
     <div className="fixed inset-0 h-dvh overflow-hidden bg-[#f8f9fa] md:w-[125%] md:h-[125vh] md:origin-top-left md:scale-[0.8]">
       <Router>
@@ -89,15 +97,19 @@ function App() {
               <Route path="/dashboard" element={fieldView ? <FieldSummary /> : <Dashboard />} />
               <Route path="/resumo" element={fieldView ? <FieldSummary /> : <Navigate to="/dashboard" replace />} />
               <Route path="/menu" element={fieldView ? <FieldMenu /> : <Navigate to="/dashboard" replace />} />
-              <Route path="/indicadores" element={desktopOnly(<IndicadoresPage />)} />
+              <Route path="/indicadores" element={fieldView ? <Navigate to="/resumo" replace /> : <IndicadoresPage />} />
               <Route path="/detections" element={fieldView ? <FieldDetections /> : <Detections />} />
-              {labelingEnabled && (
-                <Route path="/rotulagem" element={desktopOnly(<LabelingPage />)} />
+              {(fieldView || labelingEnabled) && (
+                <Route path="/rotulagem" element={fieldView ? <Navigate to="/menu" replace /> : <LabelingPage />} />
               )}
-              <Route path="/users" element={desktopOnly(<AdminOnly><UsersPage /></AdminOnly>)} />
-              <Route path="/history" element={desktopOnly(<HistoryPage />)} />
+              <Route path="/users" element={fieldView ? <Navigate to="/menu" replace /> : <AdminOnly><UsersPage /></AdminOnly>} />
+              <Route path="/history" element={fieldView ? <FieldHistoryRedirect /> : <HistoryPage />} />
               <Route path="/cameras" element={fieldView ? <FieldCameras /> : <CameraSnapshotsPage />} />
-              <Route path="/settings/cameras" element={desktopOnly(<AdminOnly><CamerasSettingsPage /></AdminOnly>)} />
+              {fieldView ? (
+                <Route path="/settings/*" element={<Navigate to="/menu" replace />} />
+              ) : (
+                <Route path="/settings/cameras" element={<AdminOnly><CamerasSettingsPage /></AdminOnly>} />
+              )}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
