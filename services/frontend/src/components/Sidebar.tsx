@@ -4,7 +4,6 @@ import {
   Cctv,
   Users,
   Settings,
-  Menu,
   LogOut,
   History,
   Bell,
@@ -26,7 +25,6 @@ export const Sidebar: React.FC = () => {
   // --- Modal State ---
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuItems = [
     { icon: LayoutDashboard, label: "Painel", path: "/dashboard" },
@@ -40,11 +38,6 @@ export const Sidebar: React.FC = () => {
   ];
   const settingsPath = "/settings/cameras";
   const isSettingsActive = location.pathname.startsWith("/settings");
-  const openMobilePath = (path: string) => {
-    setIsMobileMenuOpen(false);
-    navigate(path);
-  };
-  const primaryItems = menuItems.filter(({ path }) => path === "/detections" || path === "/cameras");
 
   const handleLogoutClick = () => {
     setShowLogoutConfirm(true);
@@ -75,77 +68,6 @@ export const Sidebar: React.FC = () => {
         }
       `}</style>
 
-      <nav
-        aria-label="Navegação móvel"
-        className="saira-mobile-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-[#1a1a1a] text-white md:hidden"
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && isMobileMenuOpen) {
-            setIsMobileMenuOpen(false);
-            event.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
-          }
-        }}
-      >
-        {[...primaryItems].reverse().map(({ icon: Icon, label, path }) => {
-          const active = location.pathname === path;
-          return (
-            <button
-              key={path}
-              type="button"
-              aria-current={active ? "page" : undefined}
-              onClick={() => openMobilePath(path)}
-              className={`flex h-16 flex-col items-center justify-center gap-1 text-sm font-semibold ${active ? "text-[#d9f99d]" : ""}`}
-            >
-              <Icon size={20} aria-hidden="true" />
-              {label}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="saira-mobile-menu"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="flex h-16 flex-col items-center justify-center gap-1 text-sm font-semibold"
-        >
-          <Menu size={20} aria-hidden="true" />
-          Menu
-        </button>
-        <div
-          id="saira-mobile-menu"
-          hidden={!isMobileMenuOpen}
-          className="absolute inset-x-0 bottom-full max-h-[60dvh] overflow-y-auto border-y border-gray-700 bg-[#1a1a1a]"
-        >
-          {[
-            ...menuItems.filter((item) => !primaryItems.includes(item)),
-            ...(isAdmin ? [{ label: "Configuração de câmeras", path: settingsPath }] : []),
-            { label: "Trocar senha", path: "/trocar-senha" },
-          ].map(({ label, path }) => (
-            <button key={path} type="button" onClick={() => openMobilePath(path)} className="block min-h-11 w-full px-4 text-left">
-              {label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              toggleDrawer();
-            }}
-            className="block min-h-11 w-full px-4 text-left"
-          >
-            {unreadCount ? `Notificações (${unreadCount})` : "Notificações"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              handleLogoutClick();
-            }}
-            className="block min-h-11 w-full px-4 text-left"
-          >
-            Sair
-          </button>
-        </div>
-      </nav>
 
       <div className="h-full w-20 bg-[#1a1a1a] hidden md:flex flex-col items-center py-6 absolute left-0 top-0 z-40 border-r border-gray-800">
         <div className="w-full flex items-center justify-center mb-6">

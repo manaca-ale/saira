@@ -26,6 +26,8 @@ const IndicadoresPage = lazy(() => import("./pages/IndicadoresPage").then((m) =>
 const LabelingPage = lazy(() => import("./pages/LabelingPage").then((m) => ({ default: m.LabelingPage })));
 const FieldDetections = lazy(() => import("./pages/field/FieldDetections"));
 const FieldCameras = lazy(() => import("./pages/field/FieldCameras"));
+const FieldSummary = lazy(() => import("./pages/field/FieldSummary"));
+const FieldMenu = lazy(() => import("./pages/field/FieldMenu"));
 
 class PageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -67,6 +69,17 @@ function ForcePasswordChange() {
   return null;
 }
 
+function FieldHistoryRedirect() {
+  const { search } = useLocation();
+  const historyFilters = new URLSearchParams(search);
+  const filters = new URLSearchParams();
+  for (const name of ["start_date", "end_date"]) {
+    const date = historyFilters.get(name);
+    if (date) filters.set(name, date);
+  }
+  return <Navigate to={{ pathname: "/detections", search: filters.toString() }} replace />;
+}
+
 function App() {
   const fieldView = useFieldViewport();
   return (
@@ -81,16 +94,22 @@ function App() {
               <Route path="/login/callback" element={<ConectaCallback />} />
               <Route path="/definir-senha" element={<SetPasswordPage />} />
               <Route path="/trocar-senha" element={<ChangePasswordPage />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/indicadores" element={<IndicadoresPage />} />
+              <Route path="/dashboard" element={fieldView ? <FieldSummary /> : <Dashboard />} />
+              <Route path="/resumo" element={fieldView ? <FieldSummary /> : <Navigate to="/dashboard" replace />} />
+              <Route path="/menu" element={fieldView ? <FieldMenu /> : <Navigate to="/dashboard" replace />} />
+              <Route path="/indicadores" element={fieldView ? <Navigate to="/resumo" replace /> : <IndicadoresPage />} />
               <Route path="/detections" element={fieldView ? <FieldDetections /> : <Detections />} />
-              {labelingEnabled && (
-                <Route path="/rotulagem" element={<LabelingPage />} />
+              {(fieldView || labelingEnabled) && (
+                <Route path="/rotulagem" element={fieldView ? <Navigate to="/menu" replace /> : <LabelingPage />} />
               )}
-              <Route path="/users" element={<AdminOnly><UsersPage /></AdminOnly>} />
-              <Route path="/history" element={<HistoryPage />} />
+              <Route path="/users" element={fieldView ? <Navigate to="/menu" replace /> : <AdminOnly><UsersPage /></AdminOnly>} />
+              <Route path="/history" element={fieldView ? <FieldHistoryRedirect /> : <HistoryPage />} />
               <Route path="/cameras" element={fieldView ? <FieldCameras /> : <CameraSnapshotsPage />} />
-              <Route path="/settings/cameras" element={<AdminOnly><CamerasSettingsPage /></AdminOnly>} />
+              {fieldView ? (
+                <Route path="/settings/*" element={<Navigate to="/menu" replace />} />
+              ) : (
+                <Route path="/settings/cameras" element={<AdminOnly><CamerasSettingsPage /></AdminOnly>} />
+              )}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

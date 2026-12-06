@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -27,6 +28,8 @@ RESPONSES = {
         {"id": 1, "name": CAMERA["name"], "bairro": "Bairro Modelo",
          "state": "online", "checked_at": "2026-12-06T12:00:00-03:00"},
         {"id": 2, "name": "Câmera da praça", "state": "paused", "checked_at": None},
+        {"id": 3, "name": "Câmera da avenida", "state": "offline", "checked_at": None},
+        {"id": 4, "name": "Câmera do mercado", "state": "unknown", "checked_at": None},
     ],
     "/cameras/1/latest-image": {"camera_id": 1, "image_url": "/fixture/camera.svg",
                                 "captured_at": "2026-12-05T10:00:00-03:00"},
@@ -37,13 +40,29 @@ RESPONSES = {
     "/notifications/": {"items": [], "unread_count": 0, "total": 0},
     "/notifications/summary": {"unread_count": 0, "since_last_login": 0, "by_rpa": {}},
     "/notifications/stream-ticket": {"ticket": "fixture"},
+    "/dashboard/occurrences-by-month": [{"month": "2026-12", "count": 3}, {"month": "2026-11", "count": 5}],
 }
 PAGES = {"/detections": "Rua Exemplo", "/cameras": "Câmera de exemplo"}
+MOBILE_PAGES = {"/resumo": "Confirmadas por mês", "/menu": "Trocar senha"}
+MOBILE_REDIRECTS = {
+    "/history": "/detections",
+    "/history?start_date=2026-09-01&end_date=2026-09-30&sort=asc":
+        "/detections?start_date=2026-09-01&end_date=2026-09-30",
+    "/history?end_date=2026-09-30": "/detections?end_date=2026-09-30",
+    "/indicadores": "/resumo",
+    "/users": "/menu",
+    "/settings/cameras": "/menu",
+    "/settings": "/menu",
+    "/settings/outra-rota": "/menu",
+    "/rotulagem": "/menu",
+}
+MOBILE_TABS = ("Ocorrências", "Câmeras", "Resumo", "Menu")
 
 
 def new_page(browser, url, width, height, *, signed_in=True):
     page = browser.new_page(viewport={"width": width, "height": height})
     page.set_default_timeout(8000)
+    page.clock.set_fixed_time(datetime.fromisoformat("2026-12-06T12:00:00-03:00"))
     user = json.dumps(USER, ensure_ascii=True)
     if signed_in:
         page.add_init_script(f"""
@@ -93,8 +112,8 @@ def check_layout(page, width):
     assert main.bounding_box()["width"] == width
     assert main.evaluate("(el) => el.scrollWidth === el.clientWidth"), "Shell com rolagem lateral"
     assert main.bounding_box()["y"] + main.bounding_box()["height"] <= nav.bounding_box()["y"]
-    for label in ("Ocorrências", "Câmeras", "Menu"):
-        target = nav.get_by_role("button", name=label, exact=True).bounding_box()
+    for label in MOBILE_TABS:
+        target = nav.get_by_role("link", name=label, exact=True).bounding_box()
         assert target["width"] >= 44 and target["height"] >= 44, label
     for target in main.locator("button:visible, a:visible, input:visible, select:visible").all():
         box = target.bounding_box()
@@ -105,9 +124,11 @@ def check_field_tasks(page, url, width, captures):
     requests = []
     page.on("request", lambda request: requests.append(urlsplit(request.url).path))
     nav = page.get_by_role("navigation", name="Navegação móvel")
-    nav.get_by_role("button", name="Ocorrências").click()
+    nav.get_by_role("link", name="Ocorrências").click()
     expect(page.get_by_text("Rua Exemplo", exact=True).first).to_be_visible()
-    assert not any(path.startswith("/fixture/") for path in requests)
+    expect(page.get_by_text("Bairro Modelo · RPA 6", exact=True)).to_be_visible()
+    # Direção B: a lista mostra a miniatura da evidência; o vídeo continua só sob demanda.
+    assert not any(path.endswith("/video") for path in requests)
     page.get_by_role("button", name="Filtros", exact=True).click()
     page.get_by_label("RPA", exact=True).select_option("RPA 6")
     with page.expect_request(lambda request: "rpa=" in request.url) as filtered:
@@ -116,15 +137,14 @@ def check_field_tasks(page, url, width, captures):
     card = page.get_by_role("link").filter(has_text="Rua Exemplo")
     card.click()
     expect(page.get_by_role("heading", name="Ocorrência", exact=True)).to_be_visible()
-    expect(page.get_by_role("link", name="Abrir mapa")).to_have_attribute("href", re.compile(r"destination=-8"))
+    expect(page.get_by_role("link", name="Como chegar")).to_have_attribute("href", re.compile(r"destination=-8"))
+    expect(page.get_by_role("link", name="Ver no mapa")).to_have_attribute("href", re.compile(r"query=-8"))
     check_layout(page, width)
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.get_by_role("button", name="Copiar link").click()
     expect(page.get_by_text("Link copiado.", exact=False)).to_be_visible()
     assert page.evaluate("navigator.clipboard.readText()") == f"{url}/detections?detection_id={DETECTION['id']}"
-    assert not any(path.endswith("/video") or path.startswith("/fixture/") for path in requests)
-    if captures and width == 390:
-        page.screenshot(path=captures / "ocorrencia-390x844.png")
+    assert not any(path.endswith("/video") for path in requests)
     page.get_by_role("button", name="Abrir foto").click()
     expect(page.get_by_role("img", name="Evidência da ocorrência")).to_be_visible()
     page.keyboard.press("Escape")
@@ -156,19 +176,62 @@ def check_field_tasks(page, url, width, captures):
         expect(card).to_be_visible()
         assert "status=Pendente" in page.url
 
-    nav.get_by_role("button", name="Câmeras").click()
-    expect(page.get_by_text("No ar", exact=True)).to_be_visible()
-    expect(page.get_by_text("Pausada", exact=True)).to_be_visible()
+    nav.get_by_role("link", name="Câmeras").click()
+    expect(page.get_by_text("No ar", exact=True).first).to_be_visible()
+    expect(page.get_by_text("Pausada", exact=True).first).to_be_visible()
+    offline = page.get_by_role("button", name="Abrir última imagem de Câmera da avenida")
+    unknown = page.get_by_role("button", name="Abrir última imagem de Câmera do mercado")
+    expect(offline.get_by_text("Sem comunicação", exact=True)).to_be_visible()
+    expect(unknown.get_by_text("Sem leitura recente", exact=True)).to_be_visible()
     assert not any("latest-image" in path for path in requests)
-    page.get_by_role("button", name="Abrir última imagem").first.click()
+    page.get_by_role("button", name="Abrir última imagem de Câmera de exemplo", exact=True).click()
     expect(page.get_by_role("img", name="Última imagem de Câmera de exemplo")).to_be_visible()
     expect(page.get_by_text("Registro da imagem:", exact=False)).to_be_visible()
     assert page.url == f"{url}/cameras"
 
-    nav.get_by_role("button", name="Menu").click()
-    expect(nav.get_by_role("button", name="Trocar senha")).to_be_visible()
     page.keyboard.press("Escape")
-    expect(nav.get_by_role("button", name="Trocar senha")).to_be_hidden()
+
+    nav.get_by_role("link", name="Resumo").click()
+    expect(page.get_by_role("heading", name="Resumo", exact=True)).to_be_visible()
+    expect(page.get_by_text("Último caso confirmado")).to_be_visible()
+    date = page.get_by_text("28/09/2026, 08:42", exact=True)
+    expect(date).to_be_visible()
+    assert date.evaluate("(el) => el.scrollWidth <= el.clientWidth")
+
+    nav.get_by_role("link", name="Menu").click()
+    menu = page.locator("main")
+    expect(menu.get_by_role("link", name="Trocar senha")).to_be_visible()
+    expect(menu.get_by_text("No computador", exact=True)).to_have_count(0)
+    for gone in ("Painel", "Histórico", "Indicadores", "Usuários"):
+        expect(menu.get_by_role("link", name=gone)).to_have_count(0)
+    menu.get_by_role("button", name="Notificações").click()
+    drawer = page.get_by_role("region", name="Gaveta de notificações")
+    expect(drawer.get_by_text("Nenhuma notificação")).to_be_visible()
+    close_drawer = drawer.get_by_role("button", name="Fechar notificações")
+    box = close_drawer.bounding_box()
+    assert box["width"] >= 44 and box["height"] >= 44
+    if captures and width == 390:
+        page.screenshot(path=captures / "notificacoes-390x844.png", animations="disabled")
+    close_drawer.click()
+    expect(drawer).to_be_hidden()
+    menu.get_by_role("button", name="Sair").click()
+    expect(menu.get_by_role("button", name="Sair agora")).to_be_visible()
+    menu.get_by_role("button", name="Cancelar").click()
+    expect(menu.get_by_role("button", name="Sair agora")).to_have_count(0)
+
+
+def check_mobile_journey(page, url, width):
+    """Regressão de 06/12/2026: links do desktop abrem a tela de campo equivalente."""
+    page.goto(url + "/dashboard")
+    expect(page.get_by_role("heading", name="Resumo", exact=True)).to_be_visible()
+    check_layout(page, width)
+    for path, destination in MOBILE_REDIRECTS.items():
+        page.goto(url + path)
+        expect(page).to_have_url(url + destination)
+        marker = {**PAGES, **MOBILE_PAGES}[urlsplit(destination).path]
+        expect(page.get_by_text(marker, exact=True).first).to_be_visible()
+        check_layout(page, width)
+        print(f"{width}x{page.viewport_size['height']} {path} → {destination} OK")
 
 
 def check_deep_link(browser, url):
@@ -189,6 +252,45 @@ def check_deep_link(browser, url):
     expired.close()
 
 
+def check_desktop_rpa(page):
+    """Regressão de 06/12/2026: a tabela mostra a RPA registrada, igual à lista de campo."""
+    row = page.get_by_role("row").filter(has_text="Rua Exemplo")
+    expect(row.get_by_role("cell", name=DETECTION["rpa"], exact=True)).to_be_visible()
+
+
+def capture(page, path):
+    page.evaluate("""async () => {
+        await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll("main img"), img => img.decode().catch(() => {})));
+    }""")
+    page.screenshot(path=path, animations="disabled")
+
+
+def capture_list_states(page, url, captures):
+    search = "**/api/v1/detections/search?**"
+    delayed = []
+    page.route(search, lambda route: delayed.append(route), times=1)
+    with page.expect_request(re.compile(r"/api/v1/detections/search\?")):
+        page.goto(url + "/detections", wait_until="domcontentloaded")
+    expect(page.get_by_role("status", name="Carregando ocorrências…")).to_be_visible()
+    capture(page, captures / "ocorrencias-carregando-390x844.png")
+    delayed[0].fulfill(json=RESPONSES["/detections/search"])
+
+    payload = {"items": [], "total": 0, "skip": 0, "limit": 10}
+    page.route(search, lambda route: route.fulfill(json=payload), times=1)
+    page.goto(url + "/detections?status=Pendente")
+    expect(page.get_by_text("Nenhuma ocorrência encontrada.")).to_be_visible()
+    expect(page.get_by_role("button", name="Limpar filtros")).to_be_visible()
+    capture(page, captures / "ocorrencias-vazio-390x844.png")
+
+    page.route(search, lambda route: route.abort(), times=1)
+    page.goto(url + "/detections")
+    expect(page.get_by_role("alert")).to_contain_text("Verifique a conexão.")
+    capture(page, captures / "ocorrencias-erro-390x844.png")
+    page.get_by_role("button", name="Tentar novamente").click()
+    expect(page.get_by_text("Rua Exemplo", exact=True)).to_be_visible()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:4173")
@@ -201,17 +303,28 @@ def main():
         browser = playwright.chromium.launch(channel=args.channel)
         for width, height in ((390, 844), (1440, 900), (360, 800), (430, 932)):
             page = new_page(browser, url, width, height)
-            for path, marker in PAGES.items():
+            for path, marker in ({**PAGES, **MOBILE_PAGES} if width < 768 else PAGES).items():
                 page.goto(url + path)
                 page.get_by_text(marker, exact=True).first.wait_for(state="visible")
                 if args.capturas and width in (390, 1440):
                     args.capturas.mkdir(parents=True, exist_ok=True)
-                    page.screenshot(path=args.capturas / f"{path[1:]}-{width}x{height}.png")
+                    if path == "/resumo":
+                        expect(page.get_by_text("Último caso confirmado")).to_be_visible()
+                    capture(page, args.capturas / f"{path[1:]}-{width}x{height}.png")
                 if not args.somente_capturas:
                     check_layout(page, width)
+                    if width >= 768 and path == "/detections":
+                        check_desktop_rpa(page)
                 print(f"{width}x{height} {path} OK")
             if width < 768 and not args.somente_capturas:
+                check_mobile_journey(page, url, width)
                 check_field_tasks(page, url, width, args.capturas)
+            if width == 390 and args.capturas:
+                page.goto(f"{url}/detections?detection_id={DETECTION['id']}")
+                expect(page.get_by_role("button", name="Abrir foto")).to_be_visible()
+                capture(page, args.capturas / "ocorrencia-390x844.png")
+                if not args.somente_capturas:
+                    capture_list_states(page, url, args.capturas)
             page.close()
         if not args.somente_capturas:
             check_deep_link(browser, url)
