@@ -4,6 +4,7 @@ import {
   Cctv,
   Users,
   Settings,
+  Menu,
   LogOut,
   History,
   Bell,
@@ -25,19 +26,25 @@ export const Sidebar: React.FC = () => {
   // --- Modal State ---
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuItems = [
-    { icon: LayoutDashboard, path: "/dashboard" },
-    { icon: History, path: "/history" }, // NEW: History Page Link
-    { icon: CameraIcon, path: "/cameras" },
-    { icon: Cctv, path: "/detections" },
+    { icon: LayoutDashboard, label: "Painel", path: "/dashboard" },
+    { icon: History, label: "Histórico", path: "/history" },
+    { icon: CameraIcon, label: "Câmeras", path: "/cameras" },
+    { icon: Cctv, label: "Ocorrências", path: "/detections" },
     // Rotulagem: ferramenta interna, só aparece onde a flag está ligada (teste).
-    ...(labelingEnabled ? [{ icon: Tags, path: "/rotulagem" }] : []),
+    ...(labelingEnabled ? [{ icon: Tags, label: "Rotulagem", path: "/rotulagem" }] : []),
     // Gestão de usuários e configuração de câmera: só administrador (o backend responde 403 aos demais).
-    ...(isAdmin ? [{ icon: Users, path: "/users" }] : []),
+    ...(isAdmin ? [{ icon: Users, label: "Usuários", path: "/users" }] : []),
   ];
   const settingsPath = "/settings/cameras";
   const isSettingsActive = location.pathname.startsWith("/settings");
+  const openMobilePath = (path: string) => {
+    setIsMobileMenuOpen(false);
+    navigate(path);
+  };
+  const primaryItems = menuItems.filter(({ path }) => path === "/detections" || path === "/cameras");
 
   const handleLogoutClick = () => {
     setShowLogoutConfirm(true);
@@ -68,7 +75,79 @@ export const Sidebar: React.FC = () => {
         }
       `}</style>
 
-      <div className="h-full w-20 bg-[#1a1a1a] flex flex-col items-center py-6 absolute left-0 top-0 z-40 border-r border-gray-800">
+      <nav
+        aria-label="Navegação móvel"
+        className="saira-mobile-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-[#1a1a1a] text-white md:hidden"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && isMobileMenuOpen) {
+            setIsMobileMenuOpen(false);
+            event.currentTarget.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+          }
+        }}
+      >
+        {[...primaryItems].reverse().map(({ icon: Icon, label, path }) => {
+          const active = location.pathname === path;
+          return (
+            <button
+              key={path}
+              type="button"
+              aria-current={active ? "page" : undefined}
+              onClick={() => openMobilePath(path)}
+              className={`flex h-16 flex-col items-center justify-center gap-1 text-sm font-semibold ${active ? "text-[#d9f99d]" : ""}`}
+            >
+              <Icon size={20} aria-hidden="true" />
+              {label}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="saira-mobile-menu"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="flex h-16 flex-col items-center justify-center gap-1 text-sm font-semibold"
+        >
+          <Menu size={20} aria-hidden="true" />
+          Menu
+        </button>
+        <div
+          id="saira-mobile-menu"
+          hidden={!isMobileMenuOpen}
+          className="absolute inset-x-0 bottom-full max-h-[60dvh] overflow-y-auto border-y border-gray-700 bg-[#1a1a1a]"
+        >
+          {[
+            ...menuItems.filter((item) => !primaryItems.includes(item)),
+            ...(isAdmin ? [{ label: "Configuração de câmeras", path: settingsPath }] : []),
+            { label: "Trocar senha", path: "/trocar-senha" },
+          ].map(({ label, path }) => (
+            <button key={path} type="button" onClick={() => openMobilePath(path)} className="block min-h-11 w-full px-4 text-left">
+              {label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              toggleDrawer();
+            }}
+            className="block min-h-11 w-full px-4 text-left"
+          >
+            {unreadCount ? `Notificações (${unreadCount})` : "Notificações"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              handleLogoutClick();
+            }}
+            className="block min-h-11 w-full px-4 text-left"
+          >
+            Sair
+          </button>
+        </div>
+      </nav>
+
+      <div className="h-full w-20 bg-[#1a1a1a] hidden md:flex flex-col items-center py-6 absolute left-0 top-0 z-40 border-r border-gray-800">
         <div className="w-full flex items-center justify-center mb-6">
           <button
             onClick={toggleDrawer}
@@ -90,6 +169,7 @@ export const Sidebar: React.FC = () => {
             return (
               <button
                 key={index}
+                aria-label={item.label}
                 onClick={() => navigate(item.path)}
                 className={`relative w-full h-12 flex items-center justify-center transition-colors group
                             ${isActive ? "text-[#d9f99d]" : "text-gray-500 hover:text-gray-300"}
@@ -168,13 +248,13 @@ export const Sidebar: React.FC = () => {
             <div className="flex items-center justify-end gap-3">
               <button
                 onClick={closeModal}
-                className="px-4 py-2 text-sm font-bold text-gray-500 hover:bg-gray-100 rounded-lg transition-colors select-none"
+                className="max-md:min-h-11 px-4 py-2 text-sm font-bold text-gray-500 hover:bg-gray-100 rounded-lg transition-colors select-none"
               >
                 Cancelar
               </button>
               <button
                 onClick={confirmLogout}
-                className="px-4 py-2 text-sm font-bold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors shadow-lg shadow-red-200 select-none"
+                className="max-md:min-h-11 px-4 py-2 text-sm font-bold text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors shadow-lg shadow-red-200 select-none"
               >
                 Sair
               </button>

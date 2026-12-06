@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@media (width < 48rem) {
+  .saira-mobile-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .saira-mobile-nav ~ main {
+    min-width: 0;
+    height: calc(100% - 4rem - env(safe-area-inset-bottom));
+    margin-left: 0;
+    padding: 1rem;
+  }
+}

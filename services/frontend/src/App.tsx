@@ -45,7 +45,7 @@ function ForcePasswordChange() {
 
 function App() {
   return (
-    <div className="fixed inset-0 w-[125%] h-[125vh] origin-top-left scale-[0.8] overflow-hidden bg-[#f8f9fa]">
+    <div className="fixed inset-0 h-dvh overflow-hidden bg-[#f8f9fa] md:w-[125%] md:h-[125vh] md:origin-top-left md:scale-[0.8]">
       <Router>
         <ForcePasswordChange />
         <Routes>
