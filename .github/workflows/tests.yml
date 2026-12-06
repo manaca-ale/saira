@@ -17,7 +17,8 @@ on:
 jobs:
   frontend-mobile:
     name: Frontend (larguras de tela)
-    runs-on: ubuntu-latest
+    # Playwright 1.58 não instala as dependências do Chromium no Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     defaults:
       run:
