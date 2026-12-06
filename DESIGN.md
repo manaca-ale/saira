@@ -2,7 +2,7 @@
 
 Padrão visual do painel do SAÍRA (`services/frontend`). **Todo agente que criar ou mudar uma tela lê este arquivo antes** e confere a tela pronta contra a lista do fim ("Crítica visual").
 
-Origem: levantado em 06/12/2026 a partir do código (desktop, tela de login e versão mobile do PR #121). O que já existe no código está como **regra**. O que ainda não existe está marcado como **(proposta)** e só vira regra depois que o Alexandre escolher a direção visual do mobile.
+Origem: levantado em 06/12/2026 a partir do código (desktop, tela de login e versão mobile do PR #121). O que já existe no código está como **regra**. Em 06/12/2026 o Alexandre escolheu a direção **B · Claro com assinatura** para o celular (desenho em https://claude.ai/artifact/De6v4KCkJ3p26XUG5gf96G, telas B), e o que era proposta para o celular virou regra. O que segue como **(proposta)** ainda depende dele.
 
 ## 1. Produto e quem usa
 
@@ -49,7 +49,7 @@ Verde-limão **nunca** como cor de texto sobre fundo claro: não tem contraste. 
 
 ### Status da ocorrência (regra; mesmas cores em todas as telas)
 
-| Status | Fundo | Texto | Barra lateral do cartão (proposta) |
+| Status | Fundo | Texto | Ponto de cor |
 |---|---|---|---|
 | Pendente | `orange-100` | `orange-500`, melhor `orange-700` no celular | `#f97316` |
 | Confirmado | `green-100` | `green-500`, melhor `green-700` no celular | `#22c55e` |
@@ -60,7 +60,7 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 
 ## 4. Tipografia
 
-- Hoje é a fonte do sistema (sem fonte própria). **(proposta)** Inter ou Geist via `@fontsource`, só os pesos 400, 500, 600 e 700, se o ganho visual compensar ~30 kB no 4G.
+- Celular: **Inter** via `@fontsource/inter` (pesos 400, 500, 600 e 700, subconjunto latin), escolhida com a direção B. Desktop: segue a fonte do sistema até alguém mexer nele **(proposta: Inter também)**.
 - Escala usada: `text-xs` (12) apoio, `text-sm` (14) corpo do painel, `text-base` (16) corpo no celular, `text-xl`/`text-2xl` títulos de tela, `text-3xl` números de destaque.
 - Pesos: `font-semibold` para títulos e nomes, `font-medium` para rótulos, `font-bold` só em número de destaque e no título da tela.
 - Números (contagem, horário) com `tabular-nums`.
@@ -79,8 +79,11 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 - **Botão secundário:** fundo `surface` com borda `line` **ou** fundo `muted` sem borda; texto `ink`. O botão de contorno cinza escuro do mobile do PR #121 está fora do padrão.
 - **Botão de ícone:** círculo de 32 px (desktop) ou 44 px (celular), borda `line`, ícone `text-2` que ganha a cor da ação no hover.
 - **Chip de filtro:** `rounded-full`, `muted` quando inativo, `ink` com texto `lime-soft` quando ativo, rolagem lateral se não couber.
-- **Cartão de ocorrência no celular (proposta):** miniatura da evidência à esquerda (64–80 px, `rounded-lg`) ou em cima (16:9); endereço em 16 px semibold; bairro, RPA e horário em `text-2`; status como pílula colorida; o cartão inteiro é o alvo de toque.
-- **Navegação do celular:** barra inferior `ink`, ícone e rótulo `lime-soft` no item ativo, área segura do iPhone respeitada (já existe em `index.css`).
+- **Cabeçalho do celular (direção B):** faixa `ink` com cantos de baixo `rounded-3xl` (24 px); título ou número do dia em destaque, `lime-soft` para o que precisa saltar; resumo do status em pílulas escuras.
+- **Cartão de ocorrência no celular (direção B):** fundo `surface`, `rounded-2xl`, `shadow-sm`, sem borda; miniatura da evidência à esquerda (76 px, `rounded-xl`); pílula de status e horário na primeira linha; endereço em 16 px semibold; bairro e RPA em `text-2`; o cartão inteiro é um link para o detalhe.
+- **Câmeras no celular:** barra de saúde (no ar, sem sinal, pausada) no cabeçalho e grade de 2 colunas com a última imagem e a pílula de estado.
+- **Detalhe da ocorrência:** foto grande no topo (toque amplia), cartão com endereço, bairro e hora, grade de 3 ações (Como chegar em `lime`, Ver vídeo, Ver no mapa) e lista de dados.
+- **Navegação do celular (direção B):** barra inferior branca com 4 abas (Ocorrências, Câmeras, Resumo, Menu); a aba ativa ganha uma pílula `lime` atrás do ícone e rótulo `ink` semibold; área segura do iPhone respeitada (`index.css`).
 - **Estados:** todo bloco que carrega tem esqueleto cinza (não só o texto "Carregando…"); vazio tem ícone, uma frase e a ação que resolve; erro diz o que houve e tem "Tentar de novo".
 
 ## 7. Padrões para o celular
@@ -92,7 +95,28 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 - Feedback de toque (`active:scale-[0.98]` ou mudança de fundo) em tudo que é tocável.
 - Sem rolagem lateral; alvo de toque de 44 px ou mais; texto legível ao sol (contraste AA no mínimo, AAA em status e endereço).
 
-## 8. Não fazer
+## 8. Jornadas no celular (o que cada caminho mostra)
+
+Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída** (barra de baixo ou voltar). Telas do computador nunca abrem espremidas no celular.
+
+| Entrada ou toque | Onde chega no celular | Estado em 06/12/2026 |
+|---|---|---|
+| Abrir o SAÍRA logado | Ocorrências | existe (PR #121) |
+| Link de ocorrência compartilhado | Login, se preciso, e volta para o detalhe | existe (PR #121) |
+| Login, esqueci a senha, convite (`/definir-senha`) | Telas escuras do login, já responsivas | login e convite conferidos em 390 px; esqueci a senha a conferir |
+| Troca de senha obrigatória ou pelo Menu | `/trocar-senha`, cartão escuro | conferido em 390 px |
+| Aba Ocorrências → cartão | Detalhe da ocorrência | existe, falta o visual B |
+| Detalhe → Como chegar / Ver vídeo / Ver no mapa / Copiar link | App de mapas, vídeo em tela cheia, área de transferência | existe, falta o visual B |
+| Aba Câmeras → cartão | Última imagem em tela cheia | existe, falta o visual B |
+| Aba Resumo | Números de hoje e do mês, saúde das câmeras, último caso confirmado | a fazer |
+| Menu → Notificações, Trocar senha, Sair | Gaveta de notificações, troca de senha, confirmação de saída | a fazer no visual B |
+| Menu → Painel, Histórico, Indicadores, Usuários, Configurações | **não aparecem**: só o aviso "No computador" | a fazer (hoje abrem telas quebradas; Indicadores some com a barra de baixo) |
+| Link direto de tela do computador (`/dashboard`, `/history`, `/indicadores`, `/users`, `/settings/*`) | Tela "é do computador", com Copiar link e Ir para Ocorrências | a fazer |
+| Sem conexão ou sessão expirada | Erro com "Tentar de novo"; login que volta para onde estava | existe (PR #121) |
+
+O teste `services/frontend/tests/mobile_viewports.py` passa por todas as linhas desta tabela em 390 px: cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado.
+
+## 9. Não fazer
 
 - Tela de HTML cru: botão com contorno cinza, texto preto solto e nada de cor de status.
 - Verde-limão em área grande no fundo claro, ou como texto no claro.
@@ -100,7 +124,7 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 - Dado pessoal (placa, rosto, nome de infrator) em captura commitada: usar dados fictícios.
 - Biblioteca de componentes nova sem motivo escrito no PR (o peso no 4G conta).
 
-## 9. Crítica visual (conferir antes de dizer "pronto")
+## 10. Crítica visual (conferir antes de dizer "pronto")
 
 Tirar print em **390×844** e **1440×900** e responder, olhando o print, não o código:
 
@@ -112,5 +136,6 @@ Tirar print em **390×844** e **1440×900** e responder, olhando o print, não o
 6. Estados de carregando, vazio e erro estão desenhados?
 7. Alvos de toque de 44 px ou mais, sem rolagem lateral e com contraste AA?
 8. A tela parece da mesma família do login e do desktop?
+9. Todo toque da tela leva a algo que funciona no celular, e a tela tem saída (seção 8)?
 
 Qualquer "não" volta para ajuste antes do PR.
