@@ -113,7 +113,7 @@ export const SetPasswordPage: React.FC = () => {
         <input type="email" value={info.email} autoComplete="username" readOnly hidden />
         <PasswordField id="new-password" label="Senha nova" value={password} onChange={setPassword} autoComplete="new-password" show={show} />
         <PasswordField id="confirm-password" label="Repita a senha" value={confirm} onChange={setConfirm} autoComplete="new-password" show={show} />
-        <label className="flex items-center gap-2 text-sm text-zinc-400 select-none cursor-pointer">
+        <label className="flex min-h-11 items-center gap-2 text-sm text-zinc-400 select-none cursor-pointer">
           <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
           Mostrar senha
         </label>

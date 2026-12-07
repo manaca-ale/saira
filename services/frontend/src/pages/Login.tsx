@@ -176,10 +176,10 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="h-full w-full flex items-center justify-center p-4 lg:p-12 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[#1e1e1d]"></div>
-      <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.015)_28%,transparent_56%)]"></div>
-      <div className="absolute inset-0 bg-[linear-gradient(145deg,transparent_44%,rgba(48,52,60,0.3)_44%,rgba(48,52,60,0.16)_100%)]"></div>
+    <div className="h-full w-full flex items-start md:items-center justify-center p-4 lg:p-12 relative overflow-y-auto md:overflow-hidden">
+      <div className="fixed md:absolute inset-0 bg-[#1e1e1d]"></div>
+      <div className="fixed md:absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.015)_28%,transparent_56%)]"></div>
+      <div className="fixed md:absolute inset-0 bg-[linear-gradient(145deg,transparent_44%,rgba(48,52,60,0.3)_44%,rgba(48,52,60,0.16)_100%)]"></div>
       <style>{`
         @keyframes modalPop {
           0% {
@@ -205,7 +205,7 @@ export const Login: React.FC = () => {
 
       {/* --- SUCCESS TOAST NOTIFICATION (NEW) --- */}
       {showToast && (
-        <div className="absolute top-8 right-8 z-[70] animate-in slide-in-from-top-5 duration-300">
+        <div className="fixed md:absolute top-8 right-8 z-[70] animate-in slide-in-from-top-5 duration-300">
           <div className="bg-[#dcfce7] border border-green-200 text-[#166534] px-4 py-3 rounded-xl shadow-lg flex items-center gap-3">
             <div className="bg-green-500 rounded-full p-1 text-white">
               <Info size={12} strokeWidth={4} />
@@ -215,7 +215,8 @@ export const Login: React.FC = () => {
             </span>
             <button
               onClick={() => setShowToast(false)}
-              className="ml-4 hover:text-green-800 transition-colors"
+              aria-label="Fechar aviso"
+              className="ml-1 -my-3 -mr-3 p-3.5 hover:text-green-800 transition-colors"
             >
               <X size={16} />
             </button>
@@ -224,7 +225,7 @@ export const Login: React.FC = () => {
       )}
 
       {/* --- Card Container --- */}
-      <div className="relative z-10 w-full max-w-[1400px] h-[85vh] flex flex-row bg-transparent">
+      <div className="relative z-10 my-auto w-full max-w-[1400px] md:h-[85vh] flex flex-row bg-transparent">
         {/* --- Left Panel --- */}
         <div className="w-24 md:w-[40%] lg:w-1/2 h-full relative rounded-tl-none rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-br-none overflow-hidden shrink-0 transition-all duration-300">
           <img
@@ -235,7 +236,7 @@ export const Login: React.FC = () => {
         </div>
 
         {/* --- Right Panel --- */}
-        <div className="flex-1 h-full flex flex-col justify-center px-6 md:px-12 lg:px-24 py-12 bg-transparent rounded-r-[3.5rem] overflow-hidden">
+        <div className="flex-1 md:h-full flex flex-col justify-center px-6 md:px-12 lg:px-24 py-12 bg-transparent rounded-r-[3.5rem] overflow-hidden">
           <div className="mb-10 lg:mb-14">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-white tracking-tight select-none">
               Bem vindo ao <span className="text-[#d9f99d]">SAIRA</span>
@@ -296,7 +297,8 @@ export const Login: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="text-zinc-500 hover:text-[#d9f99d] transition-colors focus:outline-none"
+                      aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                      className="-m-3 flex p-3 text-zinc-500 hover:text-[#d9f99d] transition-colors focus:outline-none"
                     >
                       {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
                     </button>
@@ -305,7 +307,7 @@ export const Login: React.FC = () => {
               </div>
 
               {/* Forgot Password Link */}
-              <div className="flex justify-end pt-2">
+              <div className="flex justify-end">
                 <Tooltip text="Recuperar acesso via e-mail" className="w-fit">
                   <button
                     type="button"
@@ -313,7 +315,7 @@ export const Login: React.FC = () => {
                       setRecoveryEmail(email);
                       setShowForgotModal(true);
                     }}
-                    className="text-sm text-zinc-400 hover:text-[#d9f99d] transition-colors hover:underline outline-none select-none"
+                    className="inline-flex min-h-11 items-center px-1 text-sm text-zinc-400 hover:text-[#d9f99d] transition-colors hover:underline outline-none select-none"
                   >
                     Esqueceu a senha?
                   </button>
@@ -323,7 +325,7 @@ export const Login: React.FC = () => {
 
             <div className="flex items-center mt-1">
               <Tooltip text="Salvar sessão neste dispositivo" className="w-fit">
-                <label className="flex items-center cursor-pointer group select-none gap-3">
+                <label className="flex min-h-11 items-center cursor-pointer group select-none gap-3">
                   <div className="relative flex items-center justify-center">
                     <input
                       type="checkbox"
@@ -399,7 +401,7 @@ export const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowRegisterModal(true)}
-                  className="text-[#d9f99d] hover:text-[#c4f07a] transition-colors hover:underline outline-none"
+                  className="inline-flex min-h-11 items-center px-1 text-[#d9f99d] hover:text-[#c4f07a] transition-colors hover:underline outline-none"
                 >
                   Solicite seu cadastro
                 </button>
@@ -413,7 +415,7 @@ export const Login: React.FC = () => {
       {showForgotModal && (
         <div
           className={`
-                absolute inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 
+                fixed md:absolute inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 
                 transition-opacity duration-500
                 ${isForgotClosing ? "opacity-0" : "opacity-100"} 
             `}
@@ -430,7 +432,8 @@ export const Login: React.FC = () => {
             <button
               type="button"
               onClick={closeForgotModal}
-              className="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors"
+              aria-label="Fechar"
+              className="absolute top-2 right-2 p-2.5 text-zinc-500 hover:text-white transition-colors"
             >
               <X size={24} />
             </button>
@@ -490,7 +493,7 @@ export const Login: React.FC = () => {
       {showRegisterModal && (
         <div
           className={`
-                absolute inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 
+                fixed md:absolute inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 
                 transition-opacity duration-500
                 ${isRegisterClosing ? "opacity-0" : "opacity-100"} 
             `}
@@ -507,7 +510,8 @@ export const Login: React.FC = () => {
             <button
               type="button"
               onClick={closeRegisterModal}
-              className="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors"
+              aria-label="Fechar"
+              className="absolute top-2 right-2 p-2.5 text-zinc-500 hover:text-white transition-colors"
             >
               <X size={24} />
             </button>

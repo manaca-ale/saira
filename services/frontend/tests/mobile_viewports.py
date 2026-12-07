@@ -41,6 +41,7 @@ RESPONSES = {
     "/notifications/summary": {"unread_count": 0, "since_last_login": 0, "by_rpa": {}},
     "/notifications/stream-ticket": {"ticket": "fixture"},
     "/dashboard/occurrences-by-month": [{"month": "2026-12", "count": 3}, {"month": "2026-11", "count": 5}],
+    "/auth/password/token": {"email": USER["email"], "name": USER["name"], "purpose": "invite"},
 }
 PAGES = {"/detections": "Rua Exemplo", "/cameras": "Câmera de exemplo"}
 MOBILE_PAGES = {"/resumo": "Confirmadas por mês", "/menu": "Trocar senha"}
@@ -234,6 +235,66 @@ def check_mobile_journey(page, url, width):
         print(f"{width}x{page.viewport_size['height']} {path} → {destination} OK")
 
 
+def check_touch_targets(page, width, tela):
+    """Telas sem a barra de baixo (login, convite, senha): sem rolagem lateral e todo alvo com 44 px."""
+    assert page.evaluate("document.documentElement.scrollWidth") == width, f"{tela}: rolagem lateral"
+    for target in page.locator("button:visible, a:visible, label:visible:has(input[type=checkbox]), "
+                               "input:visible:not([type=checkbox]):not([type=hidden])").all():
+        box = target.bounding_box()
+        if box is None:
+            continue
+        nome = target.get_attribute("aria-label") or target.inner_text().strip()
+        assert box["width"] >= 44 and box["height"] >= 44, f"{tela}: {nome!r} com {box['width']:.0f}x{box['height']:.0f}"
+
+
+def check_reachable(page, locator, nome):
+    """O alvo aparece na tela inteiro e por cima de tudo, rolando como uma pessoa rolaria."""
+    vw, vh = page.viewport_size["width"], page.viewport_size["height"]
+    page.mouse.move(vw / 2, vh / 2)
+    for _ in range(12):
+        box = locator.bounding_box()
+        if box and box["y"] >= 0 and box["y"] + box["height"] <= vh:
+            cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+            if locator.evaluate("(el, [x, y]) => el.contains(document.elementFromPoint(x, y))", [cx, cy]):
+                return
+        page.mouse.wheel(0, 250)
+        page.wait_for_timeout(120)
+    raise AssertionError(f"login {vw}x{vh}: {nome} não aparece inteiro nem rolando")
+
+
+def check_auth_screens(browser, url, width, height):
+    """Regressão de 06/12/2026: alvos de toque das telas de entrada no celular."""
+    page = new_page(browser, url, width, height, signed_in=False)
+    page.goto(url + "/login")
+    expect(page.get_by_role("button", name="Entrar", exact=True)).to_be_visible()
+    check_touch_targets(page, width, "login")
+    check_reachable(page, page.get_by_role("heading", name="Bem vindo ao SAIRA"), "o título")
+    for nome in ("Esqueceu a senha?", "Entrar", "Solicite seu cadastro"):
+        check_reachable(page, page.get_by_role("button", name=nome, exact=True), nome)
+    # o nome acessível começa pelo texto alternativo do logo ("Conecta Recife Entrar com...")
+    check_reachable(page, page.get_by_role("button", name="Entrar com Conecta Recife"), "Conecta Recife")
+    page.mouse.wheel(0, -5000)
+    for abrir, titulo in (("Esqueceu a senha?", "Recuperar Senha"), ("Solicite seu cadastro", "Solicitar Cadastro")):
+        page.get_by_role("button", name=abrir, exact=True).click()
+        janela = page.locator("form").filter(has=page.get_by_role("heading", name=titulo))
+        expect(janela).to_be_visible()
+        page.wait_for_timeout(600)  # animação de entrada da janela
+        check_touch_targets(page, width, titulo)
+        janela.get_by_role("button", name="Fechar", exact=True).click()
+        expect(janela).to_be_hidden()
+    page.goto(url + "/definir-senha#token=fixture")
+    expect(page.get_by_text(USER["email"], exact=True)).to_be_visible()
+    check_touch_targets(page, width, "convite")
+    page.close()
+
+    page = new_page(browser, url, width, height)
+    page.goto(url + "/trocar-senha")
+    expect(page.get_by_role("button", name="Salvar senha nova")).to_be_visible()
+    check_touch_targets(page, width, "trocar senha")
+    page.close()
+    print(f"{width}x{height} telas de entrada OK")
+
+
 def check_deep_link(browser, url):
     page = new_page(browser, url, 390, 844, signed_in=False)
     page.goto(f"{url}/detections?detection_id={DETECTION['id']}")
@@ -319,6 +380,7 @@ def main():
             if width < 768 and not args.somente_capturas:
                 check_mobile_journey(page, url, width)
                 check_field_tasks(page, url, width, args.capturas)
+                check_auth_screens(browser, url, width, height)
             if width == 390 and args.capturas:
                 page.goto(f"{url}/detections?detection_id={DETECTION['id']}")
                 expect(page.get_by_role("button", name="Abrir foto")).to_be_visible()
@@ -328,6 +390,7 @@ def main():
             page.close()
         if not args.somente_capturas:
             check_deep_link(browser, url)
+            check_auth_screens(browser, url, 390, 664)  # celular com a barra do navegador aberta
         browser.close()
 
 
