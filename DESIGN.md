@@ -103,9 +103,9 @@ Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída
 |---|---|---|
 | Abrir o SAÍRA logado | Ocorrências | feito (PR #121, visual B no PR #123) |
 | Link de ocorrência compartilhado | Login, se preciso, e volta para o detalhe | feito (PR #121) |
-| Login e convite (`/definir-senha`) | Telas escuras do login, já responsivas | conferido à mão em 390 px |
-| Login → "Esqueceu a senha?" | Janela "Recuperar Senha" sobre o login | conferido à mão em 390 e 360 px; falta aumentar o alvo de toque do link (20 px) e do X de fechar (24 px) para 44 px |
-| Troca de senha obrigatória ou pelo Menu | `/trocar-senha`, cartão escuro | conferido à mão em 390 px |
+| Login e convite (`/definir-senha`) | Telas escuras do login; no celular a tela rola e nada fica cortado | no teste, com alvos de 44 px (PR #125) |
+| Login → "Esqueceu a senha?" ou "Solicite seu cadastro" | Janela sobre o login, com X de fechar | no teste, com alvos de 44 px (PR #125) |
+| Troca de senha obrigatória ou pelo Menu | `/trocar-senha`, cartão escuro | no teste, com alvos de 44 px (PR #125) |
 | Aba Ocorrências → cartão | Detalhe da ocorrência | feito, visual B (PR #123) |
 | Detalhe → Como chegar / Ver vídeo / Ver no mapa / Copiar link | App de mapas, vídeo em tela cheia, área de transferência | feito, visual B (PR #123) |
 | Aba Câmeras → cartão | Última imagem em tela cheia, carregada só ao tocar | feito, visual B (PR #123) |
@@ -117,7 +117,7 @@ Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída
 | Link direto para `/users`, `/settings/*` ou `/rotulagem` | Menu (`/menu`) | redireciona (PR #123) |
 | Sem conexão ou sessão expirada | Erro com "Tentar novamente"; login que volta para onde estava | feito (PR #121) |
 
-O teste `services/frontend/tests/mobile_viewports.py` passa pelas linhas de quem já está logado: as abas e o detalhe em 390, 360 e 430 px; os links diretos, o erro e a sessão expirada em 390 px. Cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado. As telas de login, convite, esqueci a senha e troca de senha ainda não estão no teste: foram conferidas à mão.
+O teste `services/frontend/tests/mobile_viewports.py` passa pelas linhas de quem já está logado: as abas e o detalhe em 390, 360 e 430 px; os links diretos, o erro e a sessão expirada em 390 px. Cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado. As telas de entrada (login, as duas janelas, convite e troca de senha) entram em 390, 360, 430 e 390×664 (celular com a barra do navegador aberta): todo alvo com 44 px e todo botão do login alcançável rolando.
 
 ## 9. Não fazer
 

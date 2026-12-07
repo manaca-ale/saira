@@ -71,7 +71,7 @@ export const ChangePasswordPage: React.FC = () => {
         />
         <PasswordField id="new-password" label="Senha nova" value={password} onChange={setPassword} autoComplete="new-password" show={show} />
         <PasswordField id="confirm-password" label="Repita a senha nova" value={confirm} onChange={setConfirm} autoComplete="new-password" show={show} />
-        <label className="flex items-center gap-2 text-sm text-zinc-400 select-none cursor-pointer">
+        <label className="flex min-h-11 items-center gap-2 text-sm text-zinc-400 select-none cursor-pointer">
           <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
           Mostrar senhas
         </label>
@@ -81,7 +81,7 @@ export const ChangePasswordPage: React.FC = () => {
         <button
           type="button"
           onClick={() => (forced ? signOut() : navigate(-1))}
-          className="text-sm text-zinc-400 hover:text-white transition-colors select-none"
+          className="min-h-11 self-center px-4 text-sm text-zinc-400 hover:text-white transition-colors select-none"
         >
           {forced ? "Sair" : "Voltar"}
         </button>
