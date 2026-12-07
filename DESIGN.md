@@ -76,7 +76,7 @@ Status da câmera: **no ar** = verde, **pausada** = cinza, **sem sinal** = verme
 ## 6. Componentes
 
 - **Botão principal:** fundo `lime`, texto `ink`, `rounded-xl` ou `rounded-full`, altura de 44 px ou mais no celular. Um só por tela.
-- **Botão secundário:** fundo `surface` com borda `line` **ou** fundo `muted` sem borda; texto `ink`. O botão de contorno cinza escuro do mobile do PR #121 está fora do padrão.
+- **Botão secundário:** fundo `surface` com borda `line` **ou** fundo `muted` sem borda; texto `ink`. O botão de contorno cinza escuro do mobile do PR #121 estava fora do padrão e saiu no PR #123.
 - **Botão de ícone:** círculo de 32 px (desktop) ou 44 px (celular), borda `line`, ícone `text-2` que ganha a cor da ação no hover.
 - **Chip de filtro:** `rounded-full`, `muted` quando inativo, `ink` com texto `lime-soft` quando ativo, rolagem lateral se não couber.
 - **Cabeçalho do celular (direção B):** faixa `ink` com cantos de baixo `rounded-3xl` (24 px); título ou número do dia em destaque, `lime-soft` para o que precisa saltar; resumo do status em pílulas escuras.
@@ -101,22 +101,23 @@ Regra: **todo toque leva a uma tela feita para o celular, e toda tela tem saída
 
 | Entrada ou toque | Onde chega no celular | Estado em 06/12/2026 |
 |---|---|---|
-| Abrir o SAÍRA logado | Ocorrências | existe (PR #121) |
-| Link de ocorrência compartilhado | Login, se preciso, e volta para o detalhe | existe (PR #121) |
-| Login, esqueci a senha, convite (`/definir-senha`) | Telas escuras do login, já responsivas | login e convite conferidos em 390 px; esqueci a senha a conferir |
-| Troca de senha obrigatória ou pelo Menu | `/trocar-senha`, cartão escuro | conferido em 390 px |
-| Aba Ocorrências → cartão | Detalhe da ocorrência | existe, falta o visual B |
-| Detalhe → Como chegar / Ver vídeo / Ver no mapa / Copiar link | App de mapas, vídeo em tela cheia, área de transferência | existe, falta o visual B |
-| Aba Câmeras → cartão | Última imagem em tela cheia | existe, falta o visual B |
-| Aba Resumo | Números de hoje e do mês, saúde das câmeras, último caso confirmado | a fazer |
-| Menu → Notificações, Trocar senha, Sair | Gaveta de notificações, troca de senha, confirmação de saída | ações disponíveis no celular |
-| Link direto para `/history` | Ocorrências, mantendo o período de `start_date` e `end_date` | redireciona |
-| Link direto para `/indicadores` | Resumo (`/resumo`) | redireciona |
-| Link direto para `/dashboard` | Resumo | mantém o endereço do Painel |
-| Link direto para `/users`, `/settings/*` ou `/rotulagem` | Menu (`/menu`) | redireciona |
-| Sem conexão ou sessão expirada | Erro com "Tentar de novo"; login que volta para onde estava | existe (PR #121) |
+| Abrir o SAÍRA logado | Ocorrências | feito (PR #121, visual B no PR #123) |
+| Link de ocorrência compartilhado | Login, se preciso, e volta para o detalhe | feito (PR #121) |
+| Login e convite (`/definir-senha`) | Telas escuras do login, já responsivas | conferido à mão em 390 px |
+| Login → "Esqueceu a senha?" | Janela "Recuperar Senha" sobre o login | conferido à mão em 390 e 360 px; falta aumentar o alvo de toque do link (20 px) e do X de fechar (24 px) para 44 px |
+| Troca de senha obrigatória ou pelo Menu | `/trocar-senha`, cartão escuro | conferido à mão em 390 px |
+| Aba Ocorrências → cartão | Detalhe da ocorrência | feito, visual B (PR #123) |
+| Detalhe → Como chegar / Ver vídeo / Ver no mapa / Copiar link | App de mapas, vídeo em tela cheia, área de transferência | feito, visual B (PR #123) |
+| Aba Câmeras → cartão | Última imagem em tela cheia, carregada só ao tocar | feito, visual B (PR #123) |
+| Aba Resumo | Números de hoje e do mês, saúde das câmeras, último caso confirmado | feito (PR #123) |
+| Menu → Notificações, Trocar senha, Sair | Gaveta de notificações, troca de senha, confirmação de saída | feito (PR #123) |
+| Link direto para `/history` | Ocorrências, mantendo o período de `start_date` e `end_date` | redireciona (PR #123) |
+| Link direto para `/indicadores` | Resumo (`/resumo`) | redireciona (PR #123) |
+| Link direto para `/dashboard` | Resumo, sem mudar o endereço | feito (PR #123) |
+| Link direto para `/users`, `/settings/*` ou `/rotulagem` | Menu (`/menu`) | redireciona (PR #123) |
+| Sem conexão ou sessão expirada | Erro com "Tentar novamente"; login que volta para onde estava | feito (PR #121) |
 
-O teste `services/frontend/tests/mobile_viewports.py` passa por todas as linhas desta tabela em 390 px: cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado.
+O teste `services/frontend/tests/mobile_viewports.py` passa pelas linhas de quem já está logado: as abas e o detalhe em 390, 360 e 430 px; os links diretos, o erro e a sessão expirada em 390 px. Cada rota tem a barra de baixo (ou o voltar) e nenhuma rola para o lado. As telas de login, convite, esqueci a senha e troca de senha ainda não estão no teste: foram conferidas à mão.
 
 ## 9. Não fazer
 
