@@ -23,6 +23,9 @@ export interface Detection {
   camera_name?: string | null;
   camera_device_id?: string | null;
   offender_types?: string[];
+  /** Etiqueta do meio de transporte e fila do alerta (só ordena; null = sem etiqueta). */
+  transport?: string | null;
+  alert_queue?: string | null;
 }
 
 export type ClassifyStatus = "Confirmado" | "Rejeitado" | "Indeterminado";
@@ -172,6 +175,8 @@ function toFrontendFormat(d: Detection): PoiData {
     cameraId: d.camera_id,
     cameraName: d.camera_name ?? undefined,
     cameraDeviceId: d.camera_device_id ?? undefined,
+    transport: d.transport ?? null,
+    alertQueue: d.alert_queue ?? null,
   };
 }
 
