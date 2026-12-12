@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventário de telas</title>
+<meta name="claude:search" content="Inventário de telas de uma plataforma web: todas as telas e estados que um robô encontrou clicando em tudo, agrupados por jornada, com a versão de computador e de celular de cada uma. Mostra também o que o código prevê e o robô não alcançou, os e-mails que a plataforma manda e o inventário de componentes visuais. Parece uma folha de contato de fotógrafo ou um mapa de telas do Figma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesa de trabalho de design, objetiva, sem enfeite: o assunto são as telas.
+   IDEA: folha de contato de fotógrafo: cada tela é um fotograma com legenda e marca de situação.
+   PICTURE: a própria grade de telas (computador + celular sobrepostos), grande, logo no topo.
+   COLOUR and TYPE: tinta #1A174B da Manacá na faixa, papel branco, rosa #FF00A9 só no que pede ação; Sora.
+   LAYOUT: faixa com o achado e os números, abas por jornada, grade de fotogramas, visor em tela cheia. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2FB,#121026);--papel:light-dark(#fff,#1C1938);--ink:light-dark(#1A174B,#ECEAF8);--suave:light-dark(#5B5880,#AAA6CC);--linha:light-dark(#E2DFF2,#2E2A52);--rosa:#FF00A9;--rosa-t:light-dark(#B8007A,#FF7FCF);--verde:light-dark(#0E7A55,#5FD3A5);--ambar:light-dark(#9A5300,#F3B35E);--verm:light-dark(#B3261E,#FF8A80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,sans-serif;overflow-x:clip}
+.faixa{background:#1A174B;color:#fff;padding:28px max(4vw,16px) 22px}
+.faixa h1{margin:0 0 6px;font-size:clamp(24px,3.2vw,36px);line-height:1.1;font-weight:800;text-wrap:balance;max-width:44ch}
+.faixa p{margin:0;color:#C9C5EC;max-width:70ch}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.num{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 14px;min-width:120px}
+.num b{display:block;font-size:26px;line-height:1;font-weight:800}.num span{font-size:12.5px;color:#C9C5EC}
+.abas{display:flex;gap:6px;overflow-x:auto;padding:14px max(4vw,16px);position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linha)}
+.abas a{flex:none;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;background:var(--papel);min-height:40px;display:flex;align-items:center;gap:6px}
+.abas a[aria-current]{background:var(--ink);color:var(--papel)}
+.abas small{opacity:.7;font-weight:400}
+main{padding:20px max(4vw,16px) 60px;max-width:1500px;margin:0 auto}
+h2{font-size:22px;margin:8px 0 4px}.sub{color:var(--suave);margin:0 0 16px;max-width:80ch}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.foto{background:var(--papel);border-radius:16px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left;color:inherit;font:inherit;box-shadow:0 1px 2px rgba(26,23,75,.05),0 10px 28px -12px rgba(26,23,75,.18);display:flex;flex-direction:column}
+.foto:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.vis{position:relative;aspect-ratio:16/11;background:var(--linha);overflow:hidden}
+.vis img.d{width:100%;height:100%;object-fit:cover;object-position:top}
+.vis img.m{position:absolute;right:8px;bottom:8px;width:26%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 0 0 3px var(--papel),0 6px 16px rgba(0,0,0,.25)}
+.leg{padding:10px 12px 12px;display:grid;gap:3px}
+.leg b{font-size:14px;line-height:1.3}
+.leg code{font-size:12px;color:var(--suave);overflow-wrap:anywhere}
+.leg .via{font-size:12.5px;color:var(--rosa-t)}
+.marcas{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.m{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--suave)}
+.m.ruim{background:light-dark(#FCE8E6,#3A1C22);color:var(--verm)}.m.at{background:light-dark(#FFF1DD,#3A2A12);color:var(--ambar)}.m.ok{background:light-dark(#E3F5EE,#12352A);color:var(--verde)}
+.nota{font-size:12.5px;color:var(--ink);background:var(--bg);border-radius:10px;padding:6px 8px;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:var(--papel);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linha);font-size:14px;vertical-align:top}
+th{font-size:12.5px;color:var(--suave);font-weight:600}
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cp{background:var(--papel);border-radius:14px;padding:12px;display:grid;gap:6px}
+.cp .rec{background:var(--bg);border-radius:10px;padding:10px;display:grid;place-items:center;min-height:64px}
+.cp .rec img{max-width:100%;max-height:120px}
+.cp small{color:var(--suave);font-size:12px;overflow-wrap:anywhere}
+.mail{columns:300px;column-gap:16px}.mail figure{break-inside:avoid;margin:0 0 16px;background:var(--papel);border-radius:14px;overflow:hidden}
+.mail img{width:100%;display:block}.mail figcaption{padding:8px 12px;font-size:13px;color:var(--suave)}
+dialog{border:0;padding:0;width:min(1400px,96vw);height:92vh;border-radius:18px;background:var(--papel);color:var(--ink)}
+dialog::backdrop{background:rgba(10,8,30,.6)}
+.vh{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--papel);z-index:2}
+.vh b{flex:1;font-size:15px}
+.vh button{min-height:40px;min-width:44px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;padding:0 14px;cursor:pointer}
+.vc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding:16px;overflow:auto;height:calc(92vh - 66px);align-items:start}
+.vc img{width:100%;border-radius:10px;box-shadow:0 0 0 1px var(--linha)}
+.vlado{display:grid;gap:10px;position:sticky;top:0}
+.vazio{padding:30px;text-align:center;color:var(--suave)}
+@media(max-width:700px){.vc{grid-template-columns:1fr}.vlado{position:static}.grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(prefers-reduced-motion:no-preference){.foto{transition:transform .15s}.foto:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header class="faixa"><h1 id="achado">Carregando o inventário…</h1><p id="fonte"></p><div class="nums" id="nums"></div></header>
+<nav class="abas" id="abas" aria-label="Jornadas"></nav>
+<main id="vista"><p class="vazio">Carregando…</p></main>
+<dialog id="visor" aria-labelledby="vt"><div class="vh"><b id="vt"></b><button id="ant" aria-label="Tela anterior">‹</button><button id="prox" aria-label="Próxima tela">›</button><button id="fechar">Fechar</button></div><div class="vc" id="vc"></div></dialog>
+<script>
+{
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let D = null, lista = [], pos = 0;
+// Imagens vêm de pacotes JSON (nome -> data: URI), carregados só quando a jornada aparece.
+const cache = {}, pedidos = {};
+const im = (n) => `data-n="${n}" src="${cache[n] || ""}"`;
+const hidratar = () => { for (const i of document.querySelectorAll("img[data-n]")) { const u = cache[i.dataset.n]; if (u && i.getAttribute("src") !== u) i.src = u; } };
+const carregar = (grupo) => Promise.all(((D.pacotes || {})[grupo] || []).map((p) => pedidos[p] || (pedidos[p] = fetch(p).then((r) => r.json()).then((o) => { Object.assign(cache, o); hidratar(); }).catch(() => {}))));
+const marcas = (e) => {
+  const out = [];
+  if (e.telas_d > 1.5) out.push(`<span class="m at">${e.telas_d} telas no PC</span>`);
+  if (e.telas_m > 2.5) out.push(`<span class="m at">${e.telas_m} telas no celular</span>`);
+  if (e.rolagem_lateral_m) out.push('<span class="m ruim">rola de lado no celular</span>');
+  if (e.erros && e.erros.length) out.push('<span class="m ruim">erro no console</span>');
+  const n = D.notas[e.id];
+  if (n) out.push(`<span class="m ${n.situacao === "ok" ? "ok" : n.situacao === "refazer" ? "ruim" : "at"}">${esc(n.situacao)}</span>`);
+  return out.join("");
+};
+const foto = (e, i) => `<button class="foto" data-i="${i}"><div class="vis"><img class="d" ${im(`img/${e.id}-d.jpg`)} alt=""><img class="m" ${im(`img/${e.id}-m.jpg`)} alt=""></div>
+  <div class="leg"><b>${esc(e.titulo)}</b><code>${esc(e.endereco)}</code>${e.cliques.length ? `<span class="via">depois de: ${esc(e.cliques.join(" › "))}</span>` : ""}
+  <div class="marcas"><span class="m">${esc(e.personas.join(", "))}</span>${marcas(e)}</div>${D.notas[e.id] ? `<div class="nota">${esc(D.notas[e.id].texto)}</div>` : ""}</div></button>`;
+function abrir(i) {
+  pos = i; const e = lista[i]; const n = D.notas[e.id];
+  document.getElementById("vt").textContent = `${e.titulo} · ${e.endereco}`;
+  document.getElementById("vc").innerHTML = `<img ${im(`img/${e.id}-d.jpg`)} alt="Computador"><div class="vlado"><img ${im(`img/${e.id}-m.jpg`)} alt="Celular">
+    <div><b>Como chegar</b><br><code>${esc(e.url)}</code>${e.cliques.length ? `<br>depois de: ${esc(e.cliques.join(" › "))}` : ""}</div>
+    <div><b>Quem vê</b><br>${esc(e.personas.join(", "))}</div><div class="marcas">${marcas(e)}</div>
+    ${n ? `<div class="nota"><b>Crítica:</b> ${esc(n.texto)}</div>` : ""}${e.erros && e.erros.length ? `<div class="nota">${esc(e.erros.join(" | "))}</div>` : ""}</div>`;
+  const v = document.getElementById("visor"); if (!v.open) v.showModal(); document.getElementById("vc").scrollTop = 0;
+}
+function vista() {
+  const h = decodeURIComponent(location.hash.slice(1)) || "resumo";
+  for (const a of document.querySelectorAll("#abas a")) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + h);
+  const el = document.getElementById("vista");
+  if (h === "resumo") {
+    const porJ = D.jornadas.map((j) => [j, D.estados.filter((e) => e.jornada === j)]);
+    lista = porJ.flatMap(([, es]) => es);
+    let k = 0;
+    (async () => { for (const [j] of porJ) await carregar(j); })();
+    el.innerHTML = porJ.map(([j, es]) => `<section><h2>${esc(j)}</h2><p class="sub">${es.length} ${es.length === 1 ? "tela ou estado" : "telas e estados"}${D.resumo_jornada[j] ? ". " + esc(D.resumo_jornada[j]) : ""}</p><div class="grade">${es.map((e) => foto(e, k++)).join("")}</div></section>`).join("<br>");
+  } else if (h === "cobertura") {
+    el.innerHTML = `<h2>O que o código prevê × o que o robô achou</h2><p class="sub">A lista vem das rotas do servidor e das telas por "#" no código. O que ficou sem tela precisa de um caminho escrito à mão ou de uma persona que chegue lá.</p>
+      <table><thead><tr><th>Jornada</th><th>Tela</th><th>Endereço</th><th>Achada</th></tr></thead><tbody>${D.esperado.map((x) => `<tr><td>${esc(x.jornada)}</td><td>${esc(x.o_que)}</td><td><code>${esc(x.endereco)}</code></td><td>${x.achadas ? `<span class="m ok">${x.achadas} ${x.achadas === 1 ? "estado" : "estados"}</span>` : '<span class="m ruim">não alcançada</span>'}</td></tr>`).join("")}</tbody></table>`;
+    lista = [];
+  } else if (h === "emails") {
+    carregar("_emails");
+    el.innerHTML = `<h2>E-mails que a pessoa recebe</h2><p class="sub">Montados pelo próprio código da plataforma, com dados de exemplo, do jeito que chegam na caixa de entrada.</p><div class="mail">${D.emails.map((m) => `<figure><img ${im(`emails/${m.tipo}.jpg`)} alt=""><figcaption>${esc(m.tipo)} · ${esc(m.assunto)}</figcaption></figure>`).join("")}</div>`;
+    lista = [];
+  } else if (h === "componentes") {
+    carregar("_componentes");
+    const tipos = [...new Set(D.componentes.map((c) => c.tipo))];
+    const nome = { botao: "Botões", selo: "Selos e etiquetas", cartao: "Cartões e blocos", titulo: "Títulos", campo: "Campos", link: "Links" };
+    el.innerHTML = `<h2>Inventário de componentes</h2><p class="sub">Cada variante é um visual diferente (cor, fundo, borda, raio, fonte, peso, altura) encontrado nas telas. Muitas variantes do mesmo tipo é sinal de remendo.</p>` +
+      tipos.map((t) => { const cs = D.componentes.filter((c) => c.tipo === t); return `<h2>${esc(nome[t] || t)} <small class="sub">${cs.length} variantes</small></h2><div class="comp">${cs.map((c) => `<div class="cp"><div class="rec">${c.recorte ? `<img ${im(`comp/${c.recorte}`)} alt="">` : "—"}</div><b>${c.vezes}× em ${c.telas} ${c.telas === 1 ? "tela" : "telas"}</b><small>${esc(c.exemplos.join(" · "))}</small><small>${esc(c.vis.filter(Boolean).join(" · "))}</small></div>`).join("")}</div>`; }).join("");
+    lista = [];
+  } else {
+    lista = D.estados.filter((e) => e.jornada === h);
+    carregar(h);
+    el.innerHTML = `<h2>${esc(h)}</h2><p class="sub">${esc(D.resumo_jornada[h] || "")}</p><div class="grade">${lista.map((e, i) => foto(e, i)).join("") || '<p class="vazio">Nada nesta jornada.</p>'}</div>`;
+  }
+  window.scrollTo(0, 0);
+}
+fetch("dados.json").then((r) => r.json()).then((d) => {
+  D = d; D.notas = D.notas || {}; D.resumo_jornada = D.resumo_jornada || {};
+  document.getElementById("achado").textContent = D.achado;
+  document.getElementById("fonte").textContent = D.fonte;
+  const falta = D.esperado.filter((x) => !x.achadas).length;
+  document.getElementById("nums").innerHTML = [[D.estados.length, "telas e estados"], [D.jornadas.length, "jornadas"], [D.esperado.length - falta + " de " + D.esperado.length, "telas do código alcançadas"], [D.emails.length, "e-mails"], [D.componentes.length, "variantes de componente"]].map(([b, s]) => `<div class="num"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  document.getElementById("abas").innerHTML = [["resumo", "Todas", D.estados.length], ...D.jornadas.map((j) => [j, j, D.estados.filter((e) => e.jornada === j).length]), ["cobertura", "Cobertura", falta ? falta + " faltando" : ""], ["emails", "E-mails", D.emails.length], ["componentes", "Componentes", D.componentes.length]].map(([h, t, n]) => `<a href="#${encodeURIComponent(h)}">${esc(t)} <small>${esc(n)}</small></a>`).join("");
+  vista();
+}).catch(() => { document.getElementById("vista").innerHTML = '<p class="vazio">Não deu para carregar os dados do inventário.</p>'; });
+addEventListener("hashchange", vista);
+document.getElementById("vista").addEventListener("click", (ev) => { const b = ev.target.closest(".foto"); if (b) abrir(+b.dataset.i); });
+document.getElementById("fechar").addEventListener("click", () => document.getElementById("visor").close());
+document.getElementById("ant").addEventListener("click", () => abrir((pos - 1 + lista.length) % lista.length));
+document.getElementById("prox").addEventListener("click", () => abrir((pos + 1) % lista.length));
+addEventListener("keydown", (ev) => { const v = document.getElementById("visor"); if (!v.open || !lista.length) return; if (ev.key === "ArrowRight") abrir((pos + 1) % lista.length); if (ev.key === "ArrowLeft") abrir((pos - 1 + lista.length) % lista.length); });
+}
+</script>
+</body>
+</html>

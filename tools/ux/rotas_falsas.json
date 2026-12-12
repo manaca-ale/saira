@@ -1,0 +1,502 @@
+{
+  "/fixture/evidencia-1.svg": {
+    "_status": 200,
+    "_content_type": "image/svg+xml",
+    "_body": "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'><rect width='800' height='450' fill='#1e293b'/><rect x='28' y='28' width='744' height='394' rx='16' fill='#334155'/><rect x='48' y='48' width='196' height='34' rx='8' fill='#111827'/><text x='64' y='70' fill='#d9f99d' font-family='sans-serif' font-size='15' font-weight='700'>CAM-01 · FICTÍCIA</text><rect x='230' y='185' width='340' height='150' rx='14' fill='#475569' stroke='#ccff33' stroke-width='3'/><text x='400' y='255' text-anchor='middle' fill='#f8fafc' font-family='sans-serif' font-size='22' font-weight='700'>Evidência fictícia (entulho)</text><text x='400' y='286' text-anchor='middle' fill='#cbd5e1' font-family='sans-serif' font-size='15'>Rua Exemplo, Bairro Modelo · RPA 6</text></svg>"
+  },
+  "/fixture/evidencia-2.svg": {
+    "_status": 200,
+    "_content_type": "image/svg+xml",
+    "_body": "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'><rect width='800' height='450' fill='#0f172a'/><rect x='28' y='28' width='744' height='394' rx='16' fill='#1e293b'/><rect x='48' y='48' width='196' height='34' rx='8' fill='#111827'/><text x='64' y='70' fill='#d9f99d' font-family='sans-serif' font-size='15' font-weight='700'>CAM-02 · FICTÍCIA</text><rect x='220' y='175' width='360' height='150' rx='14' fill='#334155' stroke='#f97316' stroke-width='3'/><text x='400' y='245' text-anchor='middle' fill='#f8fafc' font-family='sans-serif' font-size='22' font-weight='700'>Evidência fictícia (poda)</text><text x='400' y='276' text-anchor='middle' fill='#cbd5e1' font-family='sans-serif' font-size='15'>Av. Principal, Jardim Modelo · RPA 3</text></svg>"
+  },
+  "/fixture/camera-1.svg": {
+    "_status": 200,
+    "_content_type": "image/svg+xml",
+    "_body": "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'><rect width='800' height='450' fill='#18181b'/><rect x='24' y='24' width='752' height='402' rx='12' fill='#27272a'/><text x='400' y='215' text-anchor='middle' fill='#e4e4e7' font-family='sans-serif' font-size='24' font-weight='700'>Snapshot fictício de câmera</text><text x='400' y='250' text-anchor='middle' fill='#a1a1aa' font-family='sans-serif' font-size='16'>11/12/2026 10:15 · Ambiente isolado</text></svg>"
+  },
+  "/api/v1/auth/login": {
+    "access_token": "fixture-token"
+  },
+  "/api/v1/auth/password/forgot": {
+    "message": "Se o e-mail estiver cadastrado, enviaremos um link para redefinir a senha."
+  },
+  "/api/v1/auth/password/token": {
+    "purpose": "invite",
+    "name": "Operador Fictício",
+    "email": "campo@example.test",
+    "expires_at": "2026-12-20T23:59:59-03:00"
+  },
+  "/api/v1/auth/password/set": {
+    "message": "Senha definida com sucesso.",
+    "email": "campo@example.test"
+  },
+  "/api/v1/auth/password/change": {
+    "access_token": "fixture-token-novo",
+    "token_type": "bearer"
+  },
+  "/api/v1/integrations/conecta/login-url": {
+    "_status": 503,
+    "_json": {
+      "detail": "Conecta Recife não ativado neste ambiente isolado."
+    }
+  },
+  "/api/v1/cameras/": [
+    {
+      "id": 1,
+      "device_id": "pi-cam-001",
+      "name": "Câmera Boa Viagem Sul",
+      "is_active": true,
+      "camera_type": "pi",
+      "latitude": -8.121,
+      "longitude": -34.899,
+      "logradouro": "Rua Exemplo",
+      "bairro": "Bairro Modelo",
+      "rpa": "RPA 6",
+      "capture_interval_seconds": 30,
+      "last_capture_at": "2026-12-11T10:15:00-03:00"
+    },
+    {
+      "id": 2,
+      "device_id": "pi-cam-002",
+      "name": "Câmera Casa Amarela",
+      "is_active": true,
+      "camera_type": "pi",
+      "latitude": -8.026,
+      "longitude": -34.918,
+      "logradouro": "Av. Principal",
+      "bairro": "Jardim Modelo",
+      "rpa": "RPA 3",
+      "capture_interval_seconds": 30,
+      "last_capture_at": "2026-12-11T09:50:00-03:00"
+    },
+    {
+      "id": 3,
+      "device_id": "pi-cam-003",
+      "name": "Câmera Mercado Central",
+      "is_active": false,
+      "camera_type": "esp32",
+      "latitude": -8.063,
+      "longitude": -34.878,
+      "logradouro": "Rua do Comércio",
+      "bairro": "Centro Modelo",
+      "rpa": "RPA 1",
+      "capture_interval_seconds": 60,
+      "last_capture_at": null
+    }
+  ],
+  "/api/v1/cameras/status": [
+    {
+      "id": 1,
+      "name": "Câmera Boa Viagem Sul",
+      "bairro": "Bairro Modelo",
+      "state": "online",
+      "checked_at": "2026-12-11T10:15:00-03:00"
+    },
+    {
+      "id": 2,
+      "name": "Câmera Casa Amarela",
+      "bairro": "Jardim Modelo",
+      "state": "paused",
+      "checked_at": "2026-12-11T09:50:00-03:00"
+    },
+    {
+      "id": 3,
+      "name": "Câmera Mercado Central",
+      "bairro": "Centro Modelo",
+      "state": "offline",
+      "checked_at": "2026-12-10T18:00:00-03:00"
+    },
+    {
+      "id": 4,
+      "name": "Câmera Praça Norte",
+      "bairro": "Vila Modelo",
+      "state": "unknown",
+      "checked_at": null
+    }
+  ],
+  "~^/api/v1/cameras/\\d+/latest-image$": {
+    "camera_id": 1,
+    "image_url": "/fixture/camera-1.svg",
+    "captured_at": "2026-12-11T10:15:00-03:00"
+  },
+  "~^/api/v1/cameras/\\d+/roi$": {
+    "camera_id": 1,
+    "polygon": [[0.15, 0.25], [0.85, 0.25], [0.85, 0.85], [0.15, 0.85]],
+    "zoom": 1.0
+  },
+  "/api/v1/detections/": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "camera_id": 1,
+      "timestamp": "2026-12-11T08:42:00-03:00",
+      "status": "Confirmado",
+      "logradouro": "Rua Exemplo, 120",
+      "bairro": "Bairro Modelo",
+      "rpa": "RPA 6",
+      "latitude": -8.121,
+      "longitude": -34.899,
+      "waste_type": "Entulho",
+      "volume_m3": 2.4,
+      "offenders": "Carroça",
+      "image_url": "/fixture/evidencia-1.svg",
+      "confidence_score": 0.94
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "camera_id": 2,
+      "timestamp": "2026-12-11T07:15:00-03:00",
+      "status": "Pendente",
+      "logradouro": "Av. Principal, 450",
+      "bairro": "Jardim Modelo",
+      "rpa": "RPA 3",
+      "latitude": -8.026,
+      "longitude": -34.918,
+      "waste_type": "Poda",
+      "volume_m3": 1.2,
+      "offenders": "Caminhão",
+      "image_url": "/fixture/evidencia-2.svg",
+      "confidence_score": 0.87
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "camera_id": 1,
+      "timestamp": "2026-12-10T16:30:00-03:00",
+      "status": "Rejeitado",
+      "logradouro": "Rua Exemplo, 120",
+      "bairro": "Bairro Modelo",
+      "rpa": "RPA 6",
+      "latitude": -8.121,
+      "longitude": -34.899,
+      "waste_type": "Lixo domiciliar",
+      "volume_m3": 0.5,
+      "offenders": "Pessoa",
+      "image_url": "/fixture/evidencia-1.svg",
+      "confidence_score": 0.61
+    }
+  ],
+  "/api/v1/detections/search": {
+    "items": [
+      {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "camera_id": 1,
+        "timestamp": "2026-12-11T08:42:00-03:00",
+        "status": "Confirmado",
+        "logradouro": "Rua Exemplo, 120",
+        "bairro": "Bairro Modelo",
+        "rpa": "RPA 6",
+        "latitude": -8.121,
+        "longitude": -34.899,
+        "waste_type": "Entulho",
+        "volume_m3": 2.4,
+        "offenders": "Carroça",
+        "image_url": "/fixture/evidencia-1.svg",
+        "confidence_score": 0.94
+      },
+      {
+        "id": "22222222-2222-4222-8222-222222222222",
+        "camera_id": 2,
+        "timestamp": "2026-12-11T07:15:00-03:00",
+        "status": "Pendente",
+        "logradouro": "Av. Principal, 450",
+        "bairro": "Jardim Modelo",
+        "rpa": "RPA 3",
+        "latitude": -8.026,
+        "longitude": -34.918,
+        "waste_type": "Poda",
+        "volume_m3": 1.2,
+        "offenders": "Caminhão",
+        "image_url": "/fixture/evidencia-2.svg",
+        "confidence_score": 0.87
+      },
+      {
+        "id": "33333333-3333-4333-8333-333333333333",
+        "camera_id": 1,
+        "timestamp": "2026-12-10T16:30:00-03:00",
+        "status": "Rejeitado",
+        "logradouro": "Rua Exemplo, 120",
+        "bairro": "Bairro Modelo",
+        "rpa": "RPA 6",
+        "latitude": -8.121,
+        "longitude": -34.899,
+        "waste_type": "Lixo domiciliar",
+        "volume_m3": 0.5,
+        "offenders": "Pessoa",
+        "image_url": "/fixture/evidencia-1.svg",
+        "confidence_score": 0.61
+      }
+    ],
+    "total": 3,
+    "skip": 0,
+    "limit": 10
+  },
+  "/api/v1/detections/filter-options": {
+    "bairros": ["Bairro Modelo", "Jardim Modelo", "Centro Modelo"],
+    "logradouros": ["Rua Exemplo, 120", "Av. Principal, 450", "Rua do Comércio"]
+  },
+  "~^/api/v1/detections/[0-9a-f-]+/video$": {
+    "detection_id": "11111111-1111-4111-8111-111111111111",
+    "status": "unavailable"
+  },
+  "~^/api/v1/detections/[0-9a-f-]+/context-frames$": {
+    "detection_id": "11111111-1111-4111-8111-111111111111",
+    "frames": [
+      { "frame_name": "frame_01.jpg", "image_url": "/fixture/evidencia-1.svg", "is_default": true },
+      { "frame_name": "frame_02.jpg", "image_url": "/fixture/evidencia-2.svg", "is_default": false }
+    ]
+  },
+  "~^/api/v1/detections/[0-9a-f-]+/classify$": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "status": "Confirmado"
+  },
+  "~^/api/v1/detections/[0-9a-f-]+$": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "camera_id": 1,
+    "timestamp": "2026-12-11T08:42:00-03:00",
+    "status": "Confirmado",
+    "logradouro": "Rua Exemplo, 120",
+    "bairro": "Bairro Modelo",
+    "rpa": "RPA 6",
+    "latitude": -8.121,
+    "longitude": -34.899,
+    "waste_type": "Entulho",
+    "volume_m3": 2.4,
+    "offenders": "Carroça",
+    "image_url": "/fixture/evidencia-1.svg",
+    "confidence_score": 0.94
+  },
+  "/api/v1/notifications/": {
+    "items": [
+      {
+        "id": "notif-1",
+        "detection_id": "22222222-2222-4222-8222-222222222222",
+        "title": "Nova ocorrência pendente",
+        "message": "Av. Principal, 450 — Jardim Modelo (RPA 3)",
+        "rpa": "RPA 3",
+        "is_read": false,
+        "created_at": "2026-12-11T07:16:00-03:00"
+      }
+    ],
+    "unread_count": 1,
+    "total": 1
+  },
+  "/api/v1/notifications/summary": {
+    "unread_count": 1,
+    "since_last_login": 1,
+    "by_rpa": { "RPA 3": 1 }
+  },
+  "/api/v1/notifications/stream-ticket": {
+    "ticket": "fixture"
+  },
+  "/api/v1/notifications/stream": {
+    "_status": 200,
+    "_content_type": "text/event-stream",
+    "_body": ": fixture\n\n"
+  },
+  "/api/v1/dashboard/stats": {
+    "total_occurrences": 48,
+    "daily_volume_m3": 6.4,
+    "pending_count": 5,
+    "in_analysis_count": 2,
+    "resolved_count": 41
+  },
+  "/api/v1/dashboard/occurrences-by-month": [
+    { "month": "2026-09", "count": 9 },
+    { "month": "2026-10", "count": 14 },
+    { "month": "2026-11", "count": 18 },
+    { "month": "2026-12", "count": 12 }
+  ],
+  "/api/v1/dashboard/recurrent-locations": [
+    { "logradouro": "Rua Exemplo, 120", "bairro": "Bairro Modelo", "rpa": "RPA 6", "count": 11 },
+    { "logradouro": "Av. Principal, 450", "bairro": "Jardim Modelo", "rpa": "RPA 3", "count": 7 }
+  ],
+  "/api/v1/dashboard/volume-by-rpa": [
+    { "rpa": "RPA 6", "avg_volume_m3": 2.1, "total_volume_m3": 23.1, "count": 11 },
+    { "rpa": "RPA 3", "avg_volume_m3": 1.4, "total_volume_m3": 9.8, "count": 7 }
+  ],
+  "/api/v1/offenders/": [
+    {
+      "id": "off-1",
+      "name": "Veículo utilitário fictício",
+      "type": "Caminhao",
+      "plate": "ABC-1D23",
+      "vehicle_color": "Branco",
+      "description": "Registro fictício para inventário",
+      "is_active": true,
+      "sighting_count": 4,
+      "created_by": 1,
+      "created_at": "2026-11-10T10:00:00-03:00",
+      "updated_at": "2026-12-10T10:00:00-03:00"
+    }
+  ],
+  "~^/api/v1/offenders/detections/[0-9a-f-]+/offenders$": [
+    {
+      "id": "link-1",
+      "detection_id": "11111111-1111-4111-8111-111111111111",
+      "offender_id": "off-1",
+      "offender_type": "Carroca",
+      "plate": null,
+      "vehicle_color": null,
+      "waste_type": "Entulho",
+      "estimated_volume_m3": 2.4,
+      "source": "ai",
+      "confidence_score": 0.91,
+      "created_by": null,
+      "notes": null,
+      "created_at": "2026-12-11T08:42:00-03:00",
+      "offender": null
+    }
+  ],
+  "/api/v1/offenders/dashboard/offender-stats": {
+    "total_offenders": 18,
+    "recurrent_offenders": 6,
+    "high_recurrence": 2,
+    "identified_plates": 5,
+    "estimated_volume_m3": 34.5
+  },
+  "/api/v1/offenders/dashboard/offenders-by-type": [
+    { "type": "Carroca", "count": 8, "percentage": 44.4 },
+    { "type": "Caminhao", "count": 5, "percentage": 27.8 },
+    { "type": "Pessoa", "count": 5, "percentage": 27.8 }
+  ],
+  "/api/v1/offenders/dashboard/offender-types-by-camera": [
+    {
+      "camera_id": 1,
+      "camera_name": "Câmera Boa Viagem Sul",
+      "device_id": "pi-cam-001",
+      "total": 10,
+      "types": [{ "type": "Carroca", "count": 6 }, { "type": "Caminhao", "count": 4 }]
+    }
+  ],
+  "/api/v1/offenders/dashboard/recidivism-by-type": [
+    { "type": "Carroca", "recurrent_count": 4 },
+    { "type": "Caminhao", "recurrent_count": 2 }
+  ],
+  "/api/v1/offenders/dashboard/offender-volume-by-type": [
+    { "type": "Caminhao", "total_volume_m3": 21.0 },
+    { "type": "Carroca", "total_volume_m3": 13.5 }
+  ],
+  "/api/v1/offenders/dashboard/waste-by-offender-type": [
+    { "offender_type": "Carroca", "waste_breakdown": [{ "waste_type": "Entulho", "count": 6 }, { "waste_type": "Poda", "count": 2 }] }
+  ],
+  "/api/v1/offenders/dashboard/top-plates": [
+    { "plate": "ABC-1D23", "type": "Caminhao", "vehicle_color": "Branco", "sighting_count": 4 }
+  ],
+  "/api/v1/offenders/dashboard/vehicle-colors": [
+    { "color": "Branco", "count": 4 },
+    { "color": "Prata", "count": 2 }
+  ],
+  "/api/v1/exports/": [
+    {
+      "id": "exp-1",
+      "user_id": 1,
+      "camera_id": 1,
+      "camera_name": "Câmera Boa Viagem Sul",
+      "camera_device_id": "pi-cam-001",
+      "start_at": "2026-12-01T00:00:00-03:00",
+      "end_at": "2026-12-11T23:59:59-03:00",
+      "include_occurrences": true,
+      "include_non_occurrences": false,
+      "status": "ready",
+      "progress": 100,
+      "total_images": 42,
+      "download_url": "/fixture/camera-1.svg",
+      "expires_at": "2026-12-18T23:59:59-03:00",
+      "created_at": "2026-12-11T09:00:00-03:00",
+      "updated_at": "2026-12-11T09:02:00-03:00"
+    }
+  ],
+  "/api/v1/users/": [
+    {
+      "id": 1,
+      "name": "Administrador Fictício",
+      "email": "admin@example.test",
+      "phone": "(81) 99999-0001",
+      "secretaria": "EMLURB",
+      "cargo": "Administrador",
+      "rpa": "RPA 1",
+      "is_active": true,
+      "last_login_at": "2026-12-11T08:00:00-03:00",
+      "must_change_password": false,
+      "invite_pending": false
+    },
+    {
+      "id": 2,
+      "name": "Operador Fictício",
+      "email": "campo@example.test",
+      "phone": "(81) 99999-0002",
+      "secretaria": "SEOPS",
+      "cargo": "Operador de Campo",
+      "rpa": "RPA 6",
+      "is_active": true,
+      "last_login_at": "2026-12-10T17:30:00-03:00",
+      "must_change_password": false,
+      "invite_pending": false
+    },
+    {
+      "id": 3,
+      "name": "Fiscal Convidado",
+      "email": "convidado@example.test",
+      "phone": "(81) 99999-0003",
+      "secretaria": "SECAF",
+      "cargo": "Fiscal",
+      "rpa": "RPA 3",
+      "is_active": true,
+      "last_login_at": null,
+      "must_change_password": false,
+      "invite_pending": true
+    }
+  ],
+  "/api/v1/indicators/summary": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "cards": [
+      { "id": "reliability", "name": "Confiabilidade das câmeras", "unit": "%", "polarity": "higher_better", "periodicity": "Mensal", "value": 94.2, "secondary": 81.0, "value_label": "94,2%", "secondary_label": "Pior câmera: 81%", "has_data": true, "trackable": true },
+      { "id": "speed", "name": "Velocidade do alerta", "unit": "s", "polarity": "lower_better", "periodicity": "Mensal", "value": 28, "secondary": 64, "value_label": "28 s (p50)", "secondary_label": "64 s (p95)", "has_data": true, "trackable": true },
+      { "id": "accuracy", "name": "Acurácia das detecções", "unit": "%", "polarity": "higher_better", "periodicity": "Mensal", "value": 88.5, "secondary": 92.0, "value_label": "88,5%", "secondary_label": "Revisão humana: 92%", "has_data": true, "trackable": true },
+      { "id": "completeness", "name": "Completude do dossiê", "unit": "%", "polarity": "higher_better", "periodicity": "Mensal", "value": 96.0, "secondary": null, "value_label": "96,0%", "secondary_label": "46/48 completos", "has_data": true, "trackable": true }
+    ]
+  },
+  "/api/v1/indicators/surveillance-reliability": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "average_uptime_pct": 94.2,
+    "worst_uptime_pct": 81.0,
+    "worst_camera": "Câmera Mercado Central",
+    "cameras": [
+      { "camera_id": 1, "name": "Câmera Boa Viagem Sul", "device_id": "pi-cam-001", "bairro": "Bairro Modelo", "uptime_pct": 99.1, "online_checks": 991, "total_checks": 1000 },
+      { "camera_id": 2, "name": "Câmera Casa Amarela", "device_id": "pi-cam-002", "bairro": "Jardim Modelo", "uptime_pct": 95.4, "online_checks": 954, "total_checks": 1000 },
+      { "camera_id": 3, "name": "Câmera Mercado Central", "device_id": "pi-cam-003", "bairro": "Centro Modelo", "uptime_pct": 81.0, "online_checks": 810, "total_checks": 1000 }
+    ],
+    "has_data": true
+  },
+  "/api/v1/indicators/alert-speed": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "primary": { "label": "Captura até alerta", "p50_seconds": 28, "p95_seconds": 64, "sample_size": 48 },
+    "breakdown": [
+      { "label": "Envio da câmera", "p50_seconds": 12, "p95_seconds": 30, "sample_size": 48 },
+      { "label": "Análise IA", "p50_seconds": 16, "p95_seconds": 34, "sample_size": 48 }
+    ]
+  },
+  "/api/v1/indicators/identification-quality": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "quality_pct": 78.4,
+    "crops_extracted": 29,
+    "offenders_present": 37,
+    "has_data": true
+  },
+  "/api/v1/indicators/detection-accuracy": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "model": { "accuracy_pct": 88.5, "confirmed": 46, "rejected": 6, "total_evaluated": 52, "has_data": true },
+    "human": { "accuracy_pct": 92.0, "confirmed": 46, "rejected": 4, "total_evaluated": 50, "has_data": true }
+  },
+  "/api/v1/indicators/dossier-completeness": {
+    "period": { "start": "2026-11-11", "end": "2026-12-11" },
+    "completeness_pct": 96.0,
+    "complete": 46,
+    "total": 48,
+    "missing_photo": 0,
+    "missing_location": 1,
+    "missing_datetime": 0,
+    "missing_waste_type": 1,
+    "missing_volume": 0,
+    "has_data": true
+  }
+}

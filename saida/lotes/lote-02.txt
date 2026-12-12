@@ -1,0 +1,13 @@
+015 | jornada=Entrar e senhas | modo=desktop | /login | cliques=Esqueceu a senha? > Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+016 | jornada=Entrar e senhas | modo=desktop | /login?error=… | cliques=Esqueceu a senha? > Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.19 rolagem_m=False erros=0
+017 | jornada=Entrar e senhas | modo=desktop | /login?next=… | cliques=Esqueceu a senha? > Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+018 | jornada=Entrar e senhas | modo=desktop | /?error=… | cliques=Esqueceu a senha? > Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.21 rolagem_m=False erros=0
+019 | jornada=Entrar e senhas | modo=mobile | /login | cliques=(entrada direta) | titulo=Bem vindo ao SAIRA | personas=visitante-mobile | telas_d=1.09 telas_m=1.09 rolagem_m=False erros=0
+020 | jornada=Entrar e senhas | modo=mobile | /definir-senha | cliques=(entrada direta) | titulo=Link indisponível | personas=visitante-mobile | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+021 | jornada=Entrar e senhas | modo=mobile | /definir-senha#token=convite | cliques=(entrada direta) | titulo=Link indisponível | personas=visitante-mobile | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+022 | jornada=Entrar e senhas | modo=mobile | /login | cliques=Esqueceu a senha? | titulo=Bem vindo ao SAIRA | personas=visitante-mobile | telas_d=1.09 telas_m=1.09 rolagem_m=False erros=0
+023 | jornada=Entrar e senhas | modo=mobile | /login | cliques=Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante-mobile | telas_d=1.09 telas_m=1.09 rolagem_m=False erros=0
+031 | jornada=Entrar e senhas | modo=desktop | /trocar-senha | cliques=(entrada direta) | titulo=Trocar senha | personas=admin,operador | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+046 | jornada=Entrar e senhas | modo=desktop | /trocar-senha | cliques=1 > Trocar senha | titulo=Trocar senha | personas=admin,operador | telas_d=1.14 telas_m=1.0 rolagem_m=False erros=0
+066 | jornada=Entrar e senhas | modo=mobile | /trocar-senha | cliques=(entrada direta) | titulo=Trocar senha | personas=campo,campo-erro,campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+090 | jornada=Entrar e senhas | modo=desktop | /trocar-senha | cliques=(entrada direta) | titulo=Crie a sua senha | personas=senha-provisoria | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0

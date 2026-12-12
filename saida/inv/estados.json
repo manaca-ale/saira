@@ -1,0 +1,1859 @@
+[
+ {
+  "id": "001",
+  "sig": "54b4e4b05b4f",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "002",
+  "sig": "4041b1f77f46",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?error=Sess%C3%A3o%20expirada",
+  "endereco": "/login?error=…",
+  "cliques": [],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.19,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "003",
+  "sig": "bf8404d00647",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?next=%2Fdetections",
+  "endereco": "/login?next=…",
+  "cliques": [],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "004",
+  "sig": "1e33f2f0748e",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/?error=Falha%20no%20login%20com%20Conecta",
+  "endereco": "/?error=…",
+  "cliques": [],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.21,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "005",
+  "sig": "70dccd76af39",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/definir-senha",
+  "endereco": "/definir-senha",
+  "cliques": [],
+  "titulo": "Link indisponível",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "006",
+  "sig": "b6e33881f11e",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/definir-senha#token=convite",
+  "endereco": "/definir-senha#token=convite",
+  "cliques": [],
+  "titulo": "Link indisponível",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "007",
+  "sig": "d1e36791a270",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [
+   "Esqueceu a senha?"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "008",
+  "sig": "50e36a027c26",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "009",
+  "sig": "5d0c773f00dc",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?error=Sess%C3%A3o%20expirada",
+  "endereco": "/login?error=…",
+  "cliques": [
+   "Esqueceu a senha?"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.19,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "010",
+  "sig": "0522f8f7f6e4",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?error=Sess%C3%A3o%20expirada",
+  "endereco": "/login?error=…",
+  "cliques": [
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.19,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "011",
+  "sig": "bd7ba9df8e67",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?next=%2Fdetections",
+  "endereco": "/login?next=…",
+  "cliques": [
+   "Esqueceu a senha?"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "012",
+  "sig": "0c2255e263f9",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?next=%2Fdetections",
+  "endereco": "/login?next=…",
+  "cliques": [
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "013",
+  "sig": "6c36af7ef506",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/?error=Falha%20no%20login%20com%20Conecta",
+  "endereco": "/?error=…",
+  "cliques": [
+   "Esqueceu a senha?"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.21,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "014",
+  "sig": "fd0adefc36d9",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/?error=Falha%20no%20login%20com%20Conecta",
+  "endereco": "/?error=…",
+  "cliques": [
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.21,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "015",
+  "sig": "61bf3bb6b833",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [
+   "Esqueceu a senha?",
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "016",
+  "sig": "3cb030153e31",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?error=Sess%C3%A3o%20expirada",
+  "endereco": "/login?error=…",
+  "cliques": [
+   "Esqueceu a senha?",
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.19,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "017",
+  "sig": "74e97564c927",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/login?next=%2Fdetections",
+  "endereco": "/login?next=…",
+  "cliques": [
+   "Esqueceu a senha?",
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "018",
+  "sig": "44580410adfc",
+  "persona": "visitante",
+  "personas": [
+   "visitante"
+  ],
+  "modo": "desktop",
+  "url": "/?error=Falha%20no%20login%20com%20Conecta",
+  "endereco": "/?error=…",
+  "cliques": [
+   "Esqueceu a senha?",
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.21,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "019",
+  "sig": "6b5cb3d2d5ec",
+  "persona": "visitante-mobile",
+  "personas": [
+   "visitante-mobile"
+  ],
+  "modo": "mobile",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.09,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "020",
+  "sig": "66a0f520c737",
+  "persona": "visitante-mobile",
+  "personas": [
+   "visitante-mobile"
+  ],
+  "modo": "mobile",
+  "url": "/definir-senha",
+  "endereco": "/definir-senha",
+  "cliques": [],
+  "titulo": "Link indisponível",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "021",
+  "sig": "986406d599e0",
+  "persona": "visitante-mobile",
+  "personas": [
+   "visitante-mobile"
+  ],
+  "modo": "mobile",
+  "url": "/definir-senha#token=convite",
+  "endereco": "/definir-senha#token=convite",
+  "cliques": [],
+  "titulo": "Link indisponível",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "022",
+  "sig": "9e25211f5ef8",
+  "persona": "visitante-mobile",
+  "personas": [
+   "visitante-mobile"
+  ],
+  "modo": "mobile",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [
+   "Esqueceu a senha?"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.09,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "023",
+  "sig": "3b28295b8573",
+  "persona": "visitante-mobile",
+  "personas": [
+   "visitante-mobile"
+  ],
+  "modo": "mobile",
+  "url": "/login",
+  "endereco": "/login",
+  "cliques": [
+   "Solicite seu cadastro"
+  ],
+  "titulo": "Bem vindo ao SAIRA",
+  "dialogo": false,
+  "telas_d": 1.09,
+  "telas_m": 1.09,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "024",
+  "sig": "8bd5ff386e9f",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.48,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "025",
+  "sig": "a3ee9ecc17b9",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "026",
+  "sig": "6d58baea4556",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "027",
+  "sig": "4a020d37e9bd",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/history",
+  "endereco": "/history",
+  "cliques": [],
+  "titulo": "Análise do histórico das ocorrências",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "028",
+  "sig": "7aaa33f0ba22",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [],
+  "titulo": "Painel de Câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "029",
+  "sig": "3d9b37e4674a",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/indicadores",
+  "endereco": "/indicadores",
+  "cliques": [],
+  "titulo": "Indicadores de Resultado",
+  "dialogo": false,
+  "telas_d": 1.57,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "030",
+  "sig": "da98da6043ef",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/rotulagem",
+  "endereco": "/rotulagem",
+  "cliques": [],
+  "titulo": "Rotulagem de tipo de descarte",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "031",
+  "sig": "6ee762683e33",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/trocar-senha",
+  "endereco": "/trocar-senha",
+  "cliques": [],
+  "titulo": "Trocar senha",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "032",
+  "sig": "3885f24e88f7",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.48,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "033",
+  "sig": "5493f486c828",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "Dashboard de Infratores"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.83,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "034",
+  "sig": "af7ea934d76e",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "Exportar Imagens"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "035",
+  "sig": "7fa2bfa6a86c",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "036",
+  "sig": "5aa1cf13d5ad",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "037",
+  "sig": "8d10ed0a89b6",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Escolher foto"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "038",
+  "sig": "7d155d530fb4",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Vincular"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "039",
+  "sig": "b69697e9bddc",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Rejeitar"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "040",
+  "sig": "d140ef7cf3fb",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Indeterminar"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "041",
+  "sig": "0c6b3c4a4f33",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/history",
+  "endereco": "/history",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Análise do histórico das ocorrências",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "042",
+  "sig": "c14688f56ecc",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "043",
+  "sig": "9b6a8e781155",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "Ativa"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": true,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "044",
+  "sig": "9396c49ff648",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "045",
+  "sig": "5e5bfd41589a",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/rotulagem",
+  "endereco": "/rotulagem",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Rotulagem de tipo de descarte",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "046",
+  "sig": "b0d2a33f9b08",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/trocar-senha",
+  "endereco": "/trocar-senha",
+  "cliques": [
+   "1",
+   "Trocar senha"
+  ],
+  "titulo": "Trocar senha",
+  "dialogo": false,
+  "telas_d": 1.14,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "047",
+  "sig": "08ca3dff08ee",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "1",
+   "Dashboard de Infratores"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.83,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "048",
+  "sig": "d070568aedde",
+  "persona": "operador",
+  "personas": [
+   "admin",
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "1",
+   "Exportar Imagens"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "049",
+  "sig": "04ab19c404d0",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Escolher foto",
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "050",
+  "sig": "b5aa29365248",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Vincular",
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "051",
+  "sig": "234cec1078ae",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Rejeitar",
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "052",
+  "sig": "36f4c8415374",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Indeterminar",
+   "1"
+  ],
+  "titulo": "Detecções de câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "053",
+  "sig": "217c3e0a121c",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "1",
+   "Ativa"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": true,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "054",
+  "sig": "e224092f75ba",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "1",
+   "Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "055",
+  "sig": "c9cb815a21ae",
+  "persona": "operador",
+  "personas": [
+   "operador"
+  ],
+  "modo": "desktop",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "Ativa",
+   "Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15"
+  ],
+  "titulo": "Painel de Câmeras",
+  "dialogo": true,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "056",
+  "sig": "812ce57562ef",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/users",
+  "endereco": "/users",
+  "cliques": [],
+  "titulo": "Usuários Cadastrados",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "057",
+  "sig": "ce4413f3b991",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/settings/cameras",
+  "endereco": "/settings/cameras",
+  "cliques": [],
+  "titulo": "Câmeras Cadastradas",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "058",
+  "sig": "e39f6b07d067",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/users",
+  "endereco": "/users",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Usuários Cadastrados",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "059",
+  "sig": "ec63af265d54",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/settings/cameras",
+  "endereco": "/settings/cameras",
+  "cliques": [
+   "1"
+  ],
+  "titulo": "Câmeras Cadastradas",
+  "dialogo": false,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "060",
+  "sig": "9228e62aab1d",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/dashboard",
+  "endereco": "/dashboard",
+  "cliques": [
+   "Dashboard de Infratores",
+   "Cadastrar Infrator"
+  ],
+  "titulo": "Dashboard",
+  "dialogo": false,
+  "telas_d": 1.85,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "061",
+  "sig": "23ba8f5ad29d",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "062",
+  "sig": "a6289d39779d",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "063",
+  "sig": "744432a2dd73",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [],
+  "titulo": "Câmeras",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "064",
+  "sig": "1fb1fca3034c",
+  "persona": "campo",
+  "personas": [
+   "campo",
+   "campo-erro",
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/resumo",
+  "endereco": "/resumo",
+  "cliques": [],
+  "titulo": "Resumo",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "065",
+  "sig": "37b00d296241",
+  "persona": "campo",
+  "personas": [
+   "campo",
+   "campo-erro",
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/menu",
+  "endereco": "/menu",
+  "cliques": [],
+  "titulo": "Operador Fictício",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "066",
+  "sig": "b7afcbeb2abb",
+  "persona": "campo",
+  "personas": [
+   "campo",
+   "campo-erro",
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/trocar-senha",
+  "endereco": "/trocar-senha",
+  "cliques": [],
+  "titulo": "Trocar senha",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "067",
+  "sig": "82ec5a4ea5bf",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11",
+  "endereco": "/detections?start_date=…&end_date=…",
+  "cliques": [
+   "Hoje"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "068",
+  "sig": "1e81fdb3ab70",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente",
+  "endereco": "/detections?status=…",
+  "cliques": [
+   "Pendentes"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "069",
+  "sig": "df87fbb0c82c",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [
+   "Filtros"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.14,
+  "telas_m": 1.14,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "070",
+  "sig": "29242a929bba",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "071",
+  "sig": "9683a2df2b19",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [
+   "Ver imagem Sem comunicação Câmera Mercado Central Checada ontem, 18:00"
+  ],
+  "titulo": "Câmeras",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "072",
+  "sig": "29e046b56a7a",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/menu",
+  "endereco": "/menu",
+  "cliques": [
+   "Notificações não lidas: 1"
+  ],
+  "titulo": "Operador Fictício",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "073",
+  "sig": "cdfd2e26fa82",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11&status=Pendente",
+  "endereco": "/detections?start_date=…&end_date=…&status=…",
+  "cliques": [
+   "Hoje",
+   "Pendentes"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "074",
+  "sig": "b332cdece981",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11",
+  "endereco": "/detections?start_date=…&end_date=…",
+  "cliques": [
+   "Hoje",
+   "Filtros"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.14,
+  "telas_m": 1.14,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "075",
+  "sig": "8cc24464d6a6",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?start_date=…&end_date=…&detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "076",
+  "sig": "258cf46bf7d8",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&start_date=2026-12-11&end_date=2026-12-11",
+  "endereco": "/detections?status=…&start_date=…&end_date=…",
+  "cliques": [
+   "Pendentes",
+   "Hoje"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "077",
+  "sig": "dc3dd607c2da",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente",
+  "endereco": "/detections?status=…",
+  "cliques": [
+   "Pendentes",
+   "Filtros"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.18,
+  "telas_m": 1.18,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "078",
+  "sig": "965f9910668d",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "079",
+  "sig": "06b7e277b39a",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&camera=1&rpa=RPA+1&start_date=2026-12-11&end_date=2026-12-11",
+  "endereco": "/detections?status=…&camera=…&rpa=…&start_date=…&end_date=…",
+  "cliques": [
+   "Filtros",
+   "(preencheu o formulário)",
+   "Aplicar filtros"
+  ],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "080",
+  "sig": "4a1c3119ce05",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11&status=Pendente&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?start_date=…&end_date=…&status=…&detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "081",
+  "sig": "9d4d313a3510",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?start_date=…&end_date=…&detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "082",
+  "sig": "fcea0bc17d80",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&start_date=…&end_date=…&detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "083",
+  "sig": "13e8e3b9cc49",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "084",
+  "sig": "fc785066de80",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&camera=1&rpa=RPA+1&start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&camera=…&rpa=…&start_date=…&end_date=…&detection_id=…",
+  "cliques": [],
+  "titulo": "Ocorrência",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "085",
+  "sig": "120173595c57",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?start_date=2026-12-11&end_date=2026-12-11&status=Pendente&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?start_date=…&end_date=…&status=…&detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "086",
+  "sig": "a46985a9a6e5",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&start_date=…&end_date=…&detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "087",
+  "sig": "a7fee2adcf04",
+  "persona": "campo",
+  "personas": [
+   "campo"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente&camera=1&rpa=RPA+1&start_date=2026-12-11&end_date=2026-12-11&detection_id=11111111-1111-4111-8111-111111111111",
+  "endereco": "/detections?status=…&camera=…&rpa=…&start_date=…&end_date=…&detection_id=…",
+  "cliques": [
+   "Confirmado"
+  ],
+  "titulo": "Ocorrência",
+  "dialogo": true,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "088",
+  "sig": "7c6e2d1b90a0",
+  "persona": "campo-erro",
+  "personas": [
+   "campo-erro",
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/detections",
+  "endereco": "/detections",
+  "cliques": [],
+  "titulo": "Ocorrências",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "089",
+  "sig": "b001f7a2ff4b",
+  "persona": "campo-erro",
+  "personas": [
+   "campo-erro",
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [],
+  "titulo": "Câmeras",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "090",
+  "sig": "b631cb90fd30",
+  "persona": "senha-provisoria",
+  "personas": [
+   "senha-provisoria"
+  ],
+  "modo": "desktop",
+  "url": "/trocar-senha",
+  "endereco": "/trocar-senha",
+  "cliques": [],
+  "titulo": "Crie a sua senha",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "091",
+  "sig": "00365bfc203c",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/users",
+  "endereco": "/users",
+  "cliques": [
+   "Adicionar novo usuário (botão + sem aria-label)"
+  ],
+  "titulo": "Novo Usuário (UserModal)",
+  "dialogo": true,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "092",
+  "sig": "2d8a9ba06408",
+  "persona": "admin",
+  "personas": [
+   "admin"
+  ],
+  "modo": "desktop",
+  "url": "/settings/cameras",
+  "endereco": "/settings/cameras",
+  "cliques": [
+   "Cadastrar nova câmera (botão + sem aria-label)"
+  ],
+  "titulo": "Nova Câmera (CameraModal)",
+  "dialogo": true,
+  "telas_d": 1.25,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "093",
+  "sig": "a4ee04b616f0",
+  "persona": "campo-vazio",
+  "personas": [
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/detections?status=Pendente",
+  "endereco": "/detections?status=…",
+  "cliques": [],
+  "titulo": "Ocorrências (vazio no celular)",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ },
+ {
+  "id": "094",
+  "sig": "e4dc2f3aec4c",
+  "persona": "campo-vazio",
+  "personas": [
+   "campo-vazio"
+  ],
+  "modo": "mobile",
+  "url": "/cameras",
+  "endereco": "/cameras",
+  "cliques": [],
+  "titulo": "Câmeras (vazio no celular)",
+  "dialogo": false,
+  "telas_d": 1.0,
+  "telas_m": 1.0,
+  "rolagem_lateral_m": false,
+  "erros": []
+ }
+]

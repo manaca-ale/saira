@@ -1,0 +1,12 @@
+025 | jornada=Ocorrências | modo=desktop | /detections | cliques=(entrada direta) | titulo=Detecções de câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+026 | jornada=Ocorrências | modo=desktop | /detections | cliques=(entrada direta) | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+035 | jornada=Ocorrências | modo=desktop | /detections | cliques=1 | titulo=Detecções de câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+036 | jornada=Ocorrências | modo=desktop | /detections | cliques=1 | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+037 | jornada=Ocorrências | modo=desktop | /detections | cliques=Escolher foto | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+038 | jornada=Ocorrências | modo=desktop | /detections | cliques=Vincular | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+039 | jornada=Ocorrências | modo=desktop | /detections | cliques=Rejeitar | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+040 | jornada=Ocorrências | modo=desktop | /detections | cliques=Indeterminar | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+049 | jornada=Ocorrências | modo=desktop | /detections | cliques=Escolher foto > 1 | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+050 | jornada=Ocorrências | modo=desktop | /detections | cliques=Vincular > 1 | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+051 | jornada=Ocorrências | modo=desktop | /detections | cliques=Rejeitar > 1 | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+052 | jornada=Ocorrências | modo=desktop | /detections | cliques=Indeterminar > 1 | titulo=Detecções de câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0

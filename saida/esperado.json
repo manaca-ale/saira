@@ -1,0 +1,191 @@
+[
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Login: formulário de e-mail, senha, Conecta Recife e erro de credenciais/campos vazios"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Modal Recuperar Senha (esqueci a senha + validação + toast de envio)"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Modal Solicitar Cadastro (e-mail + validação + toast)"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login?error=…",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Login com alerta de erro vindo de redirecionamento ou falha do Conecta Recife"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login?next=…",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Login após sessão expirada (401) ou link direto sem sessão, preservando destino"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/login/callback",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Retorno do Conecta Recife (troca de ticket ou redirecionamento com erro)"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/definir-senha",
+    "perfil": "visitante",
+    "largura": "ambas",
+    "o_que": "Convite ou recuperação (/definir-senha#token=...): conferindo, link indisponível, formulário e senha criada"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/trocar-senha",
+    "perfil": "operador, admin",
+    "largura": "ambas",
+    "o_que": "Trocar senha voluntária (acessada pela barra lateral ou Menu no celular)"
+  },
+  {
+    "jornada": "Entrar e senhas",
+    "endereco": "/trocar-senha",
+    "perfil": "senha-provisoria",
+    "largura": "ambas",
+    "o_que": "Troca de senha obrigatória (must_change_password=true bloqueia demais rotas)"
+  },
+  {
+    "jornada": "Painel",
+    "endereco": "/dashboard",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Dashboard — aba Ocorrências: mapa, gráfico temporal, lista, filtros expandidos, mapa expandido e banner de notificações"
+  },
+  {
+    "jornada": "Painel",
+    "endereco": "/dashboard",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Dashboard — aba Infratores (OffenderDashboardTab) e modal RegisterOffenderModal"
+  },
+  {
+    "jornada": "Painel",
+    "endereco": "/dashboard",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Dashboard — aba Exportar imagens (ImageExportTab)"
+  },
+  {
+    "jornada": "Painel",
+    "endereco": "/dashboard",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Modais globais da barra lateral: NotificationDrawer (gaveta) e confirmação de sair"
+  },
+  {
+    "jornada": "Ocorrências",
+    "endereco": "/detections",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Tabela de ocorrências com filtros expandidos, paginação, exportação CSV, estado vazio e carregando"
+  },
+  {
+    "jornada": "Ocorrências",
+    "endereco": "/detections",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "OccurrenceModal (detalhe, menu exportar, frames, AddDetectionOffenderModal e RegisterOffenderModal)"
+  },
+  {
+    "jornada": "Ocorrências",
+    "endereco": "/detections",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "ClassifyConfirmationModal (confirmar com tipos de resíduo ou rejeitar ocorrência)"
+  },
+  {
+    "jornada": "Ocorrências",
+    "endereco": "/detections?detection_id=…",
+    "perfil": "operador, admin",
+    "largura": "ambas",
+    "o_que": "Link direto para ocorrência: abre OccurrenceModal no computador e tela de detalhe no celular (foto, vídeo, mapa, copiar link)"
+  },
+  {
+    "jornada": "Histórico",
+    "endereco": "/history",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Histórico de ocorrências com filtros expandidos e estado vazio (no celular redireciona para /detections)"
+  },
+  {
+    "jornada": "Câmeras",
+    "endereco": "/cameras",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Snapshots das câmeras (CameraSnapshotsPage), CameraDetailsModal, CameraImageLightbox e LiveStillHereModal"
+  },
+  {
+    "jornada": "Indicadores",
+    "endereco": "/indicadores",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Indicadores e gráficos de desempenho por período e câmera (no celular redireciona para /resumo)"
+  },
+  {
+    "jornada": "Rotulagem",
+    "endereco": "/rotulagem",
+    "perfil": "operador, admin",
+    "largura": "computador",
+    "o_que": "Fila interna de rotulagem (flag VITE_ENABLE_LABELING=true; estados carregando, fila, vazio e erro; no celular redireciona para /menu)"
+  },
+  {
+    "jornada": "Administração",
+    "endereco": "/users",
+    "perfil": "admin",
+    "largura": "computador",
+    "o_que": "Gestão de usuários (UsersPage), UserModal (criar/editar) e DeleteModal (operador redireciona para /dashboard; celular para /menu)"
+  },
+  {
+    "jornada": "Administração",
+    "endereco": "/settings/cameras",
+    "perfil": "admin",
+    "largura": "computador",
+    "o_que": "Configurações de câmeras (CamerasSettingsPage), CameraModal (mapa e polígono), CameraDetailsModal e DeleteModal"
+  },
+  {
+    "jornada": "Campo (celular)",
+    "endereco": "/detections",
+    "perfil": "operador, admin",
+    "largura": "celular",
+    "o_que": "Ocorrências de campo (FieldDetections): cabeçalho escuro, cartões com foto, gaveta de filtros, estados carregando, vazio e erro"
+  },
+  {
+    "jornada": "Campo (celular)",
+    "endereco": "/cameras",
+    "perfil": "operador, admin",
+    "largura": "celular",
+    "o_que": "Câmeras de campo (FieldCameras): barra de saúde, grade 2 colunas (no ar/pausada/sem sinal/sem leitura), diálogo da última imagem, vazio e erro"
+  },
+  {
+    "jornada": "Campo (celular)",
+    "endereco": "/resumo",
+    "perfil": "operador, admin",
+    "largura": "celular",
+    "o_que": "Resumo de campo (FieldSummary): números de hoje e do mês, gráfico mensal, saúde das câmeras, último caso confirmado e estados de erro"
+  },
+  {
+    "jornada": "Campo (celular)",
+    "endereco": "/menu",
+    "perfil": "operador, admin",
+    "largura": "celular",
+    "o_que": "Menu de campo (FieldMenu): Notificações (NotificationDrawer), Trocar senha e confirmação de saída"
+  }
+]

@@ -1,0 +1,2348 @@
+[
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.551 0.027 264.364)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   38,
+   "none"
+  ],
+  "vezes": 56,
+  "telas": 7,
+  "exemplos": [],
+  "recorte": "botao-f9a711e0e0.png",
+  "id": "botao:f9a711e0e0"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.551 0.027 264.364)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   16,
+   "none"
+  ],
+  "vezes": 24,
+  "telas": 7,
+  "exemplos": [],
+  "recorte": "botao-fe6f02bdf3.png",
+  "id": "botao:fe6f02bdf3"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.707 0.022 261.325)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "3.35544e+07px",
+   "16px",
+   "400",
+   "",
+   26,
+   "none"
+  ],
+  "vezes": 20,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-66f284f658.png",
+  "id": "botao:66f284f658"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.551 0.027 264.364)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   19,
+   "none"
+  ],
+  "vezes": 18,
+  "telas": 7,
+  "exemplos": [
+   "1"
+  ],
+  "recorte": "botao-48200e7ba8.png",
+  "id": "botao:48200e7ba8"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(55, 65, 81)",
+   "rgb(236, 238, 240)",
+   "",
+   "3.35544e+07px",
+   "14px",
+   "500",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 12,
+  "telas": 2,
+  "exemplos": [
+   "Hoje",
+   "Pendentes",
+   "Filtros",
+   "Recentes"
+  ],
+  "recorte": "botao-0d7b2d5fca.png",
+  "id": "botao:0d7b2d5fca"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   38,
+   "none"
+  ],
+  "vezes": 11,
+  "telas": 6,
+  "exemplos": [],
+  "recorte": "botao-0d6d68ecc7.png",
+  "id": "botao:0d6d68ecc7"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "700",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 10,
+  "telas": 1,
+  "exemplos": [
+   "Pessoa 1",
+   "Carro 2",
+   "Caminhão 3",
+   "Moto 4"
+  ],
+  "recorte": "botao-25fb996893.png",
+  "id": "botao:25fb996893"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.872 0.01 258.338)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   19,
+   "none"
+  ],
+  "vezes": 8,
+  "telas": 3,
+  "exemplos": [],
+  "recorte": "botao-92d09ed64c.png",
+  "id": "botao:92d09ed64c"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.705 0.015 286.067)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "400",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 7,
+  "telas": 5,
+  "exemplos": [
+   "Esqueceu a senha?",
+   "Voltar",
+   "Sair"
+  ],
+  "recorte": "botao-b5b678bebe.png",
+  "id": "botao:b5b678bebe"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "16px",
+   "400",
+   "",
+   40,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 3,
+  "exemplos": [],
+  "recorte": "botao-a4fd932dc3.png",
+  "id": "botao:a4fd932dc3"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(204, 255, 51)",
+   "",
+   "12px",
+   "16px",
+   "400",
+   "",
+   40,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 4,
+  "exemplos": [],
+  "recorte": "botao-92b65bc1c8.png",
+  "id": "botao:92b65bc1c8"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(244, 63, 94)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "8px",
+   "16px",
+   "400",
+   "",
+   26,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 2,
+  "exemplos": [],
+  "recorte": "botao-7dc1f9019d.png",
+  "id": "botao:7dc1f9019d"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(245, 245, 245)",
+   "rgb(38, 38, 38)",
+   "",
+   "3.35544e+07px",
+   "16px",
+   "400",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [],
+  "recorte": "botao-f64ff36fa8.png",
+  "id": "botao:f64ff36fa8"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgb(38, 38, 38)",
+   "",
+   "3.35544e+07px",
+   "16px",
+   "400",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [],
+  "recorte": "botao-54d7c53e8f.png",
+  "id": "botao:54d7c53e8f"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(229, 231, 235)",
+   "",
+   "16px",
+   "16px",
+   "400",
+   "",
+   224,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Confirmado"
+  ],
+  "recorte": "botao-7755e57ebd.png",
+  "id": "botao:7755e57ebd"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "14px",
+   "600",
+   "",
+   64,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Ver vídeo"
+  ],
+  "recorte": "botao-9eedf94319.png",
+  "id": "botao:9eedf94319"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "16px",
+   "700",
+   "",
+   42,
+   "none"
+  ],
+  "vezes": 5,
+  "telas": 3,
+  "exemplos": [
+   "Ir para o login",
+   "Salvar senha nova"
+  ],
+  "recorte": "botao-b141a9f8c0.png",
+  "id": "botao:b141a9f8c0"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "16px",
+   "700",
+   "",
+   52,
+   "none"
+  ],
+  "vezes": 5,
+  "telas": 3,
+  "exemplos": [
+   "Ir para o login",
+   "Salvar senha nova"
+  ],
+  "recorte": "botao-74febe2b3c.png",
+  "id": "botao:74febe2b3c"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "3.35544e+07px",
+   "14px",
+   "600",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 5,
+  "telas": 4,
+  "exemplos": [
+   "Tentar novamente",
+   "Limpar filtros"
+  ],
+  "recorte": "botao-fed2da9289.png",
+  "id": "botao:fed2da9289"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.552 0.016 285.938)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 4,
+  "exemplos": [],
+  "recorte": "botao-2a871067c8.png",
+  "id": "botao:2a871067c8"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "18px",
+   "700",
+   "",
+   48,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 4,
+  "exemplos": [
+   "Entrar"
+  ],
+  "recorte": "botao-9bf90c4a9e.png",
+  "id": "botao:9bf90c4a9e"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "16px",
+   "600",
+   "",
+   45,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 4,
+  "exemplos": [
+   "Entrar com Conecta Recife"
+  ],
+  "recorte": "botao-41c22f96d9.png",
+  "id": "botao:41c22f96d9"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "400",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 4,
+  "exemplos": [
+   "Solicite seu cadastro"
+  ],
+  "recorte": "botao-2e87bac583.png",
+  "id": "botao:2e87bac583"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.705 0.015 286.067)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "400",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 2,
+  "exemplos": [
+   "Esqueceu a senha?",
+   "Voltar"
+  ],
+  "recorte": "botao-845ead649c.png",
+  "id": "botao:845ead649c"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.551 0.027 264.364)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "8px",
+   "14px",
+   "500",
+   "",
+   29,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Dashboard de Infratores",
+   "Exportar Imagens"
+  ],
+  "recorte": "botao-8b4861e864.png",
+  "id": "botao:8b4861e864"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(204, 255, 51)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "700",
+   "",
+   19,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 3,
+  "exemplos": [
+   "1"
+  ],
+  "recorte": "botao-c0f427c503.png",
+  "id": "botao:c0f427c503"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "oklch(0.967 0.003 264.542)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   180,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Ativa"
+  ],
+  "recorte": "botao-1c071b2e85.png",
+  "id": "botao:1c071b2e85"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   94,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · R",
+   "Câmera Casa Amarela pi-cam-002 Jardim Modelo · RPA"
+  ],
+  "recorte": "botao-717cc66d68.png",
+  "id": "botao:717cc66d68"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "oklab(0 0 0 / 0.5)",
+   "",
+   "3.35544e+07px",
+   "16px",
+   "400",
+   "",
+   32,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-3f187b95cf.png",
+  "id": "botao:3f187b95cf"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "700",
+   "",
+   32,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Pular S",
+   "Não identificável 0"
+  ],
+  "recorte": "botao-3a05ddb88f.png",
+  "id": "botao:3a05ddb88f"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgb(26, 26, 26)",
+   "",
+   "3.35544e+07px",
+   "14px",
+   "600",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 2,
+  "exemplos": [
+   "Recentes",
+   "Pendentes"
+  ],
+  "recorte": "botao-1ba6a761db.png",
+  "id": "botao:1ba6a761db"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "16px",
+   "400",
+   "",
+   156,
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Ver imagem Sem comunicação Câmera Mercado Central ",
+   "Ver imagem Sem leitura recente Câmera Praça Norte ",
+   "Ver imagem No ar Câmera Boa Viagem Sul Checada hoj",
+   "Ver imagem Pausada Câmera Casa Amarela Checada hoj"
+  ],
+  "recorte": "botao-ea25ffa908.png",
+  "id": "botao:ea25ffa908"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.588 0.158 241.966)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "8px",
+   "16px",
+   "400",
+   "",
+   26,
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-0461896a91.png",
+  "id": "botao:0461896a91"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "8px",
+   "16px",
+   "400",
+   "",
+   26,
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-d06fdb6559.png",
+  "id": "botao:d06fdb6559"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(204, 255, 51)",
+   "",
+   "3.35544e+07px",
+   "14px",
+   "600",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "Atualizar status"
+  ],
+  "recorte": "botao-aa1b9f64a5.png",
+  "id": "botao:aa1b9f64a5"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "500",
+   "",
+   56,
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "Notificações não lidas: 1"
+  ],
+  "recorte": "botao-a0f79df3f4.png",
+  "id": "botao:a0f79df3f4"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(185, 28, 28)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "500",
+   "",
+   56,
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "Sair"
+  ],
+  "recorte": "botao-97cb6de3a2.png",
+  "id": "botao:97cb6de3a2"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.555 0.163 48.998)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "600",
+   "",
+   16,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Ver ocorrências"
+  ],
+  "recorte": "botao-7606cb838c.png",
+  "id": "botao:7606cb838c"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.828 0.189 84.429)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   14,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-825cf744ce.png",
+  "id": "botao:825cf744ce"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(233, 251, 192)",
+   "",
+   "8px",
+   "14px",
+   "600",
+   "",
+   29,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Dashboard de ocorrencias"
+  ],
+  "recorte": "botao-86225cdbec.png",
+  "id": "botao:86225cdbec"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "oklch(0.577 0.245 27.325)",
+   "",
+   "3.35544e+07px",
+   "16px",
+   "600",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Ao Vivo"
+  ],
+  "recorte": "botao-d252f90e5f.png",
+  "id": "botao:d252f90e5f"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "",
+   "2px 2px 0px 0px",
+   "22px",
+   "700",
+   "",
+   24,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "+"
+  ],
+  "recorte": "botao-928f2d4fbd.png",
+  "id": "botao:928f2d4fbd"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "",
+   "0px 0px 2px 2px",
+   "22px",
+   "700",
+   "",
+   24,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "−"
+  ],
+  "recorte": "botao-d03f6bfd1d.png",
+  "id": "botao:d03f6bfd1d"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.373 0.034 259.733)",
+   "rgb(255, 255, 255)",
+   "",
+   "8px",
+   "16px",
+   "400",
+   "",
+   29,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-ba068237f6.png",
+  "id": "botao:ba068237f6"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.707 0.022 261.325)",
+   "oklch(0.928 0.006 264.531)",
+   "",
+   "12px",
+   "14px",
+   "600",
+   "",
+   40,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Atualizar agora"
+  ],
+  "recorte": "botao-c3a6b40270.png",
+  "id": "botao:c3a6b40270"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "oklch(0.985 0.002 247.839)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "8px",
+   "14px",
+   "500",
+   "",
+   30,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "7 dias",
+   "30 dias"
+  ],
+  "recorte": "botao-2dcb7d2580.png",
+  "id": "botao:2dcb7d2580"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "2px solid rgb(204, 255, 51)",
+   "8px",
+   "16px",
+   "400",
+   "",
+   45,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-cd2ca40a7b.png",
+  "id": "botao:cd2ca40a7b"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "2px solid rgba(0, 0, 0, 0)",
+   "8px",
+   "16px",
+   "400",
+   "",
+   45,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-c41a98688d.png",
+  "id": "botao:c41a98688d"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(204, 255, 51)",
+   "1px solid rgb(204, 255, 51)",
+   "12px",
+   "14px",
+   "700",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Carroça 5"
+  ],
+  "recorte": "botao-dc4a892a27.png",
+  "id": "botao:dc4a892a27"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(204, 255, 51)",
+   "",
+   "12px",
+   "14px",
+   "700",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Salvar e próxima ⏎"
+  ],
+  "recorte": "botao-4cc39c81fe.png",
+  "id": "botao:4cc39c81fe"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "oklch(0.552 0.016 285.938)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-f7a47ab8f4.png",
+  "id": "botao:f7a47ab8f4"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "18px",
+   "700",
+   "",
+   60,
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Entrar"
+  ],
+  "recorte": "botao-6e9fe39ec7.png",
+  "id": "botao:6e9fe39ec7"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "16px",
+   "16px",
+   "600",
+   "",
+   76,
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Entrar com Conecta Recife"
+  ],
+  "recorte": "botao-ac6aa0a821.png",
+  "id": "botao:ac6aa0a821"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "400",
+   "",
+   44,
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Solicite seu cadastro"
+  ],
+  "recorte": "botao-a9137c8065.png",
+  "id": "botao:a9137c8065"
+ },
+ {
+  "tipo": "botao",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "400",
+   "",
+   19,
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "botao-91b8ce40d0.png",
+  "id": "botao:91b8ce40d0"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "oklch(0.373 0.034 259.733)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "400",
+   "",
+   16,
+   "none"
+  ],
+  "vezes": 16,
+  "telas": 5,
+  "exemplos": [
+   "Pesquisar"
+  ],
+  "recorte": "campo-3b12217dac.png",
+  "id": "campo:3b12217dac"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.442 0.017 285.786)",
+   "12px",
+   "16px",
+   "400",
+   "",
+   40,
+   "none"
+  ],
+  "vezes": 9,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "campo-7de6527793.png",
+  "id": "campo:7de6527793"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.442 0.017 285.786)",
+   "12px",
+   "16px",
+   "400",
+   "",
+   50,
+   "none"
+  ],
+  "vezes": 9,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "campo-6a55416687.png",
+  "id": "campo:6a55416687"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.442 0.017 285.786)",
+   "16px",
+   "16px",
+   "400",
+   "",
+   46,
+   "none"
+  ],
+  "vezes": 8,
+  "telas": 4,
+  "exemplos": [
+   "seu@email.com",
+   "........."
+  ],
+  "recorte": "campo-b5a9e22198.png",
+  "id": "campo:b5a9e22198"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "oklch(0.985 0.002 247.839)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "400",
+   "",
+   35,
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 1,
+  "exemplos": [
+   "Nome ou device_id",
+   "Todas RPA 1 RPA 3 RPA 6",
+   "Todos Bairro Modelo Centro Modelo Jardim Modelo"
+  ],
+  "recorte": "campo-2e0f30ea71.png",
+  "id": "campo:2e0f30ea71"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.442 0.017 285.786)",
+   "16px",
+   "16px",
+   "400",
+   "",
+   58,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "seu@email.com",
+   "........."
+  ],
+  "recorte": "campo-7987b720d0.png",
+  "id": "campo:7987b720d0"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "8px",
+   "14px",
+   "400",
+   "",
+   30,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "2026-11-12",
+   "2026-12-11"
+  ],
+  "recorte": "campo-3e5213639c.png",
+  "id": "campo:3e5213639c"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "400",
+   "",
+   32,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "ABC-1234"
+  ],
+  "recorte": "campo-f3d46444f8.png",
+  "id": "campo:f3d46444f8"
+ },
+ {
+  "tipo": "campo",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgba(0, 0, 0, 0)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "400",
+   "",
+   46,
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [],
+  "recorte": "campo-c70a95a535.png",
+  "id": "campo:c70a95a535"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.967 0.003 264.542)",
+   "16px",
+   "16px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 48,
+  "telas": 5,
+  "exemplos": [
+   "TOTAL DE OCORRÊNCIAS NO PERÍODO 3",
+   "VOLUME DE RESÍDUOS NO PERÍODO 4 m³",
+   "Ocorrências por período Dez 25 Jan 26 Fev 26 Mar 2",
+   "Locais reincidentes 1º Rua Exemplo, 120, Bairro Mo"
+  ],
+  "recorte": "cartao-bcd498072b.png",
+  "id": "cartao:bcd498072b"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "16px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 35,
+  "telas": 11,
+  "exemplos": [
+   "Confirmado Hoje, 08:42 Rua Exemplo, 120 Bairro Mod",
+   "Pendente Hoje, 07:15 Av. Principal, 450 Jardim Mod",
+   "Rejeitado Ontem, 16:30 Rua Exemplo, 120 Bairro Mod",
+   "Rua Exemplo, 120 Bairro Modelo · RPA 6 Hoje, 08:42"
+  ],
+  "recorte": "cartao-939673f68f.png",
+  "id": "cartao:939673f68f"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(243, 244, 246)",
+   "1px solid rgba(0, 0, 0, 0)",
+   "12px",
+   "16px",
+   "400",
+   "none",
+   "",
+   "none"
+  ],
+  "vezes": 16,
+  "telas": 5,
+  "exemplos": [],
+  "recorte": "cartao-d92a371874.png",
+  "id": "cartao:d92a371874"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "14px",
+   "600",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 12,
+  "telas": 6,
+  "exemplos": [
+   "Ver vídeo",
+   "Ver no mapa"
+  ],
+  "recorte": "cartao-4d328bb308.png",
+  "id": "cartao:4d328bb308"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "700",
+   "none",
+   "",
+   "none"
+  ],
+  "vezes": 10,
+  "telas": 1,
+  "exemplos": [
+   "Pessoa 1",
+   "Carro 2",
+   "Caminhão 3",
+   "Moto 4"
+  ],
+  "recorte": "cartao-607dd0d6e2.png",
+  "id": "cartao:607dd0d6e2"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "16px",
+   "400",
+   "none",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 3,
+  "exemplos": [],
+  "recorte": "cartao-7b14d24170.png",
+  "id": "cartao:7b14d24170"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "oklch(0.985 0.002 247.839)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "14px",
+   "400",
+   "none",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 1,
+  "exemplos": [
+   "Nome ou device_id",
+   "Todas RPA 1 RPA 3 RPA 6",
+   "Todos Bairro Modelo Centro Modelo Jardim Modelo"
+  ],
+  "recorte": "cartao-db3d80d746.png",
+  "id": "cartao:db3d80d746"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "16px",
+   "16px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 2,
+  "exemplos": [
+   "Monitoramento em Tempo Real Ative o modo ao vivo p",
+   "Início Fim 7 dias 30 dias Câmeras Selecionar"
+  ],
+  "recorte": "cartao-39c5bf537c.png",
+  "id": "cartao:39c5bf537c"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "16px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Dashboard de ocorrencias Dashboard de Infratores E"
+  ],
+  "recorte": "cartao-611cd93a0c.png",
+  "id": "cartao:611cd93a0c"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "oklch(0.985 0.002 247.839)",
+   "1px solid oklch(0.928 0.006 264.531)",
+   "12px",
+   "16px",
+   "400",
+   "none",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Somente câmeras ativas"
+  ],
+  "recorte": "cartao-fa70c408ff.png",
+  "id": "cartao:fa70c408ff"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(107, 114, 128)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "14px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Ainda não há caso confirmado."
+  ],
+  "recorte": "cartao-bff2cbd32a.png",
+  "id": "cartao:bff2cbd32a"
+ },
+ {
+  "tipo": "cartao",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "14px",
+   "400",
+   "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Nenhuma câmera cadastrada."
+  ],
+  "recorte": "cartao-2ee7f7369c.png",
+  "id": "cartao:2ee7f7369c"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(107, 114, 128)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "12px",
+   "500",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 57,
+  "telas": 11,
+  "exemplos": [
+   "Câmeras",
+   "Resumo",
+   "Menu",
+   "Ocorrências"
+  ],
+  "recorte": "link-c462670e1f.png",
+  "id": "link:c462670e1f"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 19,
+  "telas": 11,
+  "exemplos": [
+   "Ocorrências",
+   "Câmeras",
+   "Resumo",
+   "Menu"
+  ],
+  "recorte": "link-9512b7cd09.png",
+  "id": "link:9512b7cd09"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "16px",
+   "400",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 7,
+  "telas": 2,
+  "exemplos": [
+   "Confirmado Hoje, 08:42 Rua Exemplo, 120 Bairro Mod",
+   "Pendente Hoje, 07:15 Av. Principal, 450 Jardim Mod",
+   "Rejeitado Ontem, 16:30 Rua Exemplo, 120 Bairro Mod",
+   "Câmeras 1 de 4 no ar 1 sem comunicação · 1 sem lei"
+  ],
+  "recorte": "link-86cde676c9.png",
+  "id": "link:86cde676c9"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(204, 255, 51)",
+   "",
+   "16px",
+   "14px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Como chegar"
+  ],
+  "recorte": "link-a34514d547.png",
+  "id": "link:a34514d547"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgb(255, 255, 255)",
+   "",
+   "16px",
+   "14px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Ver no mapa"
+  ],
+  "recorte": "link-bd0a9e828f.png",
+  "id": "link:bd0a9e828f"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(0, 120, 168)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "12px",
+   "400",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Leaflet",
+   "OpenStreetMap"
+  ],
+  "recorte": "link-8040eb8e58.png",
+  "id": "link:8040eb8e58"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "500",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "Trocar senha"
+  ],
+  "recorte": "link-72d6c57596.png",
+  "id": "link:72d6c57596"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "",
+   "2px 2px 0px 0px",
+   "22px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "+"
+  ],
+  "recorte": "link-27c1fcc06e.png",
+  "id": "link:27c1fcc06e"
+ },
+ {
+  "tipo": "link",
+  "vis": [
+   "rgb(0, 0, 0)",
+   "rgb(255, 255, 255)",
+   "",
+   "0px 0px 2px 2px",
+   "22px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "−"
+  ],
+  "recorte": "link-c027a10de5.png",
+  "id": "link:c027a10de5"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "oklch(0.637 0.237 25.331)",
+   "",
+   "3.35544e+07px",
+   "10px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 12,
+  "telas": 7,
+  "exemplos": [
+   "1"
+  ],
+  "recorte": "selo-3a1b284de9.png",
+  "id": "selo:3a1b284de9"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.448 0.119 151.328)",
+   "rgb(220, 252, 231)",
+   "",
+   "3.35544e+07px",
+   "13px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Confirmado"
+  ],
+  "recorte": "selo-047da0b80d.png",
+  "id": "selo:047da0b80d"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.508 0.118 165.612)",
+   "oklab(0.95 -0.0497414 0.0151591 / 0.9)",
+   "",
+   "3.35544e+07px",
+   "10px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Ativa"
+  ],
+  "recorte": "selo-dd9b3a1349.png",
+  "id": "selo:dd9b3a1349"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "rgb(217, 249, 157)",
+   "rgb(26, 26, 26)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "não lidas: 1"
+  ],
+  "recorte": "selo-de07f16491.png",
+  "id": "selo:de07f16491"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.558 0.288 302.321)",
+   "oklch(0.946 0.033 307.174)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Carroça"
+  ],
+  "recorte": "selo-416546971a.png",
+  "id": "selo:416546971a"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.508 0.118 165.612)",
+   "oklch(0.95 0.052 163.051)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Ativa"
+  ],
+  "recorte": "selo-52fd465b04.png",
+  "id": "selo:52fd465b04"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.448 0.119 151.328)",
+   "rgb(220, 252, 231)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 2,
+  "exemplos": [
+   "Confirmado",
+   "No ar"
+  ],
+  "recorte": "selo-a0ff8b271f.png",
+  "id": "selo:a0ff8b271f"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.408 0.123 38.172)",
+   "rgb(255, 237, 213)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 2,
+  "exemplos": [
+   "Pendente",
+   "Sem leitura recente"
+  ],
+  "recorte": "selo-3150737d11.png",
+  "id": "selo:3150737d11"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.396 0.141 25.723)",
+   "rgb(254, 226, 226)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 2,
+  "exemplos": [
+   "Rejeitado",
+   "Sem comunicação"
+  ],
+  "recorte": "selo-0dddf174ba.png",
+  "id": "selo:0dddf174ba"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.473 0.137 46.201)",
+   "oklch(0.962 0.059 95.617)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Convite pendente"
+  ],
+  "recorte": "selo-aa17f2d8bb.png",
+  "id": "selo:aa17f2d8bb"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.446 0.03 256.802)",
+   "oklch(0.928 0.006 264.531)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Inativa"
+  ],
+  "recorte": "selo-4c471a5203.png",
+  "id": "selo:4c471a5203"
+ },
+ {
+  "tipo": "selo",
+  "vis": [
+   "oklch(0.373 0.034 259.733)",
+   "oklch(0.967 0.003 264.542)",
+   "",
+   "3.35544e+07px",
+   "12px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Pausada"
+  ],
+  "recorte": "selo-ced48abd6e.png",
+  "id": "selo:ced48abd6e"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "30px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 19,
+  "telas": 8,
+  "exemplos": [
+   "Dashboard",
+   "Detecções de câmeras",
+   "1",
+   "0"
+  ],
+  "recorte": "titulo-5cc73941ca.png",
+  "id": "titulo:5cc73941ca"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "oklch(0.278 0.033 256.848)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 12,
+  "telas": 2,
+  "exemplos": [
+   "Monitoramento em Tempo Real",
+   "Ocorrências por período",
+   "Locais reincidentes",
+   "Média de volumetria por RPA no período"
+  ],
+  "recorte": "titulo-df3b1d8496.png",
+  "id": "titulo:df3b1d8496"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "oklch(0.373 0.034 259.733)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 12,
+  "telas": 1,
+  "exemplos": [
+   "Evolução das ocorrências nos últimos 30 dias",
+   "Horários de maior incidência",
+   "Dias de maior incidência",
+   "Locais com mais ocorrências"
+  ],
+  "recorte": "titulo-771ea21c37.png",
+  "id": "titulo:771ea21c37"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "24px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 10,
+  "telas": 3,
+  "exemplos": [
+   "Link indisponível",
+   "Trocar senha",
+   "Crie a sua senha"
+  ],
+  "recorte": "titulo-1e5eeefa89.png",
+  "id": "titulo:1e5eeefa89"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(245, 245, 245)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "16px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Ocorrência"
+  ],
+  "recorte": "titulo-6393d6c434.png",
+  "id": "titulo:6393d6c434"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "20px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 6,
+  "exemplos": [
+   "Rua Exemplo, 120"
+  ],
+  "recorte": "titulo-e570d6bbd4.png",
+  "id": "titulo:e570d6bbd4"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(245, 245, 245)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "22px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 2,
+  "exemplos": [
+   "Câmeras",
+   "Resumo"
+  ],
+  "recorte": "titulo-4a8287b0c5.png",
+  "id": "titulo:4a8287b0c5"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "15px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 6,
+  "telas": 1,
+  "exemplos": [
+   "Confirmadas por mês",
+   "Câmeras"
+  ],
+  "recorte": "titulo-68b1d998f7.png",
+  "id": "titulo:68b1d998f7"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "48px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 4,
+  "exemplos": [
+   "Bem vindo ao SAIRA"
+  ],
+  "recorte": "titulo-2832ed4edf.png",
+  "id": "titulo:2832ed4edf"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "14px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 1,
+  "exemplos": [
+   "Câmera Boa Viagem Sul",
+   "Câmera Casa Amarela"
+  ],
+  "recorte": "titulo-541a03ecba.png",
+  "id": "titulo:541a03ecba"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(245, 245, 245)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "26px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 4,
+  "telas": 2,
+  "exemplos": [
+   "Ocorrências"
+  ],
+  "recorte": "titulo-7dacb4f260.png",
+  "id": "titulo:7dacb4f260"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(245, 245, 245)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "18px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 3,
+  "telas": 1,
+  "exemplos": [
+   "Operador Fictício"
+  ],
+  "recorte": "titulo-45dd47371a.png",
+  "id": "titulo:45dd47371a"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(26, 26, 26)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "24px",
+   "700",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 2,
+  "telas": 1,
+  "exemplos": [
+   "Análise do histórico das ocorrências"
+  ],
+  "recorte": "titulo-d65c2f316c.png",
+  "id": "titulo:d65c2f316c"
+ },
+ {
+  "tipo": "titulo",
+  "vis": [
+   "rgb(255, 255, 255)",
+   "rgba(0, 0, 0, 0)",
+   "",
+   "0px",
+   "30px",
+   "600",
+   "",
+   "",
+   "none"
+  ],
+  "vezes": 1,
+  "telas": 1,
+  "exemplos": [
+   "Bem vindo ao SAIRA"
+  ],
+  "recorte": "titulo-eade085497.png",
+  "id": "titulo:eade085497"
+ }
+]

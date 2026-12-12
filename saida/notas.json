@@ -1,0 +1,389 @@
+{
+  "_jornadas": {
+    "Entrar e senhas": "Login quebra no desktop (ilustração ausente, título some com erro, 2 botões com glow) e no celular (form deslocado à direita e rodapé cortado). Modais têm placeholder apagado e Cancelar sem caixa; /trocar-senha usa checkbox HTML cru e 046 trava a gaveta de Notificações sobre a tela.",
+    "Painel": "Mobile redireciona bem para Resumo (visual B consistente). No desktop há problemas recorrentes: avatar e pins do mapa quebrados, erros de acento/concordância, verde-limão como texto sobre branco em Infratores, botões fora do padrão e azul fora da paleta na gaveta de Notificações.",
+    "Histórico": "No celular redireciona bem para Ocorrências (visual B limpo). No desktop precisa refazer os gráficos de pizza/rosca (renderizam só 1/6 para 100%) e corrigir eixos Y decimais, avatar quebrado, botão exportar sem rótulo e o azul fora da paleta na gaveta de Notificações.",
+    "Indicadores": "No celular redireciona corretamente para Resumo. No desktop precisa refazer: a tela perdeu a barra lateral de navegação (fica sem saída), exibe tags em inglês ('reliability', 'speed'), duplica valores nos cartões ('94.2% 94,2%') e deixa um cartão órfão na segunda linha.",
+    "Rotulagem": "No celular redireciona corretamente para Menu. No desktop a estrutura é funcional e prioriza a evidência, mas o botão da categoria selecionada compete em lime forte com 'Salvar e próxima', a tag da IA usa roxo fora da paleta, o avatar está quebrado e Notificações usa azul.",
+    "Administração": "No celular redireciona bem para Menu. No desktop há avatar quebrado, botões principais sem rótulo/aria-label ('+'), status de câmera sem bolinha e azul em ícones/Notificações. O modal 'Nova Câmera' precisa refazer: corta os botões Salvar/Cancelar abaixo da dobra em 1440x900.",
+    "Ocorrências": "No celular, a direção B funciona bem (lista e vazio ok), mas status tapa a foto no detalhe, lightbox falta legenda/fechar na base e filtros pedem Limpar. No desktop, tabela mostra UUID sem foto, Frames tem vazio gigante e texto branco no lime, Indeterminado usa amarelo ilegível e modais colidem com a gaveta.",
+    "Câmeras": "Desktop tem avatar quebrado, status 'Ativa' fora da seção 3, 'Ao vivo' em foto antiga e bug grave de camadas com Notificações (053/054). No celular, a direção B funciona bem, mas pede nomes em 2 linhas, bolinha de status no viewer e estados vazio/erro completos.",
+    "Campo (celular)": "Resumo e Menu seguem bem a direção B, com alvos >= 44 px, boa legibilidade e evidência visível no último caso. Ajustes pontuais: adicionar bolinhas coloridas na legenda de câmeras no Resumo e remover o azul fora da paleta na gaveta de Notificações."
+  },
+  "001": {
+    "situacao": "ajustar",
+    "texto": "Desktop: imagem quebrada à esquerda e 2 botões principais com brilho. Celular: form deslocado à direita e rodapé cortado. Corrigir ilustração, centralizar mobile, caber na tela e usar só Entrar em lime sólido."
+  },
+  "002": {
+    "situacao": "ajustar",
+    "texto": "Com o alerta \"Sessão expirada\", o título some no desktop (além da imagem quebrada) e o rodapé é cortado no celular, com form deslocado à direita. Compactar espaçamento para caber no viewport e centralizar o mobile."
+  },
+  "003": {
+    "situacao": "ajustar",
+    "texto": "Mesmas falhas do /login: imagem quebrada no desktop, form deslocado à direita e rodapé cortado no celular, além de 2 botões com brilho competindo. Centralizar mobile, corrigir asset e deixar Conecta como secundário."
+  },
+  "004": {
+    "situacao": "ajustar",
+    "texto": "O alerta \"Falha no login com Conecta\" faz sumir o título no desktop (com imagem quebrada) e corta o botão Conecta e o rodapé no celular, onde o form segue deslocado à direita. Centralizar e ajustar altura vertical."
+  },
+  "005": {
+    "situacao": "ok",
+    "texto": "Cartão escuro centralizado com hierarquia clara, alerta legível e saída única (\"Ir para o login\") no desktop e celular. Único detalhe menor: botão usa gradiente branco-limão em vez de lime sólido."
+  },
+  "006": {
+    "situacao": "ajustar",
+    "texto": "Desktop cai em \"Link indisponível\" enquanto celular abre o formulário. No celular, falta link de saída para o login e o checkbox \"Mostrar senha\" parece HTML cru. Unificar fluxo, pôr ícone de olho e link de retorno."
+  },
+  "007": {
+    "situacao": "ajustar",
+    "texto": "Modal bem estruturado com X, mas \"Cancelar\" é texto solto sem caixa, placeholder tem baixo contraste no escuro e o botão principal usa glow. Estilizar Cancelar como secundário, subir contraste e usar lime sólido."
+  },
+  "008": {
+    "situacao": "ajustar",
+    "texto": "Mesmo padrão do modal de recuperação: \"Cancelar\" solto sem borda/fundo, placeholder cinza escuro de baixo contraste e botão \"Solicitar\" com glow. Dar corpo ao Cancelar, clarear placeholder e remover glow do botão."
+  },
+  "009": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Recuperar Senha\" sobre erro repete o 007: \"Cancelar\" sem caixa, placeholder escuro de baixo contraste e botão com brilho. Dar estilo secundário ao Cancelar, clarear placeholder e usar lime sólido."
+  },
+  "010": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Solicitar Cadastro\" sobre erro repete o 008: \"Cancelar\" em texto solto, placeholder de baixo contraste e botão \"Solicitar\" com glow. Dar fundo/borda ao Cancelar, subir contraste do campo e usar lime sólido."
+  },
+  "011": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Recuperar Senha\" sobre /login?next repete o 007: \"Cancelar\" sem caixa/alvo visível, placeholder apagado e \"Enviar link\" com glow. Estilizar Cancelar como secundário, subir contraste e tirar o brilho."
+  },
+  "012": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Solicitar Cadastro\" sobre /login?next repete o 008: \"Cancelar\" sem caixa, placeholder de baixo contraste e botão com glow. Estilizar Cancelar como secundário, clarear o placeholder e usar lime sólido."
+  },
+  "013": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Recuperar Senha\" sobre /?error repete o 007: \"Cancelar\" em texto solto, placeholder cinza escuro apagado e botão com glow. Dar caixa ao Cancelar, melhorar contraste do campo e usar lime sólido."
+  },
+  "014": {
+    "situacao": "ajustar",
+    "texto": "Modal \"Solicitar Cadastro\" sobre /?error repete o 008: \"Cancelar\" sem borda/fundo, placeholder cinza escuro apagado e botão com glow. Dar estilo secundário ao Cancelar, clarear campo e usar lime sólido."
+  },
+  "015": {
+    "situacao": "ajustar",
+    "texto": "Placeholder quase invisível no escuro, 'Cancelar' sem corpo de botão e 'Solicitar' com glow neon fora do padrão. Clarear placeholder, usar #ccff33 sólido sem glow e dar fundo ou borda ao Cancelar."
+  },
+  "016": {
+    "situacao": "ajustar",
+    "texto": "Mesmo modal de 015: placeholder ilegível no escuro, 'Solicitar' com glow neon em vez de #ccff33 sólido e 'Cancelar' como texto solto. Clarear placeholder, remover glow e estilizar Cancelar como botão secundário."
+  },
+  "017": {
+    "situacao": "ajustar",
+    "texto": "Idêntico ao 015: placeholder com baixo contraste, botão 'Solicitar' com brilho neon fora do DESIGN.md e 'Cancelar' sem contorno/fundo. Clarear placeholder, usar #ccff33 chapado e dar área visível ao Cancelar e ao X."
+  },
+  "018": {
+    "situacao": "ajustar",
+    "texto": "Repete os defeitos do modal em 015: placeholder escuro demais, glow neon no 'Solicitar', 'Cancelar' sem formato de botão e X pequeno no celular. Clarear placeholder, remover glow e padronizar botões e alvo do X (>=44px)."
+  },
+  "019": {
+    "situacao": "refazer",
+    "texto": "Formulário deslocado à direita (~30% vazio à esquerda) e rodapé 'Está sem / Solicite seu' cortado na base. Centralizar com margens simétricas (p-4), compactar altura para caber na dobra e remover glow dos botões."
+  },
+  "020": {
+    "situacao": "ok",
+    "texto": "Hierarquia clara, erro bem explicado com ícone, ação principal única ('Ir para o login') com alvo >=44px e sem rolagem lateral. Opcional: trocar o gradiente claro do botão por #ccff33 sólido."
+  },
+  "021": {
+    "situacao": "ok",
+    "texto": "Estado de erro consistente com 020: cartão centralizado, mensagem legível, botão único 'Ir para o login' >=44px e saída clara sem rolagem. Opcional: usar #ccff33 sólido no botão em vez do gradiente."
+  },
+  "022": {
+    "situacao": "ajustar",
+    "texto": "Placeholder quase ilegível no escuro, 'Cancelar' sem corpo de botão e 'Enviar link' com glow neon fora do padrão. Clarear placeholder, usar #ccff33 chapado, estilizar Cancelar e garantir X >=44px."
+  },
+  "023": {
+    "situacao": "ajustar",
+    "texto": "Mesmos desvios de 022: placeholder 'seu@email.com' com baixo contraste, 'Cancelar' como texto solto e 'Solicitar' com glow neon. Clarear placeholder, usar #ccff33 sem glow e dar fundo/borda ao Cancelar."
+  },
+  "024": {
+    "situacao": "ajustar",
+    "texto": "Desktop: avatar quebrado na sidebar, pins do mapa quebrados ('Mark'), 'ocorrencias' sem acento, eixo Y decimal (0.75) e 'Ao Vivo' vermelho. Corrija ícones/avatar, use inteiros no eixo e botão no padrão. Mobile ok."
+  },
+  "025": {
+    "situacao": "ajustar",
+    "texto": "Desktop: tabela prioriza UUID em 4 linhas sem miniatura da foto; status sem bolinha e retangular (fora do rounded-full) e avatar quebrado na sidebar. Substituir UUID por miniatura/ID curto e padronizar pílulas."
+  },
+  "026": {
+    "situacao": "ajustar",
+    "texto": "Modal traz status em texto verde solto (sem pílula), Indeterminar amarelo com texto branco de baixo contraste (§3 define cinza) e Confirmar desabilitado ilegível. Usar pílula de status e botões com contraste AA."
+  },
+  "027": {
+    "situacao": "refazer",
+    "texto": "Desktop: gráficos de pizza/rosca cortados (100% desenha só 1/6), eixo Y com decimais (0.25), avatar quebrado e botão exportar sem rótulo. Corrija renderização dos gráficos, inteiros no eixo e rótulo. Mobile ok."
+  },
+  "028": {
+    "situacao": "ajustar",
+    "texto": "Desktop: avatar quebrado no menu lateral, badge 'Ativa' sem bolinha/'No ar' (seção 3), falta barra de saúde e 'Atualizar agora' apagado. Corrigir avatar, adotar bolinha + 'No ar' e incluir saúde."
+  },
+  "029": {
+    "situacao": "refazer",
+    "texto": "Desktop sem barra lateral (tela órfã), tags em inglês ('reliability', 'speed'), valores duplicados ('94.2% 94,2%', '81%: 81.0%') e grade 3+1. Adicione sidebar, traduza tags e remova números repetidos. Mobile ok."
+  },
+  "030": {
+    "situacao": "ajustar",
+    "texto": "Desktop: opção 'Carroça' usa o mesmo lime forte de 'Salvar e próxima' (dois destaques competindo), tag da IA em roxo e avatar quebrado. Use lime-tint ou ink na opção selecionada e corrija o avatar. Mobile ok."
+  },
+  "031": {
+    "situacao": "ajustar",
+    "texto": "Checkbox 'Mostrar senhas' parece HTML cru e pequeno (inconsistente com o olho do login), 'Voltar' tem pouco contraste e o botão usa gradiente claro. Trocar por olho nos campos, #ccff33 sólido e 'Voltar' mais legível."
+  },
+  "032": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações usa ponto e link 'Marcar todas como lidas' em azul fora da paleta (desktop e mobile). Troque o ponto pendente para laranja (#f97316) e o link para ink/text-2 conforme DESIGN.md."
+  },
+  "033": {
+    "situacao": "ajustar",
+    "texto": "Desktop: legenda 'Pessoa' em verde-limão sobre branco (proibido no DESIGN.md), avatar quebrado, '1 novas ocorrências', falta acento em 'Reincidencia' e cores roxo/azul fora da paleta. Corrija texto para ink e paleta."
+  },
+  "034": {
+    "situacao": "ajustar",
+    "texto": "Desktop: avatar quebrado na sidebar, checkboxes azuis nativos fora da paleta, '1 novas ocorrências' e botões com rounded-lg. Troque checkboxes para ink/lime, ajuste concordância e use rounded-xl. Mobile ok."
+  },
+  "035": {
+    "situacao": "ajustar",
+    "texto": "Gaveta usa azul fora da paleta (§3) na bolinha e em 'Marcar todas como lidas' no desktop e celular, sem cor de status Pendente. Trocar azul por ink/laranja, adicionar pílula de status e botão X circular no desktop."
+  },
+  "036": {
+    "situacao": "ajustar",
+    "texto": "OccurrenceModal e gaveta de notificações ficam ativos juntos (conflito de z-index); repete status em texto solto e Indeterminar amarelo/branco sem contraste. Fechar gaveta ao abrir modal e padronizar status e botões."
+  },
+  "037": {
+    "situacao": "refazer",
+    "texto": "Modal gigante vazio sem ícone nem ação (§6); botão 'Aplicar foto' usa texto branco sobre verde-limão (ilegível; §3 exige texto ink) e botões rounded-lg. Compactar estado vazio com ícone e corrigir contraste e raios."
+  },
+  "038": {
+    "situacao": "refazer",
+    "texto": "Rótulos sem acento (veiculo, residuo, m3, Observacoes), 'Cancelar' com borda vermelha (§6 pede borda line) e 'Adicionar' lavado sem contraste. Corrigir acentos, padronizar abas (§6) e ajustar botões."
+  },
+  "039": {
+    "situacao": "ajustar",
+    "texto": "Diálogo limpo e legível, mas o blur oculta a tabela e o modal não mostra qual ocorrência (endereço/foto) está sendo rejeitada, gerando risco de erro. Incluir resumo curto da ocorrência e padronizar botões rounded-xl."
+  },
+  "040": {
+    "situacao": "ajustar",
+    "texto": "Botão amarelo com texto branco tem contraste ruim e fere §3 (Indeterminado é cinza); placeholder repete exemplo de Rejeitar ('não descarte') e falta identificar a ocorrência. Usar botão ink/cinza e texto adequado."
+  },
+  "041": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Histórico usa ponto e link 'Marcar todas como lidas' em azul fora da paleta (desktop e mobile). Substitua o azul por laranja (#f97316) no pendente e ink no botão do rodapé."
+  },
+  "042": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de notificações usa azul fora da paleta (ponto e 'Marcar todas como lidas') e botão 'X' minúsculo no desktop. Trocar azul por laranja/ink da seção 3 e usar botão circular de 32 px no 'X'."
+  },
+  "043": {
+    "situacao": "ajustar",
+    "texto": "Clicar na pílula 'Ativa' abre tela cheia com contradição 'Ao vivo' e 'atualizado há 12 h', 'Atualizando...' apagado e 'X' minúsculo. Remover selo 'Ao vivo' em snapshot antigo e aumentar alvo do 'X'."
+  },
+  "044": {
+    "situacao": "ajustar",
+    "texto": "Modal de detalhes usa ícone de pulso + 'Ativa' em vez de bolinha verde + 'No ar' (seção 3), 'X' sem círculo de 32 px e jargão técnico ('Device ID'). Padronizar status com bolinha e botão de fechar."
+  },
+  "045": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Rotulagem repete ponto e link 'Marcar todas como lidas' em azul fora da paleta no desktop e no celular. Troque para laranja (#f97316) no item pendente e ink na ação do rodapé."
+  },
+  "046": {
+    "situacao": "refazer",
+    "texto": "Gaveta de Notificações permanece aberta bloqueando '/trocar-senha' (duplicada no fundo borrado) e usa azul fora do DESIGN.md. Fechar a gaveta ao navegar, corrigir a duplicação e trocar azul por ink/lime."
+  },
+  "047": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Infratores repete ponto e link 'Marcar todas como lidas' em azul fora da paleta no desktop e no celular. Use laranja (#f97316) no item pendente e texto ink no link de ação."
+  },
+  "048": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Exportar Imagens mantém ponto e link 'Marcar todas como lidas' em azul fora da paleta (desktop e mobile). Padronize o indicador para laranja (#f97316) e o link para ink."
+  },
+  "049": {
+    "situacao": "refazer",
+    "texto": "Repete modal gigante vazio sem ícone e botão 'Aplicar foto' ilegível (branco no limão), com gaveta de notificações aberta ao fundo. Fechar gaveta ao abrir modais, compactar vazio e corrigir contraste."
+  },
+  "050": {
+    "situacao": "refazer",
+    "texto": "Repete 'Adicionar Infrator' com rótulos sem acento, 'Cancelar' com borda vermelha e 'Adicionar' lavado sobre o modal borrado; no celular, gaveta mantém azul fora da paleta. Corrigir acentos, botões e overlays."
+  },
+  "051": {
+    "situacao": "ajustar",
+    "texto": "Modal Rejeitar e gaveta de notificações ficam ativos juntos (conflito de camadas); modal omite qual ocorrência será rejeitada e gaveta usa azul fora da paleta. Fechar gaveta ao abrir modal e trocar azul por ink."
+  },
+  "052": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de notificações fica ativa junto ao modal; botão amarelo/branco tem baixo contraste e fere §3 (cinza), com placeholder de Rejeitar. Fechar gaveta ao abrir modal, usar botão neutro/ink e ajustar exemplo."
+  },
+  "053": {
+    "situacao": "refazer",
+    "texto": "Conflito de camadas: clicar em 'Ativa' com Notificações abertas abre o visualizador em tela cheia por baixo da gaveta desfocada. Bloquear cliques no fundo ao abrir a gaveta e manter só um overlay ativo."
+  },
+  "054": {
+    "situacao": "refazer",
+    "texto": "Conflito grave de camadas: dois modais 'Detalhes da Câmera' aparecem empilhados por baixo da gaveta de Notificações. Impedir cliques através do backdrop e fechar overlays anteriores ao abrir a gaveta."
+  },
+  "055": {
+    "situacao": "ajustar",
+    "texto": "Visualizador em tela cheia mantém 'Ao vivo' junto de 'atualizado há 12 h' e ignora o clique no cartão atrás. Corrigir conflito entre clique na pílula e no cartão, remover 'Ao vivo' e aumentar o 'X'."
+  },
+  "056": {
+    "situacao": "ajustar",
+    "texto": "Desktop: avatar quebrado na sidebar, botão principal só com ícone sem rótulo/aria-label e filtro 'Status' sem coluna na tabela. Adicione texto 'Novo usuário', corrija o avatar e padronize a tabela. Mobile ok."
+  },
+  "057": {
+    "situacao": "ajustar",
+    "texto": "Desktop: botão '+' sem rótulo/aria-label, avatar quebrado, status sem bolinha (fora da tabela 3) e ícone olho em azul fora da paleta. Adicione texto 'Nova câmera', bolinha de status e corrija avatar. Mobile ok."
+  },
+  "058": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Usuários mantém ponto e link 'Marcar todas como lidas' em azul fora da paleta (desktop e mobile). Troque o ponto para laranja (#f97316) e o link do rodapé para ink."
+  },
+  "059": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de Notificações sobre Câmeras repete ponto e link 'Marcar todas como lidas' em azul fora da paleta (desktop e mobile). Alinhe o ponto ao laranja de pendente (#f97316) e o link à cor ink."
+  },
+  "060": {
+    "situacao": "ajustar",
+    "texto": "Modal 'Cadastrar Infrator': sem acento em 'veiculo', 'Descricao' e 'Observacoes'; 'Cancelar' com borda vermelha fora do padrão; 'Cadastrar' desabilitado com baixo contraste. Corrija textos e use botão secundário neutro."
+  },
+  "061": {
+    "situacao": "ok",
+    "texto": "Direção B fiel: cabeçalho escuro com contagem, chips legíveis, cartões com miniatura 76px, pílulas com bolinha e cor certa, endereço em 16px e barra inferior com pílula lime. Alvos >=44px e hierarquia clara."
+  },
+  "062": {
+    "situacao": "ajustar",
+    "texto": "A pílula Confirmado sobreposta no topo esquerdo da foto tapa o selo/timestamp da câmera, e nada indica que tocar na foto amplia. Mover o status para o cartão de endereço e pôr ícone de expandir na foto."
+  },
+  "063": {
+    "situacao": "ajustar",
+    "texto": "Direção B e barra de saúde boas, mas nomes das câmeras truncam em 1 linha ('Mercado Ce...', 'Boa Viagem...') e 1 cartão mostra bairro sem data. Permitir 2 linhas no nome e padronizar data de checagem."
+  },
+  "064": {
+    "situacao": "ajustar",
+    "texto": "Resumo segue bem a direção B (números em destaque, gráfico e último caso com foto), mas a legenda da barra de saúde de Câmeras omite as bolinhas coloridas (seção 3). Adicionar bolinhas ligando cor ao texto."
+  },
+  "065": {
+    "situacao": "ok",
+    "texto": "Menu segue a direção B: cabeçalho ink rounded-3xl com avatar em lime-soft, cartão rounded-2xl com alvos >= 44 px, saída clara e barra inferior correta. Hierarquia limpa e legível sob sol sem rolagem lateral."
+  },
+  "066": {
+    "situacao": "ajustar",
+    "texto": "Checkbox 'Mostrar senhas' é HTML cru minúsculo (<44px no celular) e destoa do olho do login; 'Voltar' tem pouco contraste. Usar botão de olho >=44px nos campos, #ccff33 sólido e 'Voltar' mais legível."
+  },
+  "067": {
+    "situacao": "ok",
+    "texto": "Chip Hoje ativo em ink+lime-soft e subtítulo de hoje coerentes no cabeçalho; cartões, pílulas de status e barra inferior seguem a direção B com bom contraste e alvos >=44px."
+  },
+  "068": {
+    "situacao": "ajustar",
+    "texto": "A linha Filtros ativos · Pendente não tem botão Limpar ao lado, obrigando o fiscal a descobrir que Recentes zera o filtro. Adicionar pílula/link Limpar à direita da faixa de filtros ativos."
+  },
+  "069": {
+    "situacao": "ajustar",
+    "texto": "O painel de filtros só oferece Aplicar filtros, sem botão Limpar nem Fechar, e deixa Recentes e Filtros ambos pretos (mistura filtro ativo com painel aberto). Adicionar ação Limpar e diferenciar o chip."
+  },
+  "070": {
+    "situacao": "ajustar",
+    "texto": "A foto ampliada ocupa quase o mesmo tamanho do detalhe cercada de preto, sem legenda (endereço/hora) nem dica de zoom, e Fechar foto com borda fina fica no topo direito. Pôr barra inferior com legenda e fechar."
+  },
+  "071": {
+    "situacao": "ajustar",
+    "texto": "Imagem sob demanda com data e botão 'Fechar' >= 44 px, mas status 'Sem comunicação' aparece em cinza sem bolinha vermelha (seção 3). Exibir pílula com bolinha vermelha para leitura rápida sob sol."
+  },
+  "072": {
+    "situacao": "ajustar",
+    "texto": "Gaveta de notificações no celular usa azul fora da paleta (ponto e 'Marcar todas como lidas') e deixa fresta estreita à esquerda. Trocar azul por laranja/ink da seção 3 e usar tela cheia ou bottom sheet."
+  },
+  "073": {
+    "situacao": "ajustar",
+    "texto": "Com Hoje e Pendentes ativos, o cabeçalho diz só de hoje e a linha abaixo mostra só Pendente, sem botão Limpar. Listar todos os filtros ativos na faixa com ação Limpar à direita."
+  },
+  "074": {
+    "situacao": "ajustar",
+    "texto": "Painel de filtros com datas preenchidas não tem botão Limpar para zerar o período de uma vez, e empurra os cartões para fora da tela (1,14 telas). Incluir Limpar ao lado de Aplicar filtros e botão fechar."
+  },
+  "075": {
+    "situacao": "ajustar",
+    "texto": "Mesmo detalhe da 062: pílula Confirmado sobre a foto cobre o canto da imagem (selo da câmera) e falta ícone indicando que a foto amplia, além de omitir a câmera nos dados. Mover status para o cartão e pôr lupa."
+  },
+  "076": {
+    "situacao": "ajustar",
+    "texto": "Igual à 073: Hoje e Pendentes ficam ambos ativos sem separar período de status, a faixa Filtros ativos · Pendente omite Hoje e falta botão Limpar. Unificar resumo dos filtros ativos com ação Limpar."
+  },
+  "077": {
+    "situacao": "ajustar",
+    "texto": "Com o painel aberto, a linha Filtros ativos · Pendente fica abaixo do formulário e empurra a lista quase toda para fora (1,18 telas), além de faltar botão Limpar. Mover resumo para cima ou abrir filtros em gaveta."
+  },
+  "078": {
+    "situacao": "ajustar",
+    "texto": "Pílula de status sobreposta no canto superior esquerdo da foto cobre o selo da câmera e não há ícone de ampliar na evidência; cartão de dados omite a câmera. Mover status para o cartão de endereço e indicar ampliação."
+  },
+  "079": {
+    "situacao": "ajustar",
+    "texto": "A faixa mostra texto genérico Câmera selecionada em vez do nome da câmera, o chip Filtros fica cinza sem indicar filtros ativos e falta botão Limpar. Exibir nome da câmera, contador em Filtros e botão Limpar."
+  },
+  "080": {
+    "situacao": "ajustar",
+    "texto": "Pílula Confirmado sobre a foto tapa o selo da câmera no canto superior esquerdo e falta sinal visual de que tocar na foto amplia; câmera também ausente nos dados. Mover status para o cartão e adicionar ícone de expandir."
+  },
+  "081": {
+    "situacao": "ajustar",
+    "texto": "Foto ampliada quase sem ganho de tamanho no meio de fundo preto vazio, sem legenda (endereço/horário) e com Fechar foto isolado no topo direito (ruim com uma mão). Adicionar legenda e botão fechar acessível embaixo."
+  },
+  "082": {
+    "situacao": "ajustar",
+    "texto": "Sobreposição da pílula Confirmado no canto superior esquerdo da foto cobre a marca da câmera, sem ícone indicando ampliação e sem campo de câmera nos dados. Mover o status para o cartão de endereço e pôr ícone de zoom."
+  },
+  "083": {
+    "situacao": "ajustar",
+    "texto": "Mesmo lightbox da 070: imagem pequena cercada de preto sem ganho real no retrato, sem contexto (endereço/status) e botão Fechar foto com borda fina no topo direito. Mostrar legenda e fechar ao alcance do polegar."
+  },
+  "084": {
+    "situacao": "ajustar",
+    "texto": "Pílula de status sobre a imagem cobre o selo da câmera, falta ícone indicando que tocar amplia a foto e a lista de dados omite qual câmera gerou a ocorrência. Mover pílula para o cartão e incluir câmera nos dados."
+  },
+  "085": {
+    "situacao": "ajustar",
+    "texto": "Lightbox repete o problema da 070: foto sem ampliação útil no retrato, 65% de tela preta vazia sem endereço/hora e botão Fechar foto no topo direito difícil para uma mão. Incluir legenda discreta e fechar na base."
+  },
+  "086": {
+    "situacao": "ajustar",
+    "texto": "Foto ampliada com fundo preto excessivo, sem legenda da ocorrência nem dica de pinça/zoom, e botão Fechar foto com contorno fino no topo direito. Adicionar barra com endereço/hora e ação de fechar acessível."
+  },
+  "087": {
+    "situacao": "ajustar",
+    "texto": "Mesmo lightbox: pouco ganho de leitura sobre a foto do detalhe, sem contexto da ocorrência e botão Fechar foto no topo direito fora do alcance do polegar. Exibir legenda discreta e controle de fechar na parte inferior."
+  },
+  "088": {
+    "situacao": "ajustar",
+    "texto": "Estado de erro cru e desalinhado à esquerda, sem ícone nem hierarquia de título/subtítulo (pior que o vazio 093), e botão Tentar novamente discreto sem destaque lime. Centralizar com ícone de rede, título e botão lime."
+  },
+  "089": {
+    "situacao": "ajustar",
+    "texto": "Estado de erro tem 'Tentar novamente' >= 44 px, mas falta ícone de alerta (seção 6), o texto é genérico e 'Atualizar status' em lime duplica a ação. Incluir ícone, especificar falha e ocultar botão do topo."
+  },
+  "090": {
+    "situacao": "ajustar",
+    "texto": "Texto e fluxo claros, mas repete o checkbox HTML cru minúsculo (inconsistente com o olho do login), gradiente claro no botão e 'Sair' apagado no escuro. Usar olho >=44px nos campos, #ccff33 sólido e clarear 'Sair'."
+  },
+  "091": {
+    "situacao": "ajustar",
+    "texto": "Modal 'Novo Usuário' segue bem a paleta, mas não marca campos obrigatórios (*) como nos outros modais e usa 'Cancelar' como texto solto sem fundo surface/muted (seção 6). Adicione '*' e padronize o botão secundário."
+  },
+  "092": {
+    "situacao": "refazer",
+    "texto": "Modal 'Nova Câmera' corta os botões Salvar/Cancelar abaixo da tela em 1440x900 (sem rodapé fixo nem scroll visível), placeholder de Logradouro colide com ícone e 'Ativa' sem bolinha. Fixe rodapé e ajuste padding."
+  },
+  "093": {
+    "situacao": "ok",
+    "texto": "Estado vazio bem desenhado no padrão do DESIGN.md: cabeçalho com 0 encontradas, cartão centralizado com ícone de lupa, título bold, orientação clara, botão Limpar filtros >=44px e barra inferior intacta."
+  },
+  "094": {
+    "situacao": "ajustar",
+    "texto": "Estado vazio traz só texto seco 'Nenhuma câmera cadastrada.', sem ícone nem ação (seção 6), enquanto 'Atualizar status' em lime segue ativo. Adicionar ícone, orientação clara e ocultar ação sem efeito."
+  }
+}

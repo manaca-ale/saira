@@ -1,0 +1,14 @@
+001 | jornada=Entrar e senhas | modo=desktop | /login | cliques=(entrada direta) | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+002 | jornada=Entrar e senhas | modo=desktop | /login?error=… | cliques=(entrada direta) | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.19 rolagem_m=False erros=0
+003 | jornada=Entrar e senhas | modo=desktop | /login?next=… | cliques=(entrada direta) | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+004 | jornada=Entrar e senhas | modo=desktop | /?error=… | cliques=(entrada direta) | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.21 rolagem_m=False erros=0
+005 | jornada=Entrar e senhas | modo=desktop | /definir-senha | cliques=(entrada direta) | titulo=Link indisponível | personas=visitante | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+006 | jornada=Entrar e senhas | modo=desktop | /definir-senha#token=convite | cliques=(entrada direta) | titulo=Link indisponível | personas=visitante | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+007 | jornada=Entrar e senhas | modo=desktop | /login | cliques=Esqueceu a senha? | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+008 | jornada=Entrar e senhas | modo=desktop | /login | cliques=Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+009 | jornada=Entrar e senhas | modo=desktop | /login?error=… | cliques=Esqueceu a senha? | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.19 rolagem_m=False erros=0
+010 | jornada=Entrar e senhas | modo=desktop | /login?error=… | cliques=Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.19 rolagem_m=False erros=0
+011 | jornada=Entrar e senhas | modo=desktop | /login?next=… | cliques=Esqueceu a senha? | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+012 | jornada=Entrar e senhas | modo=desktop | /login?next=… | cliques=Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.09 rolagem_m=False erros=0
+013 | jornada=Entrar e senhas | modo=desktop | /?error=… | cliques=Esqueceu a senha? | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.21 rolagem_m=False erros=0
+014 | jornada=Entrar e senhas | modo=desktop | /?error=… | cliques=Solicite seu cadastro | titulo=Bem vindo ao SAIRA | personas=visitante | telas_d=1.25 telas_m=1.21 rolagem_m=False erros=0

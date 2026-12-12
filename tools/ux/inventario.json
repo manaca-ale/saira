@@ -1,0 +1,255 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "raiz": "main, #root, body",
+  "viewport": [1440, 900],
+  "mobile_separado": true,
+  "rotas_falsas_arquivo": "rotas_falsas.json",
+  "servidor": {
+    "comando": [
+      "python",
+      "-I",
+      "-X",
+      "utf8",
+      "C:/Saira-inventario/tools/ux/servir_spa.py",
+      "{porta}"
+    ],
+    "pronto": "/"
+  },
+  "nao_clicar": "^(sair|sair agora|excluir|apagar|remover|baixar|download|csv|conecta recife|entrar com conecta)|excluir|apagar|remover|deletar",
+  "normalizar": [
+    ["/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "/:id"]
+  ],
+  "max_estados_por_persona": 45,
+  "max_cliques_por_tela": 20,
+  "profundidade": 2,
+  "minutos_por_persona": 8,
+  "amostra": {
+    "email": "teste.inventario@example.test",
+    "telefone": "81999990000",
+    "cnpj": "",
+    "cpf": "",
+    "cep": "51020-000",
+    "senha": "SairaTeste2026!",
+    "texto": "Teste inventário",
+    "texto_longo": "Observação fictícia gerada pelo inventário de telas."
+  },
+  "componentes": {
+    "botao": "button, a[role=button], input[type=submit]",
+    "selo": "span[class*='rounded-full'][class*='px-']",
+    "cartao": "article, [class*='rounded-2xl'][class*='bg-white'], [class*='rounded-xl'][class*='bg-white']",
+    "titulo": "h1, h2, h3",
+    "campo": "input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=radio]), textarea, select",
+    "link": "a[href]"
+  },
+  "personas": {
+    "visitante": {
+      "entradas": [
+        "/login",
+        "/login?error=Sess%C3%A3o%20expirada",
+        "/login?next=%2Fdetections",
+        "/login/callback?error=cancelled",
+        "/definir-senha",
+        "/definir-senha#token=convite"
+      ],
+      "profundidade": 2
+    },
+    "visitante-mobile": {
+      "viewport": [390, 844],
+      "entradas": [
+        "/login",
+        "/definir-senha",
+        "/definir-senha#token=convite"
+      ],
+      "profundidade": 1
+    },
+    "operador": {
+      "local_storage": {
+        "@Saira:token": "fixture-operador",
+        "@Saira:user": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "entradas": [
+        "/dashboard",
+        "/detections",
+        "/detections?detection_id=11111111-1111-4111-8111-111111111111",
+        "/history",
+        "/cameras",
+        "/indicadores",
+        "/rotulagem",
+        "/trocar-senha",
+        "/users"
+      ],
+      "profundidade": 2
+    },
+    "admin": {
+      "local_storage": {
+        "@Saira:token": "fixture-admin",
+        "@Saira:user": {
+          "id": 1,
+          "name": "Administrador Fictício",
+          "email": "admin@example.test",
+          "is_active": true,
+          "role": "admin"
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 1,
+          "name": "Administrador Fictício",
+          "email": "admin@example.test",
+          "is_active": true,
+          "role": "admin"
+        }
+      },
+      "entradas": [
+        "/users",
+        "/settings/cameras",
+        "/dashboard"
+      ],
+      "profundidade": 2
+    },
+    "campo": {
+      "viewport": [390, 844],
+      "local_storage": {
+        "@Saira:token": "fixture-campo",
+        "@Saira:user": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "entradas": [
+        "/detections",
+        "/detections?detection_id=11111111-1111-4111-8111-111111111111",
+        "/cameras",
+        "/resumo",
+        "/menu",
+        "/trocar-senha"
+      ],
+      "profundidade": 2
+    },
+    "campo-erro": {
+      "viewport": [390, 844],
+      "local_storage": {
+        "@Saira:token": "fixture-campo",
+        "@Saira:user": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        },
+        "/api/v1/detections/search": { "_abort": true },
+        "/api/v1/cameras/status": { "_abort": true }
+      },
+      "entradas": [
+        "/detections",
+        "/cameras",
+        "/resumo"
+      ],
+      "profundidade": 0
+    },
+    "campo-vazio": {
+      "viewport": [390, 844],
+      "local_storage": {
+        "@Saira:token": "fixture-campo",
+        "@Saira:user": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 2,
+          "name": "Operador Fictício",
+          "email": "campo@example.test",
+          "is_active": true,
+          "role": "operador"
+        },
+        "/api/v1/detections/search": { "items": [], "total": 0, "skip": 0, "limit": 10 },
+        "/api/v1/cameras/status": []
+      },
+      "entradas": [
+        "/detections",
+        "/cameras"
+      ],
+      "profundidade": 0
+    },
+    "senha-provisoria": {
+      "local_storage": {
+        "@Saira:token": "fixture-prov",
+        "@Saira:user": {
+          "id": 4,
+          "name": "Usuário Provisório",
+          "email": "provisorio@example.test",
+          "is_active": true,
+          "role": "operador",
+          "must_change_password": true
+        }
+      },
+      "rotas_falsas": {
+        "/api/v1/auth/me": {
+          "id": 4,
+          "name": "Usuário Provisório",
+          "email": "provisorio@example.test",
+          "is_active": true,
+          "role": "operador",
+          "must_change_password": true
+        }
+      },
+      "entradas": [
+        "/dashboard",
+        "/trocar-senha"
+      ],
+      "profundidade": 1
+    }
+  },
+  "jornadas": [
+    ["^/(login|definir-senha|trocar-senha|(\\?|$))", "Entrar e senhas"],
+    ["^/dashboard", "Painel"],
+    ["^/detections", "Ocorrências"],
+    ["^/history", "Histórico"],
+    ["^/cameras", "Câmeras"],
+    ["^/indicadores", "Indicadores"],
+    ["^/rotulagem", "Rotulagem"],
+    ["^/(users|settings)", "Administração"],
+    ["^/(resumo|menu)", "Campo (celular)"]
+  ]
+}

@@ -1,0 +1,23 @@
+061 | jornada=Ocorrências | modo=mobile | /detections | cliques=(entrada direta) | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+062 | jornada=Ocorrências | modo=mobile | /detections?detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+067 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=… | cliques=Hoje | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+068 | jornada=Ocorrências | modo=mobile | /detections?status=… | cliques=Pendentes | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+069 | jornada=Ocorrências | modo=mobile | /detections | cliques=Filtros | titulo=Ocorrências | personas=campo | telas_d=1.14 telas_m=1.14 rolagem_m=False erros=0
+070 | jornada=Ocorrências | modo=mobile | /detections?detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+073 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=…&status=… | cliques=Hoje > Pendentes | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+074 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=… | cliques=Hoje > Filtros | titulo=Ocorrências | personas=campo | telas_d=1.14 telas_m=1.14 rolagem_m=False erros=0
+075 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=…&detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+076 | jornada=Ocorrências | modo=mobile | /detections?status=…&start_date=…&end_date=… | cliques=Pendentes > Hoje | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+077 | jornada=Ocorrências | modo=mobile | /detections?status=… | cliques=Pendentes > Filtros | titulo=Ocorrências | personas=campo | telas_d=1.18 telas_m=1.18 rolagem_m=False erros=0
+078 | jornada=Ocorrências | modo=mobile | /detections?status=…&detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+079 | jornada=Ocorrências | modo=mobile | /detections?status=…&camera=…&rpa=…&start_date=…&end_date=… | cliques=Filtros > (preencheu o formulário) > Aplicar filtros | titulo=Ocorrências | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+080 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=…&status=…&detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+081 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=…&detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+082 | jornada=Ocorrências | modo=mobile | /detections?status=…&start_date=…&end_date=…&detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+083 | jornada=Ocorrências | modo=mobile | /detections?status=…&detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+084 | jornada=Ocorrências | modo=mobile | /detections?status=…&camera=…&rpa=…&start_date=…&end_date=…&detection_id=… | cliques=(entrada direta) | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+085 | jornada=Ocorrências | modo=mobile | /detections?start_date=…&end_date=…&status=…&detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+086 | jornada=Ocorrências | modo=mobile | /detections?status=…&start_date=…&end_date=…&detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+087 | jornada=Ocorrências | modo=mobile | /detections?status=…&camera=…&rpa=…&start_date=…&end_date=…&detection_id=… | cliques=Confirmado | titulo=Ocorrência | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+088 | jornada=Ocorrências | modo=mobile | /detections | cliques=(entrada direta) | titulo=Ocorrências | personas=campo-erro,campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+093 | jornada=Ocorrências | modo=mobile | /detections?status=… | cliques=(entrada direta) | titulo=Ocorrências (vazio no celular) | personas=campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0

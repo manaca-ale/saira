@@ -1,0 +1,18 @@
+024 | jornada=Painel | modo=desktop | /dashboard | cliques=(entrada direta) | titulo=Dashboard | personas=admin,operador | telas_d=1.48 telas_m=1.0 rolagem_m=False erros=0
+032 | jornada=Painel | modo=desktop | /dashboard | cliques=1 | titulo=Dashboard | personas=admin,operador | telas_d=1.48 telas_m=1.0 rolagem_m=False erros=0
+033 | jornada=Painel | modo=desktop | /dashboard | cliques=Dashboard de Infratores | titulo=Dashboard | personas=admin,operador | telas_d=1.83 telas_m=1.0 rolagem_m=False erros=0
+034 | jornada=Painel | modo=desktop | /dashboard | cliques=Exportar Imagens | titulo=Dashboard | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+047 | jornada=Painel | modo=desktop | /dashboard | cliques=1 > Dashboard de Infratores | titulo=Dashboard | personas=admin,operador | telas_d=1.83 telas_m=1.0 rolagem_m=False erros=0
+048 | jornada=Painel | modo=desktop | /dashboard | cliques=1 > Exportar Imagens | titulo=Dashboard | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+060 | jornada=Painel | modo=desktop | /dashboard | cliques=Dashboard de Infratores > Cadastrar Infrator | titulo=Dashboard | personas=admin | telas_d=1.85 telas_m=1.0 rolagem_m=False erros=0
+027 | jornada=Histórico | modo=desktop | /history | cliques=(entrada direta) | titulo=Análise do histórico das ocorrências | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+041 | jornada=Histórico | modo=desktop | /history | cliques=1 | titulo=Análise do histórico das ocorrências | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+029 | jornada=Indicadores | modo=desktop | /indicadores | cliques=(entrada direta) | titulo=Indicadores de Resultado | personas=operador | telas_d=1.57 telas_m=1.0 rolagem_m=False erros=0
+030 | jornada=Rotulagem | modo=desktop | /rotulagem | cliques=(entrada direta) | titulo=Rotulagem de tipo de descarte | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+045 | jornada=Rotulagem | modo=desktop | /rotulagem | cliques=1 | titulo=Rotulagem de tipo de descarte | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+056 | jornada=Administração | modo=desktop | /users | cliques=(entrada direta) | titulo=Usuários Cadastrados | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+057 | jornada=Administração | modo=desktop | /settings/cameras | cliques=(entrada direta) | titulo=Câmeras Cadastradas | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+058 | jornada=Administração | modo=desktop | /users | cliques=1 | titulo=Usuários Cadastrados | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+059 | jornada=Administração | modo=desktop | /settings/cameras | cliques=1 | titulo=Câmeras Cadastradas | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+091 | jornada=Administração | modo=desktop | /users | cliques=Adicionar novo usuário (botão + sem aria-label) | titulo=Novo Usuário (UserModal) | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+092 | jornada=Administração | modo=desktop | /settings/cameras | cliques=Cadastrar nova câmera (botão + sem aria-label) | titulo=Nova Câmera (CameraModal) | personas=admin | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0

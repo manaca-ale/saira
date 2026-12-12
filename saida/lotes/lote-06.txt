@@ -1,0 +1,14 @@
+028 | jornada=Câmeras | modo=desktop | /cameras | cliques=(entrada direta) | titulo=Painel de Câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+042 | jornada=Câmeras | modo=desktop | /cameras | cliques=1 | titulo=Painel de Câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+043 | jornada=Câmeras | modo=desktop | /cameras | cliques=Ativa | titulo=Painel de Câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+044 | jornada=Câmeras | modo=desktop | /cameras | cliques=Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15 | titulo=Painel de Câmeras | personas=admin,operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+053 | jornada=Câmeras | modo=desktop | /cameras | cliques=1 > Ativa | titulo=Painel de Câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+054 | jornada=Câmeras | modo=desktop | /cameras | cliques=1 > Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15 | titulo=Painel de Câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+055 | jornada=Câmeras | modo=desktop | /cameras | cliques=Ativa > Câmera Boa Viagem Sul pi-cam-001 Bairro Modelo · RPA 6 11/12/2026, 10:15 | titulo=Painel de Câmeras | personas=operador | telas_d=1.25 telas_m=1.0 rolagem_m=False erros=0
+063 | jornada=Câmeras | modo=mobile | /cameras | cliques=(entrada direta) | titulo=Câmeras | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+071 | jornada=Câmeras | modo=mobile | /cameras | cliques=Ver imagem Sem comunicação Câmera Mercado Central Checada ontem, 18:00 | titulo=Câmeras | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+089 | jornada=Câmeras | modo=mobile | /cameras | cliques=(entrada direta) | titulo=Câmeras | personas=campo-erro,campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+094 | jornada=Câmeras | modo=mobile | /cameras | cliques=(entrada direta) | titulo=Câmeras (vazio no celular) | personas=campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+064 | jornada=Campo (celular) | modo=mobile | /resumo | cliques=(entrada direta) | titulo=Resumo | personas=campo,campo-erro,campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+065 | jornada=Campo (celular) | modo=mobile | /menu | cliques=(entrada direta) | titulo=Operador Fictício | personas=campo,campo-erro,campo-vazio | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
+072 | jornada=Campo (celular) | modo=mobile | /menu | cliques=Notificações não lidas: 1 | titulo=Operador Fictício | personas=campo | telas_d=1.0 telas_m=1.0 rolagem_m=False erros=0
