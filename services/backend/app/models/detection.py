@@ -48,5 +48,12 @@ class Detection(Base):
     gate_fg_px = Column(Integer, nullable=True)
     gate_delta_px = Column(Integer, nullable=True)
     gate_config_version = Column(String(32), nullable=True)
+    # Etiqueta do meio de transporte, respondida pelo detail na mesma chamada do veredito
+    # (worker/transport_label.py): motor_vehicle | cart | bicycle | on_foot | none.
+    # alert_queue é a fila do alerta no momento da gravação: 'principal' (veículo
+    # motorizado ou carrinho) ou 'secundaria' (o resto). Só ordena a lista do operador;
+    # nada é escondido. NULL = alerta sem etiqueta (legado ou etiqueta desligada).
+    transport = Column(String(16), nullable=True)
+    alert_queue = Column(String(12), nullable=True, index=True)
     created_at = Column(DateTime(timezone=True), default=now_brazil)
     updated_at = Column(DateTime(timezone=True), default=now_brazil, onupdate=now_brazil)

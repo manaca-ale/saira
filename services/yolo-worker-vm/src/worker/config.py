@@ -455,6 +455,13 @@ if GEMINI_DETAIL_PROMPT_VERSION not in ("", "current", "v2", "v3", "audit", "aud
     GEMINI_DETAIL_PROMPT_VERSION = ""
 # Empty string means "use GEMINI_PROMPT_VERSION" (back-compat).
 
+# Etiqueta do meio de transporte (worker/transport_label.py). Ligada, o detail g3 responde
+# também `transport` na mesma chamada e o alerta ganha a fila (principal/secundaria). Só
+# ordena: não muda o veredito nem esconde alerta. Só vale com o detail g3 (funil A); com
+# qualquer outro prompt a variável não tem efeito. Padrão desligado = worker de hoje.
+GEMINI_DETAIL_TRANSPORT_LABEL = os.getenv(
+    "GEMINI_DETAIL_TRANSPORT_LABEL", "false").strip().lower() in ("true", "1", "yes")
+
 # -----------------------------------------------------------------------------
 # BGSUB pre-filter (OpenCV background subtraction) — suppresses Gemini gate
 # calls for genuinely-empty windows. See docs/bgsub_prefilter.md.

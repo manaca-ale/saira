@@ -87,6 +87,9 @@ class DetectionResponse(DetectionBase):
     gate_fg_px: Optional[int] = None
     gate_delta_px: Optional[int] = None
     gate_config_version: Optional[str] = None
+    # Etiqueta do meio de transporte e fila do alerta (principal | secundaria); None = sem etiqueta.
+    transport: Optional[str] = None
+    alert_queue: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 
