@@ -117,3 +117,32 @@ curl -X POST http://10.8.0.1:5002/device/pi-cam-001/config \
    `area=400`, `persistence_threshold=1000`) para dentro de `motion_gate()`.
 4. `pip install opencv-python-headless numpy` (piwheels). Custo ~100-150ms/frame
    @720p no Pi 3 Model B (1.2 GHz) — folgado a 5s. Só single-rate.
+
+## Teste em casa: Wi-Fi reserva, registro de saúde e vigia (03/12/2026)
+
+Montagem igual ao campo (Tenda 4G + câmera na `eth0`), apontada para o esp32-server
+de **teste** (`EC2_BASE=http://10.8.0.1:5002` + `DEVICE_TOKEN`), com a câmera
+inativa no banco de teste (o worker pula câmera inativa, então não há Gemini).
+
+- **`saira_health.py` + `saira-health.timer`** (5 min): uma linha JSON em
+  `/var/log/saira/health.jsonl` com internet pela `eth0`, saída padrão, Wi-Fi
+  reserva, handshake do WireGuard, VPN/roteador/câmera, throttled, temperatura,
+  serviços, uploads OK/falhos do log do agente e reboots do roteador. Fica na Pi:
+  sobrevive a uma queda longa de rede.
+- **`wifi_fallback.py` + `saira-wifi-fallback.service`**: sem internet pela
+  `eth0` por 10 min, sobe o perfil do NM em `FALLBACK_CONNECTION`
+  (`/etc/saira/wifi-fallback.env`); com ela de volta por 5 min, derruba e desliga
+  o rádio. Sem o arquivo, o serviço fica parado (campo).
+  O perfil precisa de `autoconnect no`, `ipv4.route-metric 700` (a rede de casa e
+  a do Tenda são ambas 192.168.0.0/24: a sub-rede tem de continuar pela `eth0`),
+  rota padrão estática de métrica baixa (`ipv4.routes "0.0.0.0/0 <gw> 50"`) e DNS
+  próprio com `ipv4.dns-priority -10`.
+- **`WAN_IFACE=eth0`** no `/etc/saira/wan-watchdog.env`: as sondas do watchdog
+  saem presas à porta do roteador e a VPN deixa de contar. Sem isso, com o Wi-Fi
+  reserva ligado, o watchdog acharia que a internet do Tenda voltou e pararia de
+  reiniciá-lo.
+- **`tools/teste_casa_vigia.py`** (cron do ubuntu no servidor, 10 min): guarda a
+  telemetria do keepalive em `~/pi-teste/health-server.jsonl`, avisa por e-mail
+  (Resend) quando a Pi passa de 1 h sem sinal e quando volta, e uma vez por dia
+  resume quadros/eventos/clipes do dia anterior em `~/pi-teste/diario.jsonl` e
+  apaga o que o teste gravou há mais de 3 dias.

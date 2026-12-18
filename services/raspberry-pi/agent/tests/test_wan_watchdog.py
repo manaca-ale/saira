@@ -172,3 +172,65 @@ def test_reboot_router_fails_when_unreachable_or_bad_login(monkeypatch):
     monkeypatch.setattr(ww.TendaRouter, "login", lambda self: False)
     ok, detail = ww.reboot_router(cfg)
     assert ok is False and "login" in detail
+
+
+# --- WAN_IFACE (teste em casa com Wi-Fi reserva, 03/12/2026) -------------------
+def test_wan_iface_ignores_vpn_and_binds_probes(monkeypatch):
+    """Com WAN_IFACE, a VPN de pé (por outra saída, ex.: Wi-Fi reserva) NÃO pode
+    contar como internet do roteador; as sondas saem presas à interface."""
+    calls = []
+
+    def fake_ping(host, timeout_s=3, iface=""):
+        calls.append((host, iface))
+        return host == "10.8.0.1"  # só a VPN responde (pelo Wi-Fi)
+
+    monkeypatch.setattr(ww, "ping", fake_ping)
+    monkeypatch.setattr(ww, "http_ok_iface", lambda url, iface, timeout_s=8: False)
+    monkeypatch.setattr(ww, "http_ok", lambda url, timeout_s=8: True)  # pela rota padrão
+    cfg = _cfg(wan_iface="eth0", iface_ping_hosts=("1.1.1.1", "8.8.8.8"))
+    assert ww.wan_is_up(cfg) is False
+    assert calls == [("1.1.1.1", "eth0"), ("8.8.8.8", "eth0")]
+
+
+def test_wan_iface_up_when_bound_ping_answers(monkeypatch):
+    monkeypatch.setattr(ww, "ping", lambda host, timeout_s=3, iface="": iface == "eth0" and host == "8.8.8.8")
+    monkeypatch.setattr(ww, "http_ok_iface", lambda url, iface, timeout_s=8: False)
+    assert ww.wan_is_up(_cfg(wan_iface="eth0")) is True
+
+
+def test_without_wan_iface_keeps_vpn_probe(monkeypatch):
+    monkeypatch.setattr(ww, "ping", lambda host, timeout_s=3, iface="": host == "10.8.0.1" and iface == "")
+    monkeypatch.setattr(ww, "http_ok", lambda url, timeout_s=8: False)
+    assert ww.wan_is_up(_cfg()) is True
+
+
+def test_config_reads_wan_iface(monkeypatch):
+    monkeypatch.setenv("WAN_IFACE", "eth0")
+    monkeypatch.setenv("WAN_IFACE_PING_HOSTS", "9.9.9.9, 1.0.0.1")
+    cfg = ww.Config.from_env()
+    assert cfg.wan_iface == "eth0" and cfg.iface_ping_hosts == ("9.9.9.9", "1.0.0.1")
+
+
+def test_post_status_sends_device_token(monkeypatch):
+    """Bug de 03/12/2026: o POST /status do watchdog ia sem X-Device-Token; com
+    EDGE_AUTH_REQUIRED no esp32-server ele volta 401 e o aviso some calado."""
+    sent = {}
+
+    class _Resp:
+        def read(self):
+            return b"Received"
+
+    def fake_urlopen(req, timeout=10):
+        sent["url"] = req.full_url
+        sent["token"] = req.get_header("X-device-token")
+        return _Resp()
+
+    monkeypatch.setattr(ww.urllib.request, "urlopen", fake_urlopen)
+    ww.post_status(_cfg(ec2_base="http://10.8.0.1:5002", device_token="tok-123"), "teste")
+    assert sent["url"] == "http://10.8.0.1:5002/status"
+    assert sent["token"] == "tok-123"
+
+
+def test_config_reads_device_token(monkeypatch):
+    monkeypatch.setenv("DEVICE_TOKEN", " abc ")
+    assert ww.Config.from_env().device_token == "abc"
