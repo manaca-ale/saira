@@ -69,6 +69,19 @@ janela seguinte só troca a fila para promover a `principal`.
   `alert_queue=principal,secundaria,sem_fila`. Os campos `transport` e `alert_queue` vêm
   em toda detecção.
 
+## Tipo de descarte coerente com a fila
+
+No teste de 18/12/2026, alertas de caminhonete, carro e caminhão saíram com tipo de descarte só
+"Pessoa": o modelo respondeu `motor_vehicle` ou `motorist`, palavras fora do mapa do worker. Agora:
+
+- token genérico de veículo vira Carro, Caminhão ou Moto conforme o modelo do veículo e, na falta
+  dele, o resumo da evidência da mesma resposta; sem pista, Carro;
+- com a etiqueta ligada e descarte confirmado, `cart` acrescenta Carroça e `motor_vehicle`
+  acrescenta o veículo quando ele não veio nos tipos. Nenhum tipo é retirado;
+- o volume do alerta fica só na primeira linha de infrator, porque o painel soma as linhas.
+
+O pedido ao modelo não mudou. Alertas já gravados não são corrigidos.
+
 ## Como medir (produção de janeiro)
 
 Com 3 a 4 semanas de alertas avaliados (~90 por fila), por câmera:

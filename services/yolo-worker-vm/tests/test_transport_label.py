@@ -151,9 +151,9 @@ def _camera() -> SimpleNamespace:
 
 
 def _wire(monkeypatch, tmp_path: Path, *, flag: bool, detail_prompt: str, transport,
-          disposal: bool = True):
-    seen: dict = {"detail_kwargs": None, "updates": [], "recorded": 0}
-    report = GeminiInfractionReport(**{**_REPORT, "infraction_confirmed": disposal})
+          disposal: bool = True, extra: dict | None = None):
+    seen: dict = {"detail_kwargs": None, "updates": [], "recorded": 0, "rows": []}
+    report = GeminiInfractionReport(**{**_REPORT, "infraction_confirmed": disposal, **(extra or {})})
 
     def fake_detail(**kwargs):
         seen["detail_kwargs"] = kwargs
@@ -163,6 +163,7 @@ def _wire(monkeypatch, tmp_path: Path, *, flag: bool, detail_prompt: str, transp
 
     def fake_record(**kwargs):
         seen["recorded"] += 1
+        seen["rows"] = kwargs["offender_rows"]
         return "det-1"
 
     monkeypatch.setattr(config, "GEMINI_DRY_RUN", False, raising=False)
@@ -223,6 +224,29 @@ def test_flag_on_and_no_disposal_writes_nothing(monkeypatch, tmp_path):
     assert disposal is False and seen["recorded"] == 0
     assert seen["updates"] == []
     assert payload["transport"] == "cart"  # fica no log/auditoria da janela
+
+
+# --- tipo de descarte coerente com a fila ----------------------------------------------
+_PESSOA = {"offender_detected": True, "offender_types": ["person"], "volume_m3": 1.5,
+           "evidence_summary": "Caminhão baú encosta de ré e homens descarregam sobre a pilha."}
+
+
+def test_alert_by_vehicle_records_the_vehicle_and_counts_the_volume_once(monkeypatch, tmp_path):
+    seen = _wire(monkeypatch, tmp_path, flag=True, detail_prompt="g3", transport="motor_vehicle", extra=_PESSOA)
+    assert [r.offender_type for r in seen["rows"]] == ["Pessoa", "Caminhao"]
+    assert [None if v is None else float(v) for v in (r.estimated_volume_m3 for r in seen["rows"])] == [1.5, None]
+    assert seen["out"][1]["offender_types"] == ["Pessoa", "Caminhao"]
+
+
+def test_flag_off_keeps_the_types_of_today(monkeypatch, tmp_path):
+    seen = _wire(monkeypatch, tmp_path, flag=False, detail_prompt="g3", transport="motor_vehicle", extra=_PESSOA)
+    assert [r.offender_type for r in seen["rows"]] == ["Pessoa"]
+
+
+def test_no_disposal_does_not_invent_an_offender(monkeypatch, tmp_path):
+    seen = _wire(monkeypatch, tmp_path, flag=True, detail_prompt="g3", transport="cart", disposal=False,
+                 extra={"offender_detected": False, "offender_types": None})
+    assert seen["out"][1]["offender_types"] == []
 
 
 # --- gravação (db.update_detection_transport) ------------------------------------------
