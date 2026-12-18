@@ -50,6 +50,7 @@ from .detector_gemini import (
     analyze_with_gemini,
     breaker_is_open,
     breaker_opens_total,
+    add_transport_vehicle,
     normalize_offender_types,
 )
 from . import detector_gemini as _detector_gemini
@@ -1123,7 +1124,11 @@ def _process_with_gemini(
                     )
                 )
 
-        offender_types = normalize_offender_types(report.offender_types)
+        offender_types = normalize_offender_types(
+            report.offender_types, report.vehicle_model, report.evidence_summary)
+        if disposal:
+            offender_types = add_transport_vehicle(
+                offender_types, transport, report.vehicle_model, report.evidence_summary)
         if report.offender_detected and not offender_types:
             offender_types = ["Outro"]
 
@@ -1198,12 +1203,14 @@ def _process_with_gemini(
                     plate=report.vehicle_plate,
                     vehicle_color=report.vehicle_color,
                     waste_type=report.waste_type,
-                    estimated_volume_m3=volume,
+                    # O volume é do alerta, não de cada tipo: só na primeira linha, porque o painel
+                    # soma as linhas e contaria o mesmo lixo duas vezes ("Pessoa" e "Carro").
+                    estimated_volume_m3=volume if i == 0 else None,
                     confidence_score=confidence,
                     notes=report.evidence_summary,
                     offender_bbox=report.offender_bbox,
                 )
-                for otype in offender_types
+                for i, otype in enumerate(offender_types)
             ]
 
             detection_id = _record_detection(

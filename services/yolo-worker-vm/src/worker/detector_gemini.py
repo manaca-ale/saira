@@ -82,6 +82,8 @@ OFFENDER_TYPE_MAP = {
     "car": "Carro",
     "van": "Carro",
     "pickup": "Carro",
+    "pick up": "Carro",
+    "picape": "Carro",
     "caminhonete": "Carro",
     "onibus": "Carro",
     "bus": "Carro",
@@ -90,6 +92,9 @@ OFFENDER_TYPE_MAP = {
     "cacamba": "Caminhao",
     "moto": "Moto",
     "motorcycle": "Moto",
+    "motocicleta": "Moto",
+    "motociclista": "Moto",
+    "motorcyclist": "Moto",
     "bike": "Outro",
     "bicicleta": "Outro",
     "bicycle": "Outro",
@@ -100,6 +105,21 @@ OFFENDER_TYPE_MAP = {
     "carrinho": "Carroca",
     "carrinho de mao": "Carroca",
 }
+
+# O schema do detail não lista as categorias, então o modelo às vezes devolve só "motor_vehicle" ou "motorist"
+# (visto no teste de 18/12/2026, com caminhonete, carro e caminhão). O token diz que há veículo, não qual: o tipo
+# sai do resto da MESMA resposta (modelo do veículo e, depois, o resumo da evidência); sem pista, "Carro".
+# Corrigido na leitura, e não no prompt, para não mexer no que o modelo vê: mudar o pedido pede medir de novo.
+GENERIC_VEHICLE_TOKENS = frozenset({
+    "motor vehicle", "vehicle", "vehicles", "motorist", "driver",
+    "veiculo", "veiculos", "veiculo motorizado", "automovel", "motorista", "condutor",
+})
+VEHICLE_TYPES = ("Carro", "Caminhao", "Moto")
+_VEHICLE_WORDS = re.compile(
+    r"\b(?:(?P<Caminhao>caminh(?:ao|oes|aozinho)|truck|lorry)"
+    r"|(?P<Moto>motos?|motocicletas?|motorcycles?|triciclo motorizado)"
+    r"|(?P<Carro>carros?|cars?|van|vans|kombi|picapes?|pick-?ups?|caminhonetes?|camionetes?|sedan|suv|onibus|bus))\b"
+)
 
 SYSTEM_PROMPT = """
 Voce e um auditor visual de descarte irregular de residuos em via publica no Brasil.
@@ -606,19 +626,50 @@ def _strip_accents(value: str) -> str:
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
-def normalize_offender_types(values: Optional[list[str]]) -> list[str]:
+def vehicle_type_from_text(*texts: Optional[str]) -> str:
+    """Tipo do veículo pela primeira palavra específica, na ordem dos textos. Sem nenhuma, "Carro"."""
+    for text in texts:
+        match = _VEHICLE_WORDS.search(_strip_accents(str(text or "").lower()))
+        if match:
+            return str(match.lastgroup)
+    return "Carro"
+
+
+def add_transport_vehicle(
+    offender_types: list[str], transport: Optional[str], *vehicle_texts: Optional[str],
+) -> list[str]:
+    """Completa os tipos com o veículo que a etiqueta de transporte já viu na mesma resposta.
+
+    Sem isto a tela mostra a fila "Principal" (chegou de carroça ou veículo) ao lado de um tipo
+    de descarte só "Pessoa". Nunca tira um tipo, e sem etiqueta nada muda.
+    """
+    if transport == "cart" and "Carroca" not in offender_types:
+        return [*offender_types, "Carroca"]
+    if transport == "motor_vehicle" and not set(offender_types) & set(VEHICLE_TYPES):
+        return [*offender_types, vehicle_type_from_text(*vehicle_texts)]
+    return offender_types
+
+
+def normalize_offender_types(values: Optional[list[str]], *vehicle_texts: Optional[str]) -> list[str]:
+    """Categorias da plataforma a partir das palavras do modelo. `vehicle_texts`: onde procurar qual é o
+    veículo quando o modelo só diz que há um (ver GENERIC_VEHICLE_TOKENS)."""
     if not values:
         return []
     normalized: list[str] = []
     dropped: list[str] = []
+    generic_vehicle = False
     for value in values:
-        key = _strip_accents(str(value).strip().lower())
+        key = " ".join(_strip_accents(str(value).lower()).replace("_", " ").replace("-", " ").split())
         mapped = OFFENDER_TYPE_MAP.get(key)
-        if mapped:
+        if key in GENERIC_VEHICLE_TOKENS:
+            generic_vehicle = True
+        elif mapped:
             if mapped not in normalized:
                 normalized.append(mapped)
         elif key:
             dropped.append(key)
+    if generic_vehicle and not set(normalized) & set(VEHICLE_TYPES):
+        normalized.append(vehicle_type_from_text(*vehicle_texts))
     if dropped:
         # Token fora do mapa vira lacuna silenciosa na taxonomia — logar para
         # que a proxima categoria faltante apareça, em vez de sumir.
@@ -875,7 +926,8 @@ def _sanitize_report(
     if report.volume_m3 is not None and report.volume_m3 < 0:
         report.volume_m3 = None
 
-    report.offender_types = normalize_offender_types(report.offender_types)
+    report.offender_types = normalize_offender_types(
+        report.offender_types, report.vehicle_model, report.evidence_summary)
 
     if allowed_frame_names:
         if report.event_frame_name and report.event_frame_name not in allowed_frame_names:
