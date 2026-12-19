@@ -1,5 +1,6 @@
 import api from './api';
 import type { PoiData as FrontendPoiData, WasteType } from './mockData';
+import type { RejectionReason } from '../utils/rejectionReason';
 
 export interface Detection {
   id: string;
@@ -20,6 +21,8 @@ export interface Detection {
   classified_at?: string | null;
   classified_by?: number | null;
   validity_comment?: string | null;
+  /** Motivo da rejeição escolhido pelo operador (null = não marcado). */
+  rejection_reason?: string | null;
   camera_name?: string | null;
   camera_device_id?: string | null;
   offender_types?: string[];
@@ -171,6 +174,7 @@ function toFrontendFormat(d: Detection): PoiData {
     photoUrl: normalizeImageUrl(d.image_url),
     hasOffender: !!d.offenders,
     validityComment: d.validity_comment ?? undefined,
+    rejectionReason: d.rejection_reason ?? null,
     offenderTypes: d.offender_types ?? [],
     cameraId: d.camera_id,
     cameraName: d.camera_name ?? undefined,
@@ -349,11 +353,20 @@ export async function classifyDetection(
   id: string,
   status: ClassifyStatus,
   validity_comment?: string,
+  rejection_reason?: RejectionReason,
 ): Promise<Detection> {
-  const payload: { status: ClassifyStatus; validity_comment?: string } = { status };
+  const payload: {
+    status: ClassifyStatus;
+    validity_comment?: string;
+    rejection_reason?: RejectionReason;
+  } = { status };
   const trimmed = validity_comment?.trim();
   if (trimmed) {
     payload.validity_comment = trimmed;
+  }
+  // O motivo só existe na rejeição; o backend recusa com outro status.
+  if (rejection_reason && status === "Rejeitado") {
+    payload.rejection_reason = rejection_reason;
   }
   const response = await api.post(`/detections/${id}/classify`, payload);
   return response.data;

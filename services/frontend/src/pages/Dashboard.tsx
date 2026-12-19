@@ -23,6 +23,7 @@ import { Tooltip } from "../components/Tooltip";
 import { OccurrenceModal } from "../components/OccurrenceModal";
 import { LoginNotificationBanner } from "../components/LoginNotificationBanner";
 import { ClassifyConfirmationModal } from "../components/ClassifyConfirmationModal";
+import type { RejectionReason } from "../utils/rejectionReason";
 import { OffenderDashboardTab } from "../components/OffenderDashboardTab";
 import { ImageExportTab } from "../components/ImageExportTab";
 import { toBrazilDateString, BRAZIL_TIME_ZONE } from "../utils/datetime";
@@ -643,7 +644,11 @@ export const Dashboard: React.FC = () => {
       }
     : null;
 
-  const handleClassify = async (validityComment?: string) => {
+  const handleClassify = async (
+    validityComment?: string,
+    _offenderTypes?: unknown,
+    rejectionReason?: RejectionReason,
+  ) => {
     if (!classifyTarget) return;
     setIsClassifying(true);
     setClassifyError(null);
@@ -652,6 +657,7 @@ export const Dashboard: React.FC = () => {
         classifyTarget.detection.id,
         classifyTarget.action,
         validityComment,
+        rejectionReason,
       );
       const newStatus = classifyTarget.action;
       // Se virou algo diferente de Confirmado, remove do dashboard (que só mostra Confirmado).

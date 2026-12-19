@@ -15,6 +15,7 @@ import {
 import type { DetectionAnalyzedFrame, ClassifyStatus, DetectionVideoResponse } from "../services/detectionService";
 import { AddDetectionOffenderModal } from "./AddDetectionOffenderModal";
 import { formatDateTimeBrazil } from "../utils/datetime";
+import { rejectionReasonLabel } from "../utils/rejectionReason";
 
 interface OccurrenceModalProps {
   isOpen: boolean;
@@ -438,6 +439,10 @@ export const OccurrenceModal: React.FC<OccurrenceModalProps> = ({
     }
   };
 
+  // Motivo escolhido pelo operador ao rejeitar; só aparece enquanto está rejeitada.
+  const rejectionReason =
+    data?.status === "Rejeitado" ? rejectionReasonLabel(data?.rejectionReason) : null;
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Pendente":
@@ -645,6 +650,11 @@ export const OccurrenceModal: React.FC<OccurrenceModalProps> = ({
               <span className={`font-bold ${getStatusColor(data?.status)}`}>
                 {data?.status || "—"}
               </span>
+              {rejectionReason && (
+                <span className="block text-xs text-gray-500 mt-0.5">
+                  Motivo: {rejectionReason}
+                </span>
+              )}
             </div>
             <div>
               <span className="block text-gray-400 text-xs mb-1">ID</span>

@@ -3,12 +3,18 @@ import { X, Loader2, AlertCircle, CheckCircle, XCircle, HelpCircle } from "lucid
 import type { ClassifyStatus } from "../services/detectionService";
 import { OFFENDER_TYPE_OPTIONS } from "../services/offenderService";
 import type { OffenderType } from "../services/offenderService";
+import { REJECTION_REASON_OPTIONS } from "../utils/rejectionReason";
+import type { RejectionReason } from "../utils/rejectionReason";
 
 interface ClassifyConfirmationModalProps {
   isOpen: boolean;
   action: ClassifyStatus;
   onClose: () => void;
-  onConfirm: (validityComment?: string, offenderTypes?: OffenderType[]) => void;
+  onConfirm: (
+    validityComment?: string,
+    offenderTypes?: OffenderType[],
+    rejectionReason?: RejectionReason,
+  ) => void;
   isLoading: boolean;
   errorMessage?: string | null;
 }
@@ -66,11 +72,13 @@ export const ClassifyConfirmationModal: React.FC<ClassifyConfirmationModalProps>
 }) => {
   const [comment, setComment] = useState("");
   const [types, setTypes] = useState<OffenderType[]>([]);
+  const [reason, setReason] = useState<RejectionReason | null>(null);
 
   useEffect(() => {
     if (isOpen) {
       setComment("");
       setTypes([]);
+      setReason(null);
     }
   }, [isOpen, action]);
 
@@ -79,6 +87,8 @@ export const ClassifyConfirmationModal: React.FC<ClassifyConfirmationModalProps>
   const copy = ACTION_COPY[action];
   const trimmed = comment.trim();
   const showTypes = action === "Confirmado";
+  const showReasons = action === "Rejeitado";
+  const reasonHint = REJECTION_REASON_OPTIONS.find((o) => o.value === reason)?.hint;
 
   const toggleType = (t: OffenderType) =>
     setTypes((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
@@ -88,6 +98,7 @@ export const ClassifyConfirmationModal: React.FC<ClassifyConfirmationModalProps>
     onConfirm(
       trimmed.length > 0 ? trimmed : undefined,
       showTypes && types.length > 0 ? types : undefined,
+      showReasons && reason ? reason : undefined,
     );
   };
 
@@ -132,6 +143,44 @@ export const ClassifyConfirmationModal: React.FC<ClassifyConfirmationModalProps>
                       key={opt.value}
                       type="button"
                       onClick={() => toggleType(opt.value)}
+                      disabled={isLoading}
+                      className={`px-3 py-1.5 rounded-full text-sm font-bold border transition-colors disabled:opacity-50 ${
+                        selected
+                          ? "bg-[#ccff33] border-[#ccff33] text-[#1a1a1a]"
+                          : "bg-white border-gray-300 text-gray-600 hover:border-gray-400"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {showReasons && (
+            <div role="radiogroup" aria-labelledby="rejection-reason-label">
+              <span
+                id="rejection-reason-label"
+                className="block text-sm font-bold text-[#1a1a1a] mb-1"
+              >
+                Motivo da rejeição{" "}
+                <span className="text-gray-400 font-normal">(opcional)</span>
+              </span>
+              <p className="text-xs text-gray-500 mb-2">
+                {reasonHint ?? "Por que não é uma ocorrência? Marque o que mais se aproxima."}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {REJECTION_REASON_OPTIONS.map((opt) => {
+                  const selected = reason === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      title={opt.hint}
+                      onClick={() => setReason(selected ? null : opt.value)}
                       disabled={isLoading}
                       className={`px-3 py-1.5 rounded-full text-sm font-bold border transition-colors disabled:opacity-50 ${
                         selected
