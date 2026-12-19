@@ -109,3 +109,5 @@ caem na secundária e alertas por 1.000 eventos. Esperado pelo histórico: princ
 3. O CSV exportado deve ganhar a coluna Fila?
 4. "Descarte no latão" continua sendo rejeitado pelo operador e é a maior rejeição da fila
    principal (18 de 27 no histórico). Vale um desfecho próprio na classificação?
+   Desde 19/12/2026 o operador pode marcar o motivo ao rejeitar (`motivo-rejeicao.md`),
+   o que dá o número para decidir.

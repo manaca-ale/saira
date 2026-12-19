@@ -37,6 +37,11 @@ class Detection(Base):
     classified_at = Column(DateTime(timezone=True), nullable=True)
     classified_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     validity_comment = Column(Text, nullable=True)
+    # Motivo da rejeição, escolhido pelo operador numa lista curta ao rejeitar (opcional):
+    # conteiner | catador | sem_descarte | coleta_oficial | outro (schemas.RejectionReason).
+    # Só existe com status Rejeitado; qualquer outra classificação apaga. NULL = rejeição
+    # sem motivo marcado (legado ou operador não escolheu).
+    rejection_reason = Column(String(24), nullable=True)
     # Evento de movimento no dispositivo (clipe de 2min correlacionado).
     # Preenchido pelo worker para dispositivos event-driven (Pi relay).
     event_ref = Column(String(64), nullable=True, index=True)

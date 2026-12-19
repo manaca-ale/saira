@@ -20,6 +20,8 @@ export type PoiData = {
   photoUrl: string;
   hasOffender: boolean;
   validityComment?: string;
+  /** Motivo da rejeição escolhido pelo operador (utils/rejectionReason). */
+  rejectionReason?: string | null;
   /** Tipos efetivos de infrator (manual vence IA); valores do enum sem acento. */
   offenderTypes?: string[];
   cameraId?: number;
