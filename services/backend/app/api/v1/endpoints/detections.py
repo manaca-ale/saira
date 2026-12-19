@@ -670,6 +670,10 @@ async def update_detection(
     for key, value in update_data.items():
         setattr(detection, key, value)
 
+    # O motivo da rejeição só existe enquanto a detecção está rejeitada.
+    if "status" in update_data and detection.status != DetectionStatus.REJEITADO:
+        detection.rejection_reason = None
+
     await db.commit()
     await db.refresh(detection)
 
@@ -707,6 +711,7 @@ async def classify_detection(
 ):
     """Classifica a validade de uma detecção (Confirmado/Rejeitado/Indeterminado).
 
+    Ao rejeitar, o operador pode indicar o motivo (rejection_reason, opcional).
     Permite re-classificar — o usuário pode corrigir uma decisão anterior.
     Voltar para Pendente não é permitido aqui (use PATCH para edição admin).
     """
@@ -723,6 +728,11 @@ async def classify_detection(
     detection.classified_at = now_brazil()
     detection.classified_by = current_user.id
     detection.validity_comment = classify_data.validity_comment
+    # Motivo da rejeição (opcional). Reclassificar troca ou apaga o motivo anterior:
+    # o schema só aceita motivo com Rejeitado, então nas outras ações vem None.
+    detection.rejection_reason = (
+        classify_data.rejection_reason.value if classify_data.rejection_reason else None
+    )
 
     await db.commit()
     await db.refresh(detection)

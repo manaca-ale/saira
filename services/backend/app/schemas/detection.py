@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, field_serializer, field_validator
+from pydantic import BaseModel, Field, field_serializer, field_validator, model_validator
 from datetime import datetime
 from typing import Optional, List
 from decimal import Decimal
@@ -24,6 +24,25 @@ class ClassifyAction(str, Enum):
     CONFIRMADO = "Confirmado"
     REJEITADO = "Rejeitado"
     INDETERMINADO = "Indeterminado"
+
+
+class RejectionReason(str, Enum):
+    """Por que o operador rejeitou o alerta (lista curta, opcional, só com Rejeitado).
+
+    Serve para medir os alertas falsos por causa sem depender do comentário livre.
+    Os valores são gerais, de qualquer ponto de monitoramento:
+      conteiner       — houve descarte, mas dentro do contêiner ou lixeira (lugar certo)
+      catador         — catador ou alguém mexendo no material, sem deixar nada
+      sem_descarte    — ninguém descartou (passagem, veículo parado, engano da IA)
+      coleta_oficial  — caminhão de coleta, gari ou equipe de limpeza
+      outro           — nenhum dos anteriores (o comentário explica)
+    """
+
+    CONTEINER = "conteiner"
+    CATADOR = "catador"
+    SEM_DESCARTE = "sem_descarte"
+    COLETA_OFICIAL = "coleta_oficial"
+    OUTRO = "outro"
 
 
 class DetectionBase(BaseModel):
@@ -75,6 +94,13 @@ class DetectionClassify(BaseModel):
 
     status: ClassifyAction
     validity_comment: Optional[str] = Field(None, max_length=400)
+    rejection_reason: Optional[RejectionReason] = None
+
+    @model_validator(mode="after")
+    def _motivo_so_com_rejeitado(self):
+        if self.rejection_reason is not None and self.status != ClassifyAction.REJEITADO:
+            raise ValueError("rejection_reason só vale com status Rejeitado")
+        return self
 
 
 class DetectionResponse(DetectionBase):
@@ -82,6 +108,8 @@ class DetectionResponse(DetectionBase):
     classified_at: Optional[datetime] = None
     classified_by: Optional[int] = None
     validity_comment: Optional[str] = None
+    # Motivo da rejeição escolhido pelo operador (RejectionReason); None = não marcado.
+    rejection_reason: Optional[str] = None
     event_ref: Optional[str] = None
     video_status: Optional[str] = None
     gate_fg_px: Optional[int] = None
