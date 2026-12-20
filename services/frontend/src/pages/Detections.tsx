@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { OccurrenceModal } from "../components/OccurrenceModal";
 import { ClassifyConfirmationModal } from "../components/ClassifyConfirmationModal";
+import type { RejectionReason } from "../utils/rejectionReason";
 import { Tooltip } from "../components/Tooltip";
 
 import {
@@ -334,13 +335,19 @@ export const Detections: React.FC = () => {
   const handleClassify = async (
     validityComment?: string,
     offenderTypes?: OffenderType[],
+    rejectionReason?: RejectionReason,
   ) => {
     if (!classifyTarget) return;
     const detectionId = classifyTarget.detection.id;
     setIsClassifying(true);
     setClassifyError(null);
     try {
-      await classifyDetection(detectionId, classifyTarget.action, validityComment);
+      await classifyDetection(
+        detectionId,
+        classifyTarget.action,
+        validityComment,
+        rejectionReason,
+      );
       // Tipo de descarte indicado na confirmação → rótulo manual (source=manual).
       if (offenderTypes && offenderTypes.length > 0) {
         await Promise.all(
@@ -513,6 +520,7 @@ export const Detections: React.FC = () => {
         cameraName: selectedItem.cameraName,
         image_url: selectedItem.photoUrl || undefined,
         validityComment: selectedItem.validityComment,
+        rejectionReason: selectedItem.rejectionReason,
       }
     : null;
 

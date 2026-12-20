@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+from rejection_reason import check as check_rejection_reason
+
 
 USER = {"id": 1, "name": "Operador fictício", "email": "campo@example.test",
         "is_active": True, "role": "operador"}
@@ -390,6 +392,7 @@ def main():
             page.close()
         if not args.somente_capturas:
             check_deep_link(browser, url)
+            check_rejection_reason(browser, url, new_page)  # diálogo de rejeitar (desktop)
             check_auth_screens(browser, url, 390, 664)  # celular com a barra do navegador aberta
         browser.close()
 

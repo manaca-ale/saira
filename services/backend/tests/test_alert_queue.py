@@ -152,7 +152,8 @@ def test_migration_is_the_single_head_of_the_chain():
         if down:
             parents.add(down.group(1))
     heads = sorted(set(revisions) - parents)
-    assert heads == ["w4x5y6z7a8b9"], f"cabeças: {heads}"
+    # uma cabeça só; qual é a cabeça, quem diz é o teste da migração mais nova
+    assert len(heads) == 1, f"cabeças: {heads}"
     assert revisions["w4x5y6z7a8b9"] == "v3w4x5y6z7a8"
     text = next(VERSIONS.glob("w4x5y6z7a8b9_*.py")).read_text(encoding="utf-8")
     for needed in ('sa.Column("transport", sa.String(16), nullable=True)',
